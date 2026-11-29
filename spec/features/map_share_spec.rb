@@ -18,12 +18,12 @@ describe "Map share" do
 
     it "native shares the view link when the icon inside it is clicked" do
       page.execute_script("navigator.share = (data) => { window.shared = data; return Promise.resolve() }")
-      find("#share-view-link i").click
+      find("#share-view-link > a i").click
       expect(page.evaluate_script("window.shared.url")).to end_with("/m/" + subject.public_id)
     end
 
     it "shows the view link as qr code" do
-      find("#share-view-link").sibling("[data-action='click->map--share#showQr']").click
+      find("#share-view-link .qr-link").click
       expect(page).to have_css("#qr-viewer[open] .qr-code svg image")
       expect(page).to have_css("#qr-viewer .qr-caption", text: "Test Map")
       expect(page).to have_css("#qr-viewer .qr-label", text: "View link")
