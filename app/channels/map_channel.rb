@@ -72,7 +72,7 @@ class MapChannel < ApplicationCable::Channel
   def new_layer(data)
     Yabeda.websocket.messages_received.increment({ action: "new_layer", channel: "MapChannel" })
     map = get_map_rw!(data["map_id"])
-    # Layers have no position field, they sort by created_at
+    # Without a layer_order, layers sort by created_at
     first_created_at = map.layers.first&.created_at if data["first"]
     layer = map.layers.new(layer_atts(data).merge({ id: data["id"] }))
     layer.created_at = first_created_at - 1 if first_created_at
@@ -82,6 +82,10 @@ class MapChannel < ApplicationCable::Channel
     # Saved after the features, so that its one update_layer broadcast makes other
     # clients fetch the complete layer, instead of one update_feature per feature
     layer.save!
+    # An unlisted layer sorts last, which is wrong for a layer created first
+    if map.layer_order.present?
+      map.update!(layer_order: map.layer_order.dup.insert(data["first"] ? 0 : -1, layer.id.to_s))
+    end
     Yabeda.layers_created.increment(type: layer.type)
   end
 
@@ -124,8 +128,11 @@ class MapChannel < ApplicationCable::Channel
   end
 
   def map_atts(data)
-    data.slice("name", "description", "base_map", "center", "zoom", "pitch",
+    atts = data.slice("name", "description", "base_map", "center", "zoom", "pitch",
       "bearing", "terrain", "hillshade", "globe", "contours", "view_permission", "edit_permission")
+    # Map#ordered_layers needs a list of strings
+    atts["layer_order"] = Array(data["layer_order"]).map(&:to_s) if data.key?("layer_order")
+    atts
   end
 
   def layer_atts(data)

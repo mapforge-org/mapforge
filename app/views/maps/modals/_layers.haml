@@ -12,12 +12,13 @@
             %button#importDropdown.no-wrap.form-control.btn.btn-blue.dropdown-toggle{
               type: "button",
               "data-bs-toggle": "dropdown",
-              "aria-expanded": "false"
+              "aria-expanded": "false",
+              "data-bs-popper-config": '{"strategy":"fixed"}'
             }
               - # Bootstrap binds one component per element, so the dropdown toggle cannot hold the tooltip
               %span{ title: _('Supported formats: gpx, kml, kmz, geojson, mapforge json and images. WGS84 format, max. 2.5MB'),
                 data: { toggle: "tooltip", 'bs-trigger': "hover" } }
-                %i.bi.bi-file-earmark-arrow-down.me-1
+                %i.bi.bi-file-earmark-arrow-up.me-1
                 = _("Import")
 
             %ul#import-dropdown.dropdown-menu{ "aria-labelledby": "importDropdown" }
@@ -43,7 +44,8 @@
             %button#newLayerDropdown.no-wrap.form-control.btn.btn-blue.dropdown-toggle{
               type: "button",
               "data-bs-toggle": "dropdown",
-              "aria-expanded": "false"
+              "aria-expanded": "false",
+              "data-bs-popper-config": '{"strategy":"fixed"}'
             }
               %i.bi.bi-plus-square.me-1
               %span.d-none.d-sm-inline= _("Add layer")
@@ -150,7 +152,7 @@
                 %i.bi.bi-arrow-clockwise.reload-icon
             .dropdown.d-inline.layer-actions-dropdown
               -# fixed strategy: the menu escapes the scrollable modal body without turning off its overflow
-              %button.btn.btn-layer-actions.btn-layer-menu.ms-2.me-2{ type: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false", "data-bs-popper-config": '{"strategy":"fixed"}' }
+              %button.btn.btn-layer-actions.btn-layer-menu.me-2{ type: "button", "data-bs-toggle": "dropdown", "aria-expanded": "false", "data-bs-popper-config": '{"strategy":"fixed"}' }
                 %i.bi.bi-three-dots-vertical
               %ul.dropdown-menu.dropdown-menu-end
                 %li
@@ -161,6 +163,14 @@
                   %button.hidden.dropdown-item.layer-edit{ type: "button", data: { action: "click->map--layers#toggleEdit" } }
                     %i.bi.bi-pencil-square.me-2
                     = _("Edit query")
+                %li
+                  %button.hidden.dropdown-item.layer-move-up{ type: "button", data: { action: "click->map--layers#moveLayer", "map--layers-step-param": -1 } }
+                    %i.bi.bi-arrow-up.me-2
+                    = _("Move up")
+                %li
+                  %button.hidden.dropdown-item.layer-move-down{ type: "button", data: { action: "click->map--layers#moveLayer", "map--layers-step-param": 1 } }
+                    %i.bi.bi-arrow-down.me-2
+                    = _("Move down")
                 %li
                   %button.hidden.dropdown-item.text-danger.layer-delete{ type: "button", data: { action: "click->map--layers#deleteLayer" } }
                     %i.bi.bi-trash.me-2

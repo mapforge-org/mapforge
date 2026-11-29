@@ -4,7 +4,7 @@ import { sendMessage } from 'channels/map_channel'
 import * as functions from 'helpers/functions'
 import { status } from 'helpers/status'
 import { flyToFeature } from 'maplibre/animations'
-import { initLayersModal } from 'maplibre/controls/shared'
+import { applyLayerOrder, initLayersModal } from 'maplibre/controls/shared'
 import { confirmImageLocation, uploadImageToFeature } from 'maplibre/feature/image_upload'
 import { compatFeatures, importUmap } from 'maplibre/import/compat'
 import { importFile } from 'maplibre/import/kml'
@@ -244,7 +244,7 @@ export default class extends Controller {
   toggleLayerList (event) {
     event.preventDefault()
     const list = event.target.closest('.layer-item').querySelector('.layer-content')
-    const icon = event.target.closest('.layer-item-header').querySelector('span i')
+    const icon = event.target.closest('.layer-item-header').querySelector('.link > i')
     const hidden = list.classList.toggle('hidden')
     icon.classList.toggle('bi-caret-right-fill', hidden)
     icon.classList.toggle('bi-caret-down-fill', !hidden)
@@ -304,6 +304,15 @@ export default class extends Controller {
       if (activeLayer() !== previousActiveLayer) { setActiveLayer(activeLayer().id) }
       initLayersModal()
     }
+  }
+
+  moveLayer (event) {
+    event.preventDefault()
+    const order = layers.map(l => l.id)
+    const index = order.indexOf(layerItem(event).layer.id)
+    order.splice(index + event.params.step, 0, ...order.splice(index, 1))
+    applyLayerOrder(order)
+    initLayersModal()
   }
 
   activateLayer (event) {

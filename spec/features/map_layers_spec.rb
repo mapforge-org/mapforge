@@ -37,6 +37,53 @@ describe "Map layers" do
     end
   end
 
+  context "layer order" do
+    it "shows no layer drag handle with one layer" do
+      find(".maplibregl-ctrl-layers").click
+      expect(page).to have_css("#layer-list-#{map.layers.first.id}")
+      expect(page).to have_no_css(".layer-drag-handle")
+    end
+
+    context "with two layers" do
+      let(:second) { map.layers.create!(type: "geojson", name: "Second") }
+      let(:map_path) do
+        create(:feature, :polygon_middle, layer: map.layers.first)
+        create(:feature, :polygon_middle, layer: second)
+        map.private_map_path
+      end
+
+      before { find(".maplibregl-ctrl-layers").click }
+
+      it "moves a layer up with the layer menu" do
+        first = map.layers.first
+        find("#layer-list-#{second.id} .btn-layer-menu").click
+        expect(page).to have_no_css("#layer-list-#{second.id} button.layer-move-down")
+        find("#layer-list-#{second.id} button.layer-move-up").click
+
+        expect(page).to have_css("#layers > .layer-item:first-child#layer-list-#{second.id}")
+        wait_for { map.reload.layer_order }.to eq [ second.id.to_s, first.id.to_s ]
+      end
+
+      it "turns the caret, not the drag handle, on expand" do
+        header = "#layer-list-#{second.id} .layer-item-header"
+        find("#{header} .layer-name").click
+        expect(page).to have_css("#{header} .link > i.bi-caret-down-fill")
+        expect(page).to have_css("#{header} .layer-drag-handle i.bi-grip-vertical")
+      end
+
+      it "reorders the list and the drawing on a remote change" do
+        first = map.layers.first
+        expect(page).to have_css(".layer-drag-handle", count: 2)
+        map.update!(layer_order: [ second.id.to_s, first.id.to_s ])
+
+        expect(page).to have_css("#layers > .layer-item:first-child#layer-list-#{second.id}")
+        order = page.evaluate_script("map.getLayersOrder()")
+        expect(order.index("polygon-layer_geojson-source-#{second.id}"))
+          .to be > order.index("polygon-layer_geojson-source-#{first.id}")
+      end
+    end
+  end
+
   context "geojson layer" do
     it "adds a new layer as first layer" do
       find(".maplibregl-ctrl-layers").click
@@ -91,6 +138,8 @@ describe "Map layers" do
         find(".maplibregl-ctrl-layers").click
         find("#layer-list-#{second.id} button.layer-active").click
         expect(page).to have_text("New features go to layer Second")
+        expect(page).to have_css("#layer-list-#{second.id}.layer-item-active")
+        expect(page).to have_no_css("#layer-list-#{second.id} button.layer-active")
 
         find(".maplibregl-ctrl-layers").click
         find(".mapbox-gl-draw_point").click

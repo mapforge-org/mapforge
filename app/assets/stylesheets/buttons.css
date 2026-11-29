@@ -125,21 +125,27 @@
   border-color: var(--color-mid-steel-blue);
 }
 
-/* same blue as .btn-download in the share modal */
+/* plain icons, so the layer names stand out. The background shows only on hover and press. */
 .btn-layer-actions {
   border-radius: 0.3rem;
 
   --bs-btn-padding-x: 0.4rem;
   --bs-btn-padding-y: 0.2rem;
-  --bs-btn-bg: var(--color-mid-steel-blue);
-  --bs-btn-hover-bg: var(--color-mid-blue-slate);
-  --bs-btn-active-bg: var(--color-mid-blue-slate);
-}
-
-.btn-layer-menu {
   --bs-btn-color: var(--color-mid-steel-blue);
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: var(--color-mid-steel-blue);
-  --bs-btn-hover-color: #fff;
-  --bs-btn-active-color: #fff;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--color-mid-steel-blue);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--color-mid-blue-slate);
+  --bs-btn-active-bg: var(--color-light-steel-blue);
+  --bs-btn-active-border-color: transparent;
+}
+
+/* a touch screen keeps the hover state after a tap */
+@media (hover: hover) {
+  .btn-layer-actions {
+    --bs-btn-hover-color: var(--color-mid-blue-slate);
+    --bs-btn-hover-bg: var(--color-light-steel-blue);
+  }
 }

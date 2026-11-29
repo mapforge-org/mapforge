@@ -51,6 +51,8 @@ class Map
   field :template, type: Boolean
   field :edit_permission, type: String, default: "link" # 'private', 'link'
   field :view_permission, type: String, default: "link" # 'private', 'link', 'listed'
+  # Layer ids, the first draws on top. Empty until a user reorders the layers.
+  field :layer_order, type: Array, default: []
   # The region of the creator, used only for the preview screenshot: the screenshot browser
   # runs on the server and has no useful IP. Rounded, see docs/privacy.md.
   field :creator_center, type: Array
@@ -207,12 +209,18 @@ class Map
   # updated_at is exposed top-level so the client's reconnect handler can compare it against
   # /properties to decide whether a full reload is needed.
   def to_json(include_features: false)
-    layers_json = layers.map do |l|
+    layers_json = ordered_layers.map do |l|
       json = l.to_summary_json
       json[:geojson] = l.to_geojson if include_features
       json
     end
     { properties: properties, updated_at: updated_at, layers: layers_json }.to_json
+  end
+
+  # Layers missing from layer_order keep their created_at order and sort after the listed ones
+  def ordered_layers
+    rank = layer_order.each_with_index.to_h
+    layers.to_a.sort_by { |l| [ rank[l.id.to_s] || Float::INFINITY, l.created_at ] }
   end
 
   # flattened geojson collection of all layers
@@ -267,7 +275,9 @@ class Map
       private_id: fields["private_id"].default_val.call,
       public_id: fields["public_id"].default_val.call,
       view_count: 0, viewed_at: nil)
-    clone.layers = layers.map { |l| l.clone_with_features }
+    clone.layers = ordered_layers.map { |l| l.clone_with_features }
+    # the cloned layers have new ids
+    clone.set(layer_order: clone.layers.map { |l| l.id.to_s }) if layer_order.present?
     clone
   end
 
@@ -395,7 +405,7 @@ class Map
 
   def broadcast_update
     ActionCable.server.broadcast("map_channel_#{public_id}",
-      { event: "update_map", map: properties.as_json, map_updated_at: updated_at })
+      { event: "update_map", map: properties.as_json, layer_order: layer_order, map_updated_at: updated_at })
   end
 
   def delete_screenshot

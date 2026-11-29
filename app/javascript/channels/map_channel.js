@@ -1,6 +1,6 @@
 import consumer from 'channels/consumer'
 import { initLayersModal } from 'maplibre/controls/shared'
-import { applyLayerVisibility, createLayerInstance, destroyFeature, getLayer, initializeLayerSources, initializeLayerStyles, layers, loadLayerDefinitions, removeLayer, upsert } from 'maplibre/layers/layers'
+import { applyLayerVisibility, createLayerInstance, destroyFeature, getLayer, initializeLayerSources, initializeLayerStyles, layers, loadLayerDefinitions, orderLayers, removeLayer, upsert } from 'maplibre/layers/layers'
 import {
   initializeMaplibreProperties,
   loadedMapUpdatedAt,
@@ -8,6 +8,7 @@ import {
   reloadMapProperties,
   setBackgroundMapLayer,
   setLoadedMapUpdatedAt,
+  sortLayers,
   updateMapName
 } from 'maplibre/map'
 
@@ -160,6 +161,10 @@ export function initializeSocket () {
           // update background if properties changed
           if (initializeMaplibreProperties()) {
             setBackgroundMapLayer()
+          }
+          if (data.layer_order?.length && layers && orderLayers(data.layer_order)) {
+            sortLayers()
+            initLayersModal()
           }
           break
         case 'update_layer':

@@ -755,6 +755,13 @@ export function sortLayers () {
   const unsorted = ordered.filter(e => e.id.includes('_geojson-source') && !grouped.has(e))
   if (unsorted.length) { console.warn('sortLayers: no group for ' + unsorted.map(e => e.id).join(', ')) }
 
+  // Inside a group, a layer higher in the layers modal draws on top. Basemap layers have no rank
+  // and stay at the bottom of their group.
+  // Style layer ids end with '_' + the source id, see Layer#getStyleLayerIds.
+  const layerIndex = new Map(layers?.map((layer, i) => [layer.sourceId, i]))
+  const rank = e => layerIndex.get(e.id.slice(e.id.lastIndexOf('_') + 1)) ?? layerIndex.size
+  groups.forEach(group => group.sort((a, b) => rank(b) - rank(a)))
+
   // moveLayer(id) with no second arg moves the layer to the top. Iterating
   // bottom-to-top builds up the desired stack order.
   groups.forEach(group => {

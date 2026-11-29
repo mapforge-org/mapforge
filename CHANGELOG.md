@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2026-12
+
+* Send tracks to [Garmin Connect](https://connect.garmin.com/) as courses
+* Import maps from [uMap](https://umap-project.org/) (.umap files) and GeoJSON with Mapbox simplestyle properties
+* Support the [OpenMoji](https://openmoji.org/) icon set, and Pinhead number icons up to 50
+* Track hover card with an elevation silhouette, and elevation graphs also for tracks with gaps in the elevation data
+* Update to [Maplibre GL JS 6.20](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.20.0), 3D shapes show their exact opacity
+* Reworked feature details for tracks: stats, elevation chart with surfaces and waypoints, steepness and surface cards
+
 ## 2026-11
 
 * Tunnel and bridge detection for routed tracks, with a track color for bridge and tunnel sections
@@ -35,7 +44,7 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-08
 
-* Show an explanation when the browser has no WebGL2 support
+* If the browser has no WebGL2 support, show an explanation
 * German translations for Frontpage and Map interface
 * Search backend switched to [photon.komoot.io](https://photon.komoot.io/)
 * Option to copy search results to your map
@@ -62,7 +71,7 @@ All notable changes to this project will be documented in this file.
 ## 2026-05
 
 * Switched headline font to "Bree Serif"
-* Enhanced waymarkedtrails.org integration:
+* Improved waymarkedtrails.org integration:
   Select and copy trails to your map
 * Added indoor layer (vector data from [indoorequal](https://indoorequal.org/))
 

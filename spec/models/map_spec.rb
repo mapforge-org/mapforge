@@ -232,6 +232,24 @@ describe Map do
       expect(clone.features.count).to eq 6
       expect(clone.features.map(&:id)).not_to match_array(subject.features.map(&:id))
     end
+
+    it "keeps the layer order" do
+      subject.update!(layer_order: subject.layers.reverse.map { |l| l.id.to_s })
+      clone = subject.clone_with_layers
+
+      expect(clone.reload.ordered_layers.map(&:name)).to eq subject.ordered_layers.map(&:name)
+      expect(clone.layer_order).to eq clone.ordered_layers.map { |l| l.id.to_s }
+    end
+  end
+
+  describe "#ordered_layers" do
+    it "puts the listed layers first and keeps created_at order for the others" do
+      first, second, third = subject.layers.to_a
+      subject.update!(layer_order: [ third.id.to_s, "deleted" ])
+
+      expect(subject.ordered_layers).to eq [ third, first, second ]
+      expect(JSON.parse(subject.to_json)["layers"].pluck("id")).to eq [ third, first, second ].map { |l| l.id.to_s }
+    end
   end
 
   describe 'multi-owner support' do

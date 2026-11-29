@@ -451,20 +451,9 @@ body.map-mode-rw .ro-only {
   --bs-dropdown-padding-y: 0.3rem;
 }
 
-.map-modal:has(#query-dropdown.show),
-.map-modal:has(#import-dropdown.show) {
-  overflow-y: visible;
-}
-
-.inline-scroll:has(#query-dropdown.show),
-.inline-scroll:has(#import-dropdown.show) {
-  overflow: visible;
-  mask-image: none;
-}
-
-/* The per-layer mobile action dropdown is positioned fixed, so the overflow of the modal body does not
-   clip it. Its mask does, and a mask on the scroll container cannot stay while the menu is open. */
-.inline-scroll:has(.layer-actions-dropdown .dropdown-menu.show) { /* stylelint-disable-line no-descending-specificity */
+/* The dropdowns of the layers modal are positioned fixed, so the overflow of the modal body does not
+   clip them. Its mask does, and a mask on the scroll container cannot stay while a menu is open. */
+.inline-scroll:has(#query-dropdown.show, #import-dropdown.show, .layer-actions-dropdown .dropdown-menu.show) { /* stylelint-disable-line no-descending-specificity */
   mask-image: none;
 }
 
@@ -512,6 +501,12 @@ body.map-mode-rw .ro-only {
 
 .layer-item {
   margin-top: 1rem;
+}
+
+/* new features go to this layer */
+.layer-item.layer-item-active {
+  background: #e3ebf4;
+  border-color: var(--color-mid-steel-blue);
 }
 
 .layer-item-header {
@@ -617,12 +612,52 @@ body.map-mode-rw .ro-only {
   margin: 0;
 }
 
-.feature-drag-handle {
+/* On desktop the whole layer header drags, see initLayerSorting in controls/shared.js. The grip is a hint
+   that shows on hover and focus. */
+@media (hover: hover) and (pointer: fine) {
+  .layer-item-header:has(.layer-drag-handle),
+  .layer-item-header:has(.layer-drag-handle) span.link {
+    cursor: grab;
+  }
+
+  .layer-drag-handle,
+  .feature-drag-handle {
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  /* the whole feature line drags, see renderLayerFeatures in controls/shared.js */
+  .layer-feature-item.sortable-chosen .feature-drag-handle,
+  .layer-feature-item:has(:focus-visible) .feature-drag-handle,
+  .layer-feature-item:hover .feature-drag-handle {
+    opacity: 1;
+  }
+
+  /* the buttons and the menu do not start a drag, see the filter in initLayerSorting */
+  .layer-item.sortable-chosen .layer-drag-handle,
+  .layer-item-header:has(:focus-visible) .layer-drag-handle,
+  .layer-item-header:hover:not(:has(button:hover, .dropdown-menu:hover)) .layer-drag-handle {
+    opacity: 1;
+  }
+}
+
+.feature-drag-handle,
+.layer-drag-handle {
   cursor: grab;
   color: var(--bs-secondary-color);
   font-size: 1.25em;
-  padding: 0.2rem 0.4rem 0.2rem 0;
+  padding: 0.2rem 0.1rem 0.2rem 0;
   touch-action: none;
+}
+
+/* pulls the grip into the card padding, so the layer name moves less to the right */
+.layer-drag-handle {
+  margin-left: -0.4rem;
+}
+
+/* in line with the layer grip, which also has the margin of its header */
+.feature-drag-handle {
+  margin-left: -0.15rem;
 }
 
 /* on touch, the icon is a drag handle too, so a finger on it must not scroll the list */
@@ -659,6 +694,12 @@ body.map-mode-rw .ro-only {
   outline: 2px dashed var(--color-mid-steel-blue);
   outline-offset: -2px;
   border-radius: 0.2rem;
+}
+
+/* the layer item has a card background, so the ghost needs a visible outline */
+.layer-item.sortable-ghost {
+  outline: 2px dashed var(--color-mid-steel-blue);
+  outline-offset: -2px;
 }
 
 .layer-feature-item.sortable-chosen {
@@ -794,16 +835,33 @@ body.map-mode-rw .ro-only {
     font-size: 1rem;
   }
 
+  /* Smaller feature lines, like the layer headers */
+  .layer-feature-item {
+    font-size: 0.875rem;
+  }
+
+  .feature-icon {
+    height: 1.9rem;
+  }
+
+  .layer-feature-item .feature-icon i.bi {
+    font-size: 1.4rem !important;
+  }
+
+  .layer-feature-item .feature-details-icon {
+    --icon-size: 1.4rem;
+  }
+
   /* Smaller layer action buttons on narrow screens */
   .btn-layer-actions {
-    --bs-btn-padding-x: 0.3rem;
+    --bs-btn-padding-x: 0.15rem;
     --bs-btn-padding-y: 0.15rem;
 
     font-size: 0.85rem;
   }
 
   .layer-item-header .btn-layer-actions {
-    max-width: 2rem;
+    max-width: 1.5rem;
     max-height: 1.5rem;
   }
 
@@ -925,4 +983,11 @@ body.map-mode-rw .ro-only {
 
 #qr-viewer .qr-label {
   color: rgb(255 255 255 / 75%);
+}
+
+@media (width < 380px) {
+  /* long labels like "Ebene hinzufügen" do not fit into the half width at the normal size */
+  #layers-modal .btn-blue.dropdown-toggle {
+    font-size: 0.85rem;
+  }
 }

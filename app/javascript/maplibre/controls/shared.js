@@ -8,8 +8,8 @@ import { initializeSearchControl } from 'maplibre/controls/search'
 import { draw, unselect } from 'maplibre/edit'
 import { featureIcon, getFeatureTypeName, resetHighlightedFeature } from 'maplibre/feature'
 import { garminCourseUrl } from 'maplibre/feature/details'
-import { activeLayer, layers, moveFeature } from 'maplibre/layers/layers'
-import { map, mapProperties } from 'maplibre/map'
+import { activeLayer, layers, moveFeature, orderLayers } from 'maplibre/layers/layers'
+import { map, mapProperties, sortLayers } from 'maplibre/map'
 
 export class ControlGroup {
   constructor (controls) {
@@ -187,8 +187,8 @@ function updateFeatureCount (ul, layer) {
   layerElement.querySelector('.layer-empty-note')?.classList.toggle('hidden', count > 0)
 }
 
-// Shared by all feature lists: after a drop into another list, the click lands in the target list
-let draggingFeature = false
+// Shared by all feature lists and the layer list: after a drop into another list, the click lands in the target list
+let dragging = false
 
 // The fallback ghost ignores the pointer, so the element under it is the drop target.
 // Only the header line of another geojson layer counts.
@@ -274,7 +274,7 @@ function renderLayerFeatures (layerElement, layer) {
     ul.classList.add('feature-drop-list')
     // Swallow the click that fires after a drop so reordering never selects a feature
     ul.addEventListener('click', e => {
-      if (draggingFeature) { e.stopPropagation(); e.preventDefault() }
+      if (dragging) { e.stopPropagation(); e.preventDefault() }
     }, true)
     const onPointerMove = e => highlightDropHeader(dropHeaderAt(e, layerElement))
     // Loaded lazily so the lib is never fetched in read-only mode, where features can't be reordered
@@ -290,14 +290,14 @@ function renderLayerFeatures (layerElement, layer) {
         // consistent touch + mouse behaviour and styling
         forceFallback: true,
         onStart: () => {
-          draggingFeature = true
+          dragging = true
           document.addEventListener('pointermove', onPointerMove)
         },
         onEnd: evt => {
           document.removeEventListener('pointermove', onPointerMove)
           highlightDropHeader(null)
           // reset after the post-drop click has been processed
-          setTimeout(() => { draggingFeature = false }, 0)
+          setTimeout(() => { dragging = false }, 0)
           const feature = layer.geojson.features.find(f => f.id === evt.item.dataset.featureId)
 
           // A drop on the name of a geojson layer, also a collapsed one
@@ -347,13 +347,22 @@ export function initLayersModal () {
     e.innerHTML = ''
     const template = document.querySelector('#layer-item-template')
     const geojsonLayers = layers.filter(l => l.type === 'geojson')
-    layers.forEach(layer => {
+    const sortable = window.gon.map_mode === 'rw' && layers.length > 1
+    layers.forEach((layer, index) => {
       let features = layer?.geojson?.features || []
       const layerElement = template.cloneNode(true)
       layerElement.id = 'layer-list-' + layer.id
       layerElement.setAttribute('data-layer-id', layer.id)
       layerElement.setAttribute('data-layer-type', layer.type)
       const head = layerElement.querySelector('.layer-name')
+      if (sortable) {
+        const handle = document.createElement('span')
+        handle.classList.add('layer-drag-handle', 'flex-center')
+        handle.innerHTML = '<i class="bi bi-grip-vertical"></i>'
+        layerElement.querySelector('.layer-item-header').prepend(handle)
+        if (index > 0) { layerElement.querySelector('button.layer-move-up').classList.remove('hidden') }
+        if (index < layers.length - 1) { layerElement.querySelector('button.layer-move-down').classList.remove('hidden') }
+      }
 
       const layerName = layer.name || window.__('Layer elements')
       // Regex to match a leading emoji (covers most common emoji including compound ones)
@@ -402,23 +411,21 @@ export function initLayersModal () {
       // With one geojson layer there is nothing to choose, and a hidden layer cannot be active
       if (layer.type === 'geojson' && window.gon.map_mode === 'rw' && geojsonLayers.length > 1 &&
         layer.show !== false) {
-        let pen = document.createElement('i')
         if (layer === activeLayer()) {
-          pen.classList.add('bi', 'bi-pencil-fill', 'small', 'me-2')
-          pen.title = window.__('New features go to this layer')
+          layerElement.classList.add('layer-item-active')
         } else {
-          const icon = pen
+          const icon = document.createElement('i')
           icon.classList.add('bi', 'bi-pencil', 'small')
-          pen = document.createElement('button')
+          const pen = document.createElement('button')
           pen.type = 'button'
           pen.classList.add('btn', 'btn-link', 'p-0', 'me-2', 'text-reset', 'opacity-50', 'layer-active')
           pen.title = window.__('Add new features to this layer')
           pen.dataset.action = 'click->map--layers#activateLayer'
           pen.appendChild(icon)
+          pen.dataset.toggle = 'tooltip'
+          pen.dataset.bsTrigger = 'hover'
+          head.parentNode.appendChild(pen)
         }
-        pen.dataset.toggle = 'tooltip'
-        pen.dataset.bsTrigger = 'hover'
-        head.parentNode.appendChild(pen)
       }
       if (layer.type === 'geojson' && window.gon.map_mode === 'rw') {
         layerElement.querySelector('button.layer-rename').classList.remove('hidden')
@@ -453,8 +460,7 @@ export function initLayersModal () {
       // expand layer items when there is only one layer
       if (layers.length === 1 || expanded.has(layer.id)) {
         layerElement.querySelector('.layer-content').classList.remove('hidden')
-        layerElement.querySelector('.layer-item-header i').classList.remove('bi-caret-right-fill')
-        layerElement.querySelector('.layer-item-header i').classList.add('bi-caret-down-fill')
+        layerElement.querySelector('.layer-item-header .link > i').classList.replace('bi-caret-right-fill', 'bi-caret-down-fill')
       }
       dom.initTooltips(layerElement)
 
@@ -465,8 +471,47 @@ export function initLayersModal () {
         layerElement.querySelector('.layer-content').appendChild(newNode)
       }
     })
+    if (sortable) { initLayerSorting(e) }
     // queued after the feature list tasks, so the lists have their height again
     setTimeout(() => { scroller.scrollTop = scrollTop }, 0)
+  })
+}
+
+export function applyLayerOrder (order) {
+  orderLayers(order)
+  sortLayers()
+  sendMessage('update_map', { layer_order: order })
+}
+
+// The list element stays across rebuilds, so it keeps its one Sortable. Without handles, as with
+// one layer or in read-only mode, nothing can be dragged.
+function initLayerSorting (list) {
+  import('sortablejs').then(({ default: Sortable }) => {
+    if (Sortable.get(list)) { return }
+    // Swallow the click that fires after a drop, which would expand or collapse the layer
+    list.addEventListener('click', e => {
+      if (dragging) { e.stopPropagation(); e.preventDefault() }
+    }, true)
+    Sortable.create(list, {
+      // A finger on the whole header would block scrolling the list, so touch drags by the grip only
+      handle: window.matchMedia('(pointer: coarse)').matches
+        ? '.layer-drag-handle' : '.layer-item-header:has(.layer-drag-handle)',
+      filter: 'button, input, .dropdown-menu',
+      preventOnFilter: false,
+      // below this many pixels of movement, a press stays a click that expands the layer
+      fallbackTolerance: 3,
+      draggable: '.layer-item',
+      group: 'layers',
+      animation: 150,
+      forceFallback: true,
+      onStart: () => { dragging = true },
+      onEnd: evt => {
+        // reset after the post-drop click has been processed
+        setTimeout(() => { dragging = false }, 0)
+        if (evt.oldIndex === evt.newIndex) { return }
+        applyLayerOrder(Array.from(list.querySelectorAll(':scope > .layer-item'), el => el.dataset.layerId))
+      }
+    })
   })
 }
 

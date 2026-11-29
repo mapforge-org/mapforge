@@ -57,7 +57,7 @@ class MapsController < ApplicationController
         gon.map_properties = @map_properties
         gon.client_center = @client_center
         gon.client_zoom = @client_zoom
-        gon.map_layers = @map.layers.map(&:to_summary_json)
+        gon.map_layers = @map.ordered_layers.map(&:to_summary_json)
         gon.map_updated_at = @map.updated_at
         gon.garmin_course_ids = @user&.garmin_course_ids || {}
 
@@ -119,7 +119,7 @@ class MapsController < ApplicationController
   # Endpoint for reloading map properties
   def properties
     properties = { properties: @map.properties, updated_at: @map.updated_at,
-                   layers: @map.layers.map(&:to_summary_json) }
+                   layers: @map.ordered_layers.map(&:to_summary_json) }
     render json: properties
   end
 

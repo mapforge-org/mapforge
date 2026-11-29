@@ -209,6 +209,15 @@ export function removeLayer(layer) {
   removeGeoJSONSource(layer.sourceId)
 }
 
+// Same rule as Map#ordered_layers: layers missing from the order keep their place after the listed ones.
+// Returns true when the order changed.
+export function orderLayers(order) {
+  const before = layers.map(l => l.id).join()
+  const rank = new Map(order.map((id, i) => [id, i]))
+  layers.sort((a, b) => (rank.get(a.id) ?? order.length) - (rank.get(b.id) ?? order.length))
+  return layers.map(l => l.id).join() !== before
+}
+
 // Puts the show setting of a layer on the map, with rebuild after a change of its settings.
 // initialize() re-adds the style layers as visible, so a hidden layer is never initialized, and
 // overpass and wikipedia would fetch their data for nothing. A hidden layer drops its outdated

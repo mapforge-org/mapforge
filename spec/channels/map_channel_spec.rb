@@ -93,6 +93,26 @@ RSpec.describe MapChannel, type: :channel do
     end
   end
 
+  describe "#update_map with a layer order" do
+    let!(:other) { map.layers.create!(type: "geojson") }
+
+    it "stores the order and broadcasts it" do
+      subscribe(map_id: map.private_id)
+      order = [ other.id.to_s, layer.id.to_s ]
+
+      expect { perform :update_map, map_id: map.private_id, layer_order: order }
+        .to have_broadcasted_to("map_channel_#{map.public_id}").with(hash_including(layer_order: order))
+      expect(map.reload.ordered_layers).to eq [ other, layer ]
+    end
+
+    it "turns a bad value into a list of strings" do
+      subscribe(map_id: map.private_id)
+      perform :update_map, map_id: map.private_id, layer_order: { "$ne" => 1 }
+
+      expect(map.reload.layer_order).to all(be_a(String))
+    end
+  end
+
   describe "#new_feature" do
     let(:second) { create(:layer, map: map) }
 
@@ -147,6 +167,16 @@ RSpec.describe MapChannel, type: :channel do
 
       expect(map.reload.layers.first.id.to_s).to eq layer_id
       expect(map.layers.geojson.first.id.to_s).to eq layer_id
+    end
+
+    it "puts the layer first into a layer order" do
+      other = map.layers.create!(type: "geojson")
+      map.update!(layer_order: [ other.id.to_s, layer.id.to_s ])
+      subscribe(map_id: map.private_id)
+      layer_id = BSON::ObjectId.new.to_s
+      perform :new_layer, id: layer_id, map_id: map.private_id, type: "geojson", first: true
+
+      expect(map.reload.ordered_layers.map { |l| l.id.to_s }).to eq [ layer_id, other.id.to_s, layer.id.to_s ]
     end
 
     it "skips invalid features and keeps the valid ones" do
