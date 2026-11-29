@@ -133,7 +133,7 @@ function qrSvg (qr) {
     }
   }
   const eyes = [[0, 0], [n - 7, 0], [0, n - 7]].map(([x, y]) =>
-    `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="2" fill="none" stroke="#4D7A9C"/>` +
+    `<rect x="${x + 0.5}" y="${y + 0.5}" width="6" height="6" rx="2" fill="none" stroke="#354620"/>` +
     `<rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="1" fill="#B85E1E"/>`
   ).join('')
   const center = n / 2

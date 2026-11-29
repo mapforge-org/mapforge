@@ -42,17 +42,18 @@
   --color-mid-brown: #8C4718;
   --color-mid-chili: #CA3C25;
   --color-mid-steel-blue: #4D7A9C;
-  --color-mid-blue-slate: #3D607B;
   --color-dark-smoky-black: #1D1A05;
   --color-dark-charcoal: #354A51;
   --color-dark-moss-green: #354620;
-  --color-light-blue-slate: color-mix(in srgb, var(--color-mid-blue-slate) 20%, var(--color-white));
-  --color-light-anti-flash: #f1f3f6;
-  --color-light-platinum: #dfe4eb;
+  --color-dark-olive: #27341A;
+  --color-light-moss: color-mix(in srgb, var(--color-dark-moss-green) 15%, var(--color-light-paper));
+  --color-light-paper: #FAF8F2;
+  --color-light-stone: #EEECE2;
+  --color-light-bone: #E2DFD3;
+  --color-dark-ink: #22261A;
   --color-mid-cool-gray: #97a0ae;
   --color-mid-gray: #6b7280;
   --color-dark-slate: #475569;
-  --color-dark-gunmetal: #1f2937;
   --color-mid-coral-red: #ef4444;
   --color-mid-red: #dc2626;
   --color-white: #FFF;
@@ -66,7 +67,6 @@
   --color-dark-davys-gray: #555;
   --color-dark-jet: #333;
   --color-dark-eerie-black: #222;
-  --color-light-ghost-white: #F8FAFC;
   --color-light-pewter: #CFD5DE;
   --color-light-french-gray: #C3C8D0;
   --color-mid-slate-gray: #6C757D;
@@ -121,33 +121,33 @@
   --btn-border: var(--color-mid-slate-gray);
   --btn-border-strong: var(--color-dark-gray);
   --btn-focus-shadow-rgb: var(--color-mid-slate-gray-rgb);
-  --action-color: var(--color-mid-steel-blue);
-  --action-strong: var(--color-mid-blue-slate);
-  --action-surface: var(--color-light-steel-blue);
-  --action-surface-subtle: var(--color-light-platinum);
+  --action-color: var(--color-dark-moss-green);
+  --action-strong: var(--color-dark-olive);
+  --action-surface: var(--color-light-teagreen);
+  --action-surface-subtle: var(--color-light-stone);
 
   /* Map controls */
-  --ctrl-button-color: var(--color-mid-blue-slate);
-  --ctrl-hover-color: var(--color-light-blue-slate);
+  --ctrl-button-color: var(--color-dark-moss-green);
+  --ctrl-hover-color: var(--color-light-moss);
 
   /* The map control icons are SVGs with a fixed fill: brightness(0) flattens one to black,
      the rest tints it to --ctrl-button-color, or to --text-inverse on an active button */
-  --ctrl-icon-filter: brightness(0) invert(61%) sepia(19%) saturate(969%) hue-rotate(163deg) brightness(54%) contrast(91%);
+  --ctrl-icon-filter: brightness(0) invert(22%) sepia(34%) saturate(570%) hue-rotate(45deg) brightness(100%) contrast(97%);
   --ctrl-icon-active-filter: brightness(0) invert(1);
 
   /* The feature modal, the hover card and other white panels */
-  --ui-panel: var(--color-white);
-  --ui-text-strong: var(--color-dark-gunmetal);
+  --ui-panel: var(--color-light-paper);
+  --ui-text-strong: var(--color-dark-ink);
   --ui-text: var(--color-dark-slate);
   --ui-text-muted: var(--color-mid-gray);
   --ui-text-subtle: var(--color-mid-cool-gray);
   --ui-text-faint: var(--color-mid-battleship-gray);
-  --ui-border: var(--color-light-platinum);
+  --ui-border: var(--color-light-bone);
   --ui-control-border: var(--color-light-pewter);
   --ui-outline: var(--color-mid-silver);
-  --ui-surface: var(--color-light-anti-flash);
-  --ui-fill: var(--color-light-platinum);
-  --ui-hover-bg: var(--color-light-ghost-white);
+  --ui-surface: var(--color-light-stone);
+  --ui-fill: var(--color-light-bone);
+  --ui-hover-bg: var(--color-light-stone);
   --ui-handle: var(--color-light-silver);
   --ui-handle-hover: var(--color-mid-sonic-silver);
   --close-btn-color: var(--color-dark-davys-gray);
@@ -206,7 +206,7 @@
   --terminal-green: var(--color-mid-pistachio);
 
   /* A data URI cannot read a CSS variable: white halo, stroke in --ctrl-button-color */
-  --menu-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='4' d='M4 7h22M4 15h22M4 23h22'/%3e%3cpath stroke='%233D607B' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --menu-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='4' d='M4 7h22M4 15h22M4 23h22'/%3e%3cpath stroke='%23354620' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 html,
