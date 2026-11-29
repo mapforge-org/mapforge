@@ -343,6 +343,7 @@ body:has(#map-mode-badge) .layer-popover {
   will-change: transform;
   contain: layout;
   background: color-mix(in srgb, var(--ui-panel) 90%, transparent);
+  border: 1px solid var(--ui-border);
   border-radius: 50%;
   padding: 0.3rem;
 }

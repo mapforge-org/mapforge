@@ -113,6 +113,10 @@ export default class extends Controller {
     if (fullscreen) {
       const modal = this.element
       this.application.getControllerForElementAndIdentifier(modal, 'feature--modal')?.pullUpModal(modal)
+      // inset: 0 anchors the editor at the top of the scrolled content, not at the visible area
+      modal.querySelector('.feature-modal-scroll').scrollTo(0, 0)
+    } else {
+      container.scrollIntoView({ block: 'nearest' })
     }
   }
 

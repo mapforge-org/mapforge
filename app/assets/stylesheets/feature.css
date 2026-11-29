@@ -336,6 +336,10 @@ img[src*="/icon-sets/fontawesome/"] {
   padding: 0.7rem;
 }
 
+.feature-modal-scroll:has(.raw-json-editor.fullscreen) {
+  overflow-y: hidden;
+}
+
 .raw-json-editor.fullscreen textarea {
   flex: 1;
   min-height: 0;
@@ -565,12 +569,12 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 
 /* one height for glyphs and images. The fs-3 of the glyphs from featureIcon is !important. */
 :is(.feature-onclick-toggle, .feature-onclick-menu) i.bi {
-  font-size: 1.2rem !important;
-  line-height: 1.2rem;
+  font-size: 1rem !important;
+  line-height: 1rem;
 }
 
 :is(.feature-onclick-toggle, .feature-onclick-menu) .feature-details-icon {
-  --icon-size: 1.4rem;
+  --icon-size: 1.2rem;
 
   height: var(--icon-size);
   margin: 0;
