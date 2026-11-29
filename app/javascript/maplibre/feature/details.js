@@ -110,13 +110,29 @@ function formatDuration (seconds) {
   return `≈ ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')} h`
 }
 
+const LOG_TIME = /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/
+
+// A µlogger track stores no times, but each logged point in its layer has the log time as title.
+// The "YYYY-MM-DD HH:MM:SS" titles sort like the times, so only the first and last one get parsed.
+function trackTimeStat (feature) {
+  if (feature.properties.route) { return null }
+  const times = (getLayer(feature.id)?.geojson?.features || [])
+    .filter(point => point.geometry.type === 'Point' && LOG_TIME.test(point.properties?.title))
+    .map(point => point.properties.title)
+    .sort()
+  if (times.length < 2) { return null }
+  const seconds = (Date.parse(times.at(-1).replace(' ', 'T')) - Date.parse(times[0].replace(' ', 'T'))) / 1000
+  return seconds > 0 && stat(icon('bi-stopwatch'), window.__('Track time'), formatDuration(seconds))
+}
+
 function statsHtml (feature, profile) {
   const duration = feature.properties.route?.duration
   return isLine(feature) ? [
     stat(LENGTH_ICON, window.__('Length'), formatLength(length(feature))),
     profile?.eles && stat(icon('bi-arrow-up'), window.__('Ascent'), f.formatNumber(profile.gain) + ' m'),
     profile?.eles && stat(icon('bi-arrow-down'), window.__('Descent'), f.formatNumber(profile.loss) + ' m'),
-    duration && stat(icon('bi-clock'), TIME_LABELS[routeKind(feature)] || TIME_LABELS.foot, formatDuration(duration))
+    duration && stat(icon('bi-clock'), TIME_LABELS[routeKind(feature)] || TIME_LABELS.foot, formatDuration(duration)),
+    trackTimeStat(feature)
   ].filter(Boolean) : []
 }
 
