@@ -64,7 +64,7 @@ export default class extends Controller {
     copyToClipboard(viewLink, window.__('View link copied'), e.currentTarget)
   }
 
-  // A tap lands on the icon or the badge inside the link, so only
+  // A tap lands on the icon or the label inside the link, so only
   // currentTarget carries the href.
   nativeShare (e) {
     if (!navigator.share) { return }

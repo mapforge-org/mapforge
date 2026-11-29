@@ -62,6 +62,15 @@
   max-height: calc(100vh - 6rem);
 }
 
+/* Keeps the first lines of the text clear of the close button. The other
+   modals have a header row below the button. */
+#description-content::before {
+  content: "";
+  float: right;
+  width: 2.75rem;
+  height: 2.3rem;
+}
+
 details.feature-section-card > summary {
   cursor: pointer;
 }
@@ -318,15 +327,22 @@ details.feature-section-card > summary {
 
 /* Share modal */
 
-#share-ownership-link, #share-edit-link, #share-view-link {
+.share-link, .share-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.share-link {
   min-height: 2.5rem;
 }
 
-#share-ownership-link a, #share-edit-link a, #share-view-link a {
+.share-link > a {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  min-width: 0;
   height: 100%;
 }
 
@@ -349,11 +365,6 @@ body.map-mode-rw .ro-only {
   text-transform: uppercase;
   letter-spacing: 0.3px;
   white-space: nowrap;
-}
-
-.badge-owner, .badge-edit, .badge-view {
-  background-color: color-mix(in srgb, var(--text-inverse) 30%, transparent);
-  color: var(--text-inverse);
 }
 
 #share-modal .form-floating > .form-select {
@@ -431,10 +442,28 @@ body.map-mode-rw .ro-only {
   }
 }
 
+.btn-blue .copy-link {
+  color: inherit !important;
+}
+
+/* The default dark check icon disappears on the dark button */
+.btn-blue .copy-success {
+  color: var(--brand-accent-light) !important;
+  font-size: 1.25rem;
+  -webkit-text-stroke: 0.6px;
+}
+
+.share-avatars {
+  display: flex;
+  flex-shrink: 0;
+}
+
 #share-ownership-link .map-avatar {
   border-radius: 50%;
-  display: inline-block;
-  vertical-align: text-bottom;
+}
+
+#share-ownership-link .map-avatar + .map-avatar {
+  margin-inline-start: -0.5rem;
 }
 
 /* Layers modal */
@@ -872,10 +901,6 @@ body.map-mode-rw .ro-only {
     padding: 0.5rem 0.3rem;
   }
 
-  #share-modal .permission-badge {
-    display: none;
-  }
-
   #confirmation-content {
     text-align: center;
   }
@@ -923,6 +948,22 @@ body.map-mode-rw .ro-only {
 
   .map-modal-header {
     padding: 0 0.4rem;
+  }
+
+  #share-modal .feature-section-card {
+    padding-inline: 0.3rem;
+  }
+
+  .share-link {
+    padding-inline: 0.5rem 0.25rem;
+  }
+
+  .share-link-actions {
+    gap: 0;
+  }
+
+  .share-link-actions .copy-link {
+    min-width: 1.6rem;
   }
 }
 
