@@ -6,7 +6,7 @@
   padding: 0;
   overflow: hidden;
   margin: 0.4rem 1rem 1.5rem;
-  border: 1px solid #d9dde5;
+  border: 1px solid var(--ui-border);
   border-radius: 1rem;
 }
 
@@ -37,14 +37,14 @@
   line-height: 1.3;
   font-family: "Bree Serif", serif;
   font-weight: 400;
-  color: #4b5563;
+  color: var(--ui-text);
 }
 
 #edit-buttons.feature-edit-tabs {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  border-bottom: 1px solid #dde2ea;
+  border-bottom: 1px solid var(--ui-border);
   padding: 0 0.7rem;
 }
 
@@ -54,7 +54,7 @@
   border: 0;
   border-bottom: 3px solid transparent;
   background: transparent;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
   padding: 0.8rem 0.5rem 0.3rem;
   font-weight: 500;
   white-space: nowrap;
@@ -103,17 +103,17 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 1px solid #ef4444;
+  border: 1px solid var(--danger-border);
   border-radius: 0.65rem;
-  color: #dc2626;
-  background-color: #fff5f5;
+  color: var(--danger-color);
+  background-color: var(--danger-surface);
   padding: 0.55rem 0.9rem;
   font-weight: 500;
 }
 
 @media (hover: hover) {
   .feature-delete-btn:hover {
-    background-color: #fee2e2;
+    background-color: var(--danger-surface-hover);
   }
 }
 
@@ -144,7 +144,7 @@
 }
 
 #feature-details-body tbody {
-  background-color: var(--color-light-beige);
+  background-color: var(--surface-tinted);
 }
 
 #feature-details-body td {
@@ -283,7 +283,7 @@
 img[src*="/icon-sets/pinhead/"],
 img[src*="/icon-sets/fontawesome/"] {
   /* a gradient and not a border-radius, which would clip the corners of a wide icon */
-  background: radial-gradient(circle closest-side, var(--color-dark-charcoal) 97%, transparent);
+  background: radial-gradient(circle closest-side, var(--marker-icon-bg) 97%, transparent);
   padding: 3px;
   margin: -3px;
 }
@@ -298,7 +298,7 @@ img[src*="/icon-sets/fontawesome/"] {
   }
 
   .nav-icon {
-    color: #6b7280;
+    color: var(--ui-text-muted);
     display: inline-flex;
     align-items: center;
     vertical-align: middle;
@@ -306,7 +306,7 @@ img[src*="/icon-sets/fontawesome/"] {
 
   @media (hover: hover) {
     .nav-icon:hover {
-      color: var(--color-mid-steel-blue);
+      color: var(--action-color);
     }
   }
 }
@@ -332,7 +332,7 @@ img[src*="/icon-sets/fontawesome/"] {
   z-index: 5;
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--ui-panel);
   padding: 0.7rem;
 }
 
@@ -350,7 +350,7 @@ img[src*="/icon-sets/fontawesome/"] {
 }
 
 #feature-edit-raw .error {
-  color: red;
+  color: var(--danger-color);
 }
 
 .editor-toolbar {
@@ -417,8 +417,8 @@ img[src*="/icon-sets/fontawesome/"] {
 }
 
 .feature-section-card {
-  background: #f1f3f6;
-  border: 1px solid #dfe4eb;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
   border-radius: 0.9rem;
   padding: 0.5rem 0.7rem;
   margin-bottom: 0.8rem;
@@ -431,23 +431,23 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 }
 
 .feature-section-title {
-  color: #97a0ae;
+  color: var(--ui-text-subtle);
   font-weight: 700;
   letter-spacing: 0.07rem;
   margin-bottom: 0.2rem;
 }
 
 #feature-edit-ui .btn-secondary, .osm-action {
-  background-color: #fff;
-  border-color: #d6dbe4;
-  color: #475569;
+  background-color: var(--ui-panel);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
 }
 
 @media (hover: hover) {
   #feature-edit-ui .btn-secondary:hover, .osm-action:hover {
-    background-color: #f8fafc;
-    border-color: #cdd5e1;
-    color: #475569;
+    background-color: var(--ui-hover-bg);
+    border-color: var(--ui-control-border);
+    color: var(--ui-text);
   }
 }
 
@@ -457,7 +457,7 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 .segmented {
   border-radius: 8px;
   overflow: hidden;
-  border: 2px solid rgb(0 0 0 / 10%);
+  border: 2px solid color-mix(in srgb, var(--ui-tint) 10%, transparent);
 }
 
 .segmented .btn {
@@ -470,12 +470,12 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
   border: 0;
   border-radius: 0;
   font-size: 1rem;
-  background-color: #fff;
+  background-color: var(--ui-panel);
   color: var(--ctrl-button-color);
 }
 
 .segmented .btn + .btn {
-  border-left: 1px solid #0000001c;
+  border-left: 1px solid var(--ui-divider);
 }
 
 @media (hover: hover) {
@@ -486,7 +486,7 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 
 .segmented .btn.active {
   background-color: var(--ctrl-button-color);
-  color: #FFF;
+  color: var(--text-inverse);
 }
 
 /* A toggle button carries the preview of what it holds, an empty one must add no gap. */
@@ -504,7 +504,7 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
   display: inline-block;
   width: 1.5rem;
   height: 1.5rem;
-  border: 1px solid rgb(0 0 0 / 15%);
+  border: 1px solid color-mix(in srgb, var(--ui-tint) 15%, transparent);
   border-radius: 4px;
   background-size: 16px 16px;
   vertical-align: middle;
@@ -632,7 +632,7 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 
 /* a solid glyph in the full button color weighs as much as the active cell */
 :is(#marker-shape-ui, #desc-shape-ui) .segmented .btn:not(.active) {
-  color: color-mix(in srgb, var(--ctrl-button-color) 70%, #FFF);
+  color: color-mix(in srgb, var(--ctrl-button-color) 70%, var(--ui-panel));
 }
 
 /* bi-geo-alt-fill carries more empty padding in its glyph box than the circle and square
@@ -656,10 +656,10 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 .stepper-btn {
   width: 2.2rem;
   height: 2.2rem;
-  border: 1px solid #d6dbe4;
+  border: 1px solid var(--ui-border);
   border-radius: 0.5rem;
-  background-color: #fff;
-  color: #475569;
+  background-color: var(--ui-panel);
+  color: var(--ui-text);
   font-size: 1.2rem;
   font-weight: 600;
   line-height: 1;
@@ -671,14 +671,14 @@ body:not(.map-mode-rw) .feature-section-card:has(#map-description-view:empty) {
 }
 
 .stepper-btn:active {
-  background-color: #e2e8f0;
+  background-color: var(--ui-fill);
 }
 
 .stepper-val {
   min-width: 2rem;
   text-align: center;
   font-size: 0.9rem;
-  color: #64748b;
+  color: var(--ui-text-muted);
 }
 
 :is(#line-width-ui, #outline-width-ui, #opacity-ui, #fill-extrusion-height-ui) :is(.stepper-val, [id$="-val"]) {
@@ -741,11 +741,11 @@ em-emoji-picker {
 }
 
 input {
-  accent-color: var(--color-light-steel-blue);
+  accent-color: var(--action-surface);
 }
 
 .EasyMDEContainer button { /* stylelint-disable-line */
-  color: #000;
+  color: var(--text-strong);
 }
 
 .feature-details-card-header {
@@ -760,7 +760,7 @@ input {
 .feature-details-card-header h5 {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
   margin-bottom: 0;
 }
 
@@ -781,7 +781,7 @@ input {
 
 .extras-totals-chevron {
   font-size: 0.65rem;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
   opacity: 0.75;
   margin-top: -0.35rem;
 }
@@ -795,7 +795,7 @@ input {
 
 /* without tabs, the line goes below the header */
 .feature-modal-top:has(#edit-buttons.hidden) {
-  border-bottom: 1px solid #dde2ea;
+  border-bottom: 1px solid var(--ui-border);
 }
 
 .feature-symbol {
@@ -806,7 +806,7 @@ input {
   width: 3rem;
   height: 3rem;
   border-radius: 0.8rem;
-  background: var(--symbol-tint, #f1f3f6);
+  background: var(--symbol-tint, var(--ui-surface));
 }
 
 .feature-heading {
@@ -820,7 +820,7 @@ input {
   text-overflow: ellipsis;
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--ui-text-muted);
 }
 
 #feature-details-modal .modal-close-button {
@@ -828,7 +828,7 @@ input {
   width: 2.4rem;
   height: 2.4rem;
   border-radius: 0.6rem;
-  background: #eef0f3;
+  background: var(--ui-surface);
 }
 
 .feature-stats {
@@ -837,9 +837,9 @@ input {
   gap: 0.5rem;
   padding: 0.7rem 0.9rem;
   margin-bottom: 0.9rem;
-  border: 1px solid #dfe4eb;
+  border: 1px solid var(--ui-border);
   border-radius: 0.9rem;
-  background: #f1f3f6;
+  background: var(--ui-surface);
 }
 
 .feature-stat-label {
@@ -847,14 +847,14 @@ input {
   align-items: center;
   gap: 0.25rem;
   font-size: 0.7rem;
-  color: #6b7280;
+  color: var(--ui-text-muted);
   white-space: nowrap;
 }
 
 .feature-stat-value {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #1f2937;
+  color: var(--ui-text-strong);
   white-space: nowrap;
 }
 
@@ -899,7 +899,7 @@ input {
   margin: 0.2rem 0 0.5rem;
   font-family: "Bree Serif", serif;
   font-size: 0.95rem;
-  color: #1f2937;
+  color: var(--ui-text-strong);
 }
 
 .grade-icon, .card-icon {
@@ -929,10 +929,10 @@ input {
   margin-top: -0.3rem;
   padding: 0.3rem 0.8rem;
   border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--color-mid-ecru) 35%, #fff);
+  background: color-mix(in srgb, var(--highlight-color) 35%, var(--ui-panel));
   font-size: 0.8rem;
   font-weight: 600;
-  color: #1f2937;
+  color: var(--ui-text-strong);
 
   .hover-position {
     justify-content: center;
@@ -942,11 +942,11 @@ input {
   .here-hint {
     display: none;
     font-weight: 400;
-    color: #6b7280;
+    color: var(--ui-text-muted);
   }
 
   &.idle {
-    background: #f6f7f9;
+    background: var(--ui-hover-bg);
 
     .hover-position {
       display: none;
@@ -991,29 +991,29 @@ input {
 }
 
 .swatch-unknown {
-  background: repeating-linear-gradient(-45deg, #c3c8d0 0 1.5px, #f1f3f6 1.5px 4px);
+  background: repeating-linear-gradient(-45deg, var(--ui-control-border) 0 1.5px, var(--ui-surface) 1.5px 4px);
 }
 
 .extras-totals-label {
   flex-grow: 1;
-  color: #1f2937;
+  color: var(--ui-text-strong);
 }
 
 .extras-totals-row:has(.swatch-unknown) .extras-totals-label {
-  color: #6b7280;
+  color: var(--ui-text-muted);
 }
 
 .extras-totals-stats {
-  color: #6b7280;
+  color: var(--ui-text-muted);
   white-space: nowrap;
 }
 
 .extras-totals-spots {
   margin-top: 0.4rem;
   padding-top: 0.4rem;
-  border-top: 1px solid #dfe4eb;
+  border-top: 1px solid var(--ui-border);
   font-size: 0.78rem;
-  color: #374151;
+  color: var(--ui-text-strong);
 }
 
 .feature-modal-footer {
@@ -1027,8 +1027,8 @@ input {
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.7rem 1rem;
-  border-top: 1px solid #dde2ea;
-  background: rgb(255 255 255 / 95%);
+  border-top: 1px solid var(--ui-border);
+  background: color-mix(in srgb, var(--ui-panel) 95%, transparent);
 }
 
 /* the edit tabs hide the details body, the export belongs to the details tab */
@@ -1038,7 +1038,7 @@ input {
 
 .feature-export-label {
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--ui-text-muted);
 }
 
 .feature-export-buttons {
@@ -1052,10 +1052,10 @@ input {
   align-items: center;
   gap: 0.35rem;
   padding: 0.3rem 0.65rem;
-  border: 1px solid #cfd5de;
+  border: 1px solid var(--ui-control-border);
   border-radius: 0.5rem;
-  background: #fff;
-  color: #1f2937;
+  background: var(--ui-panel);
+  color: var(--ui-text-strong);
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
@@ -1134,7 +1134,7 @@ input {
 
 /* Details modal for an element of OpenStreetMap, see overpassDescription */
 .osm-subtitle {
-  color: #97a0ae;
+  color: var(--ui-text-subtle);
   font-size: 0.9rem;
   margin: -0.2rem 0 0.7rem;
 }
@@ -1159,12 +1159,12 @@ input {
 }
 
 .osm-row + .osm-row {
-  border-top: 1px solid #dfe4eb;
+  border-top: 1px solid var(--ui-border);
 }
 
 .osm-key {
   font-weight: 600;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
 }
 
 /* the key is a link to taginfo, but it reads as the label of the row */
@@ -1202,7 +1202,7 @@ input {
 }
 
 .osm-chip {
-  background: #dde5ee;
+  background: var(--ui-fill);
   border-radius: 0.4rem;
   padding: 0.1rem 0.5rem;
   font-size: 0.85rem;
@@ -1210,11 +1210,11 @@ input {
 
 .osm-code {
   display: block;
-  background: #fff;
-  border: 1px solid #dfe4eb;
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
   border-radius: 0.4rem;
   padding: 0.35rem 0.5rem;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
@@ -1225,11 +1225,11 @@ input {
 }
 
 .osm-yes {
-  color: #3fa34d;
+  color: var(--success-color);
 }
 
 .osm-no {
-  color: #97a0ae;
+  color: var(--ui-text-subtle);
 }
 
 .osm-actions {

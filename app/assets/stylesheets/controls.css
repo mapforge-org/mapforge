@@ -12,7 +12,7 @@
 }
 
 .maplibregl-ctrl-group div + div {
-  border-top: 1px solid #0000001c;
+  border-top: 1px solid var(--ui-divider);
 }
 
 /* A hidden button leaves its wrapper behind, and the wrapper still paints the divider above */
@@ -42,14 +42,14 @@
    cannot reach them. brightness(0) flattens the icon to black, the rest tints that
    black to --ctrl-button-color. */
 .maplibregl-ctrl .maplibregl-ctrl-icon {
-  filter: brightness(0) invert(61%) sepia(19%) saturate(969%) hue-rotate(163deg) brightness(54%) contrast(91%);
+  filter: var(--ctrl-icon-filter);
 }
 
 /* maptiler-sdk.css paints a lighter blue on the icon here, the tint must not change.
    A (hover: hover) wrapper would leave that lighter blue on touch devices. */
 /* stylelint-disable-next-line defensive-css/no-accidental-hover -- vendor hover reset */
 .maplibregl-ctrl .maplibregl-ctrl-icon:hover {
-  filter: brightness(0) invert(61%) sepia(19%) saturate(969%) hue-rotate(163deg) brightness(54%) contrast(91%);
+  filter: var(--ctrl-icon-filter);
 }
 
 /* The draw icons are background SVGs on the button itself, where a filter would also
@@ -86,9 +86,9 @@
 
 /* Level Control Panel */
 .level-control {
-  background: #fff;
+  background: var(--ui-panel);
   border-radius: 8px;
-  box-shadow: 0 0 0 2px rgb(0 0 0 / 10%);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--shadow-color) 10%, transparent);
   padding: 0.25rem;
   max-height: calc(100vh - 10rem);
   overflow-y: auto;
@@ -144,7 +144,7 @@
 
 .level-control-label {
   font-size: 0.6rem;
-  color: #888;
+  color: var(--ui-text-faint);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -153,7 +153,7 @@
 .level-control-btn.active .level-control-icon,
 .level-control-btn.active .level-control-number,
 .level-control-btn.active .level-control-label {
-  color: #FFF;
+  color: var(--text-inverse);
 }
 
 .maplibregl-ctrl button:disabled {
@@ -185,7 +185,7 @@
 .maplibregl-ctrl button.maplibregl-ctrl-geolocate-background,
 .level-control-btn.active {
   background-color: var(--ctrl-button-color) !important;
-  color: #FFF !important;
+  color: var(--text-inverse) !important;
 }
 
 .maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right {
@@ -193,7 +193,7 @@
 }
 
 .maplibregl-ctrl-group button.maplibregl-ctrl-connection {
-  color: var(--color-mid-chili);
+  color: var(--accent-color);
 }
 
 /* ?nocontrols=true hides the map controls, the view/edit mode badge and the route extras
@@ -398,7 +398,7 @@ body.map-nocontrols .route-extras-legend {
 .maplibregl-ctrl button:active .maplibregl-ctrl-icon,
 .maplibregl-ctrl button.maplibregl-ctrl-geolocate-active .maplibregl-ctrl-icon,
 .maplibregl-ctrl button.maplibregl-ctrl-geolocate-background .maplibregl-ctrl-icon {
-  filter: brightness(0) invert(1);
+  filter: var(--ctrl-icon-active-filter);
 }
 
 .ctrl-line-menu {

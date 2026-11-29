@@ -21,11 +21,6 @@ import { defaultLineWidth, defaults, markerSizeOf } from 'maplibre/styles/defaul
 
 let easyMDE
 
-const paletteVars = ['--color-light-sand', '--color-light-beige', '--color-light-teagreen',
-  '--color-light-steel-blue', '--color-mid-ecru', '--color-mid-fawn', '--color-orange',
-  '--color-mid-rust', '--color-mid-brown', '--color-mid-chili', '--color-mid-steel-blue',
-  '--color-dark-charcoal', '--color-dark-moss-green', '--color-dark-smoky-black']
-
 export default class extends Controller {
   // https://stimulus.hotwired.dev/reference/values
   static values = {
@@ -216,8 +211,8 @@ export default class extends Controller {
         }
       }
     }
-    const style = getComputedStyle(document.documentElement)
-    const palette = paletteVars.map(v => style.getPropertyValue(v).trim().toLowerCase())
+    const palette = getComputedStyle(document.documentElement)
+      .getPropertyValue('--feature-color-presets').trim().toLowerCase().split(/\s+/)
     const colors = [...new Set([...new Set(used)].concat(palette).slice(0, 8))]
     document.querySelector('#color-presets').innerHTML = colors.map(c => `<option value="${c}">`).join('')
   }

@@ -9,27 +9,27 @@
 }
 
 .btn-green {
-  --text-color: #fff;
-  --bs-btn-color: #fff;
-  --bs-btn-bg: var(--color-dark-moss-green);
-  --bs-btn-border-color: #6c757d;
-  --bs-btn-active-color: var(--color-dark-charcoal);
-  --bs-btn-active-bg: var(--color-light-sand);
-  --bs-btn-active-border-color: #6c757d;
+  --text-color: var(--text-inverse);
+  --bs-btn-color: var(--text-inverse);
+  --bs-btn-bg: var(--brand-color);
+  --bs-btn-border-color: var(--btn-border);
+  --bs-btn-active-color: var(--text-secondary);
+  --bs-btn-active-bg: var(--page-bg);
+  --bs-btn-active-border-color: var(--btn-border);
 
   /* reset hover effect for browsers without hover support */
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--color-dark-moss-green);
-  --bs-btn-hover-border-color: #6c757d;
+  --bs-btn-hover-color: var(--text-inverse);
+  --bs-btn-hover-bg: var(--brand-color);
+  --bs-btn-hover-border-color: var(--btn-border);
 }
 
 /* only add hover effects to supported browsers */
 @media (hover: hover) {
   .btn-green {
-    --bs-btn-hover-color: var(--color-dark-charcoal);
-    --bs-btn-hover-bg: var(--color-light-teagreen);
-    --bs-btn-hover-border-color: #565e64;
-    --bs-btn-focus-shadow-rgb: 130, 138, 145;
+    --bs-btn-hover-color: var(--text-secondary);
+    --bs-btn-hover-bg: var(--brand-light);
+    --bs-btn-hover-border-color: var(--btn-border-strong);
+    --bs-btn-focus-shadow-rgb: var(--btn-focus-shadow-rgb);
   }
 }
 
@@ -42,87 +42,87 @@
 }
 
 .btn-light-green {
-  --bs-btn-color: var(--color-dark-charcoal);
-  --bs-btn-bg: var(--color-light-teagreen);
-  --bs-btn-border-color: #565e64;
+  --bs-btn-color: var(--text-secondary);
+  --bs-btn-bg: var(--brand-light);
+  --bs-btn-border-color: var(--btn-border-strong);
 
   /* reset hover effect for browsers without hover support */
-  --bs-btn-hover-color: var(--color-dark-charcoal);
-  --bs-btn-hover-bg: var(--color-light-teagreen);
-  --bs-btn-hover-border-color: #565e64;
-  --bs-btn-active-color: var(--color-dark-charcoal);
-  --bs-btn-active-bg: var(--color-light-alabaster);
-  --bs-btn-active-border-color: #51585e;
-  --bs-btn-active-shadow: inset 0 3px 5px rgb(0 0 0 / 12.5%);
+  --bs-btn-hover-color: var(--text-secondary);
+  --bs-btn-hover-bg: var(--brand-light);
+  --bs-btn-hover-border-color: var(--btn-border-strong);
+  --bs-btn-active-color: var(--text-secondary);
+  --bs-btn-active-bg: var(--page-bg);
+  --bs-btn-active-border-color: var(--btn-border-strong);
+  --bs-btn-active-shadow: inset 0 3px 5px color-mix(in srgb, var(--shadow-color) 12.5%, transparent);
 }
 
 /* only add hover effects to supported browsers */
 @media (hover: hover) {
   .btn-light-green {
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: var(--color-dark-moss-green);
-    --bs-btn-hover-border-color: #565e64;
-    --bs-btn-focus-shadow-rgb: 130, 138, 145;
+    --bs-btn-hover-color: var(--text-inverse);
+    --bs-btn-hover-bg: var(--brand-color);
+    --bs-btn-hover-border-color: var(--btn-border-strong);
+    --bs-btn-focus-shadow-rgb: var(--btn-focus-shadow-rgb);
   }
 }
 
-/* white text needs the rust shade: on --color-orange it only reaches 3.1:1 */
+/* white text needs --brand-accent-strong: on --brand-accent it only reaches 3.1:1 */
 .btn-orange {
-  background-color: var(--color-mid-rust);
-  border-color: var(--color-mid-rust);
-  color: #fff !important;
+  background-color: var(--brand-accent-strong);
+  border-color: var(--brand-accent-strong);
+  color: var(--text-inverse) !important;
 
-  --text-color: #fff;
-  --bs-btn-color: #fff;
+  --text-color: var(--text-inverse);
+  --bs-btn-color: var(--text-inverse);
 
   /* reset hover effect for browsers without hover support */
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--color-mid-rust);
-  --bs-btn-hover-border-color: var(--color-mid-rust);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--color-mid-brown);
-  --bs-btn-active-border-color: var(--color-mid-brown);
+  --bs-btn-hover-color: var(--text-inverse);
+  --bs-btn-hover-bg: var(--brand-accent-strong);
+  --bs-btn-hover-border-color: var(--brand-accent-strong);
+  --bs-btn-active-color: var(--text-inverse);
+  --bs-btn-active-bg: var(--brand-accent-dark);
+  --bs-btn-active-border-color: var(--brand-accent-dark);
 }
 
 /* only add hover effects to supported browsers */
 @media (hover: hover) {
   .btn-orange:hover {
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: var(--color-mid-brown);
-    --bs-btn-hover-border-color: var(--color-mid-brown);
+    --bs-btn-hover-color: var(--text-inverse);
+    --bs-btn-hover-bg: var(--brand-accent-dark);
+    --bs-btn-hover-border-color: var(--brand-accent-dark);
   }
 }
 
 .btn-blue {
-  background-color: var(--color-mid-steel-blue);
-  border-color: var(--color-mid-steel-blue);
-  color: #fff !important;
+  background-color: var(--action-color);
+  border-color: var(--action-color);
+  color: var(--text-inverse) !important;
 
-  --text-color: #fff;
-  --bs-btn-color: #fff;
+  --text-color: var(--text-inverse);
+  --bs-btn-color: var(--text-inverse);
 
   /* reset hover effect for browsers without hover support */
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: var(--color-mid-steel-blue);
-  --bs-btn-hover-border-color: var(--color-mid-steel-blue);
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: var(--color-mid-blue-slate);
-  --bs-btn-active-border-color: var(--color-mid-blue-slate);
+  --bs-btn-hover-color: var(--text-inverse);
+  --bs-btn-hover-bg: var(--action-color);
+  --bs-btn-hover-border-color: var(--action-color);
+  --bs-btn-active-color: var(--text-inverse);
+  --bs-btn-active-bg: var(--action-strong);
+  --bs-btn-active-border-color: var(--action-strong);
 }
 
 /* only add hover effects to supported browsers */
 @media (hover: hover) {
   .btn-blue:hover {
-    --bs-btn-hover-color: #fff;
-    --bs-btn-hover-bg: var(--color-mid-blue-slate);
-    --bs-btn-hover-border-color: var(--color-mid-blue-slate);
+    --bs-btn-hover-color: var(--text-inverse);
+    --bs-btn-hover-bg: var(--action-strong);
+    --bs-btn-hover-border-color: var(--action-strong);
   }
 }
 
 /* .form-control:focus paints a white background, which beats .btn-blue after a dropdown closes */
 .btn-blue.form-control:focus:not(:hover, .show) {
-  background-color: var(--color-mid-steel-blue);
-  border-color: var(--color-mid-steel-blue);
+  background-color: var(--action-color);
+  border-color: var(--action-color);
 }
 
 /* plain icons, so the layer names stand out. The background shows only on hover and press. */
@@ -131,21 +131,21 @@
 
   --bs-btn-padding-x: 0.4rem;
   --bs-btn-padding-y: 0.2rem;
-  --bs-btn-color: var(--color-mid-steel-blue);
+  --bs-btn-color: var(--action-color);
   --bs-btn-bg: transparent;
   --bs-btn-border-color: transparent;
-  --bs-btn-hover-color: var(--color-mid-steel-blue);
+  --bs-btn-hover-color: var(--action-color);
   --bs-btn-hover-bg: transparent;
   --bs-btn-hover-border-color: transparent;
-  --bs-btn-active-color: var(--color-mid-blue-slate);
-  --bs-btn-active-bg: var(--color-light-steel-blue);
+  --bs-btn-active-color: var(--action-strong);
+  --bs-btn-active-bg: var(--action-surface);
   --bs-btn-active-border-color: transparent;
 }
 
 /* a touch screen keeps the hover state after a tap */
 @media (hover: hover) {
   .btn-layer-actions {
-    --bs-btn-hover-color: var(--color-mid-blue-slate);
-    --bs-btn-hover-bg: var(--color-light-steel-blue);
+    --bs-btn-hover-color: var(--action-strong);
+    --bs-btn-hover-bg: var(--action-surface);
   }
 }

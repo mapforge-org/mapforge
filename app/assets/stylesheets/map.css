@@ -11,16 +11,16 @@ html:has(.map), body:has(.map) {
   z-index: 1;
   display: flex;
   align-items: center;
-  color: white;
+  color: var(--text-inverse);
   font-weight: 500;
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
   overflow: hidden;
   cursor: pointer;
-  background: #fffa;
+  background: color-mix(in srgb, var(--ui-panel) 67%, transparent);
   border-radius: 0.7rem;
-  box-shadow: 0 0 0 1.5px #BBB;
+  box-shadow: 0 0 0 1.5px var(--ui-outline);
   margin-top: 0.5rem;
 
   /* fixed, not max-height: the badge below is positioned by a hard top and the title
@@ -28,17 +28,16 @@ html:has(.map), body:has(.map) {
   height: 2.5rem;
   padding: 0.7rem;
 
-  /* a data URI cannot read a CSS variable, the stroke repeats --ctrl-button-color */
-  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='4' d='M4 7h22M4 15h22M4 23h22'/%3e%3cpath stroke='%233D607B' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --bs-navbar-toggler-icon-bg: var(--menu-icon);
 }
 
 #map-title {
   padding: 0 0.7rem 0.2rem 0.2rem;
   font-size: 1.8rem;
-  color: var(--color-dark-moss-green);
-  -webkit-text-stroke: 2px white;
+  color: var(--brand-color);
+  -webkit-text-stroke: 2px var(--halo-color);
   paint-order: stroke fill;
-  text-shadow: 0 0 6px white;
+  text-shadow: 0 0 6px var(--halo-color);
   font-weight: 500;
   text-align: center;
   text-overflow: ellipsis;
@@ -80,8 +79,8 @@ html:has(.map), body:has(.map) {
   overflow: hidden;
   padding: 0;
   font-size: 0.7rem;
-  background: #fffe;
-  box-shadow: 0 0 0 1.5px #BBB;
+  background: color-mix(in srgb, var(--ui-panel) 93%, transparent);
+  box-shadow: 0 0 0 1.5px var(--ui-outline);
 }
 
 #map-mode-badge a {
@@ -92,7 +91,7 @@ html:has(.map), body:has(.map) {
 
 #map-mode-badge .active {
   background: var(--ctrl-button-color);
-  color: #FFF;
+  color: var(--text-inverse);
 }
 
 @media (hover: hover) {
@@ -120,9 +119,9 @@ body:has(.map:not([data-map-loaded])) #map-mode-badge {
   left: 50%;
   transform: translateX(-50%) !important;
   color: var(--ctrl-button-color);
-  background: #fffe;
+  background: color-mix(in srgb, var(--ui-panel) 93%, transparent);
   border-radius: 0.4rem;
-  box-shadow: 0 0 0 1.5px #BBB;
+  box-shadow: 0 0 0 1.5px var(--ui-outline);
   padding: 0.15rem 0.5rem;
   font-size: 0.7rem;
   white-space: nowrap;
@@ -288,7 +287,7 @@ body:has(#map-mode-badge) .layer-popover {
   padding: 0;
   text-align: center;
   position: fixed;
-  background: #000; /* For dark space with globe */
+  background: var(--map-space); /* For dark space with globe */
   opacity: 0; /* Map will fade in. 'hidden' would break initial map bounds calc */
   -webkit-touch-callout: none; /* Prevent iOS long-press callout */
   touch-action: pan-x pan-y; /* Allow panning but prevent browser gestures */
@@ -299,12 +298,12 @@ body:has(#map-mode-badge) .layer-popover {
 }
 
 .white-shadow {
-  text-shadow: -1px 0 1px #eee, 0 1px 1px #eee, 1px 0 1px #eee, 0 1px 1px #eee;
-  color: #333;
+  text-shadow: -1px 0 1px var(--halo-color), 0 1px 1px var(--halo-color), 1px 0 1px var(--halo-color), 0 1px 1px var(--halo-color);
+  color: var(--map-label-text);
 }
 
 .dark-shadow {
-  text-shadow: -1px -1px 1px #666, 1px -1px 1px #666, 1px 1px 1px #666, -1px 1px 1px #666;
+  text-shadow: -1px -1px 1px var(--map-label-shadow), 1px -1px 1px var(--map-label-shadow), 1px 1px 1px var(--map-label-shadow), -1px 1px 1px var(--map-label-shadow);
 }
 
 .cursor-crosshair {
@@ -343,7 +342,7 @@ body:has(#map-mode-badge) .layer-popover {
   transform: translateZ(0);
   will-change: transform;
   contain: layout;
-  background: rgb(255 255 255 / 90%);
+  background: color-mix(in srgb, var(--ui-panel) 90%, transparent);
   border-radius: 50%;
   padding: 0.3rem;
 }
@@ -362,8 +361,8 @@ body:has(#map-mode-badge) .layer-popover {
   --view-width: 3rem;
   --view-pitch: 0deg;
 
-  border: 2px solid #fff;
-  box-shadow: 0 0 3px rgb(0 0 0 / 35%);
+  border: 2px solid var(--halo-color);
+  box-shadow: 0 0 3px color-mix(in srgb, var(--shadow-color) 35%, transparent);
 }
 
 /* Geolocate button: compass rotation mode */
@@ -385,9 +384,9 @@ body:has(#map-mode-badge) .layer-popover {
   border: unset;
   box-shadow: unset;
   background: conic-gradient(
-    rgb(29 161 242 / 50%) 0deg 40deg,
+    color-mix(in srgb, var(--location-color) 50%, transparent) 0deg 40deg,
     transparent 40deg 320deg,
-    rgb(29 161 242 / 50%) 320deg 360deg);
+    color-mix(in srgb, var(--location-color) 50%, transparent) 320deg 360deg);
   mask-image: radial-gradient(circle, white 35%, transparent 90%);
   background-color: unset;
   top: -1.15rem;
@@ -413,8 +412,8 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 .feature-hover-info .maplibregl-popup-content {
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
-  color: #222;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+  color: var(--hover-card-text);
   font-size: 0.8rem;
   line-height: 1.35;
 }
@@ -451,7 +450,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 .feature-hover-info .hover-total {
   margin-left: auto;
   padding-left: 1rem;
-  color: #666;
+  color: var(--hover-card-muted);
 }
 
 /* the hover card shares its position row with the elevation profile, see #elevation-here */
@@ -483,7 +482,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   flex: none;
   border: 2.5px solid var(--route-color);
   border-radius: 50%;
-  background: #fff;
+  background: var(--ui-panel);
 }
 
 .feature-hover-info .hover-bar .hover-ring {
@@ -502,7 +501,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 .feature-hover-info .hover-head .bi,
 .feature-hover-info .hover-head .feature-details-icon,
 .feature-hover-info .hover-swatch {
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 30%));
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--shadow-color) 30%, transparent));
 }
 
 /* a track with elevation drops the line, the ring runs on the top edge of the silhouette.
@@ -536,14 +535,14 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   width: 1.7rem;
   height: 1.7rem;
   border-radius: 0.45rem;
-  background: var(--symbol-tint, #f1f3f6);
+  background: var(--symbol-tint, var(--ui-surface));
 }
 
 .feature-hover-info .hover-swatch {
   width: 0.8rem;
   height: 0.8rem;
   flex: none;
-  border: 1px solid rgb(0 0 0 / 30%);
+  border: 1px solid color-mix(in srgb, var(--ui-tint) 30%, transparent);
   border-radius: 2px;
 }
 
@@ -564,7 +563,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   /* a quarter of the height of one line with the 15px padding of maplibre, like the 8px corners
      of the 2rem controls, see controls.css */
   border-radius: calc((1lh + 30px) / 4);
-  background: rgb(255 255 255 / 80%);
+  background: color-mix(in srgb, var(--ui-panel) 80%, transparent);
   font-size: var(--label-size, 16px);
   transform: scale(var(--scale, 1));
   transform-origin: 50% calc(100% + 10px);
@@ -580,7 +579,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 }
 
 .desc-banner.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
-  border-top-color: var(--border-color, rgb(255 255 255 / 80%));
+  border-top-color: var(--border-color, color-mix(in srgb, var(--ui-panel) 80%, transparent));
 }
 
 .desc-banner.shape-square .maplibregl-popup-content {
@@ -606,9 +605,9 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 
 .desc-banner.shape-bubble .maplibregl-popup-content {
   z-index: 1;
-  border: 1.5px solid var(--border-color, #000);
+  border: 1.5px solid var(--border-color, var(--banner-border));
   border-radius: 50%;
-  background: #fff;
+  background: var(--ui-panel);
 
   /* narrower than the 40rem of the popup, a wide ellipse goes flat and its tail with it.
      ponytail: fixed padding, a text of more than five lines pokes its corners out of the ellipse */
@@ -624,7 +623,8 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   bottom: calc(var(--overlap) - var(--tail-h) - 2px);
   width: var(--tail-w);
   height: var(--tail-h);
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 106 103' preserveAspectRatio='none'><path d='M50 0L0 100L76 0Z' fill='%23fff'/></svg>") 0 0 / 100% 100% no-repeat;
+  background: var(--ui-panel);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 106 103' preserveAspectRatio='none'><path d='M50 0L0 100L76 0Z'/></svg>") 0 0 / 100% 100% no-repeat;
 }
 
 .desc-banner.shape-bubble .maplibregl-popup-tip {
@@ -634,7 +634,6 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   height: var(--tail-h);
   margin-top: calc(-1 * var(--overlap));
   border: 0;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 106 103' preserveAspectRatio='none'><path d='M50 0L0 100L76 0Z' fill='%23fff'/></svg>") 0 0 / 100% 100% no-repeat;
   transform-origin: bottom left;
 }
 
@@ -643,8 +642,17 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--border-color, #000);
+  z-index: 1;
+  background: var(--border-color, var(--banner-border));
   mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 106 103' preserveAspectRatio='none'><path d='M50 0L0 100L76 0' fill='none' stroke='%23000' stroke-width='1.5' vector-effect='non-scaling-stroke'/></svg>") 0 0 / 100% 100% no-repeat;
+}
+
+.desc-banner.shape-bubble .maplibregl-popup-tip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ui-panel);
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 106 103' preserveAspectRatio='none'><path d='M50 0L0 100L76 0Z'/></svg>") 0 0 / 100% 100% no-repeat;
 }
 
 /* an invisible marker has nothing for the tip to point at, a square carries none. The tail of
@@ -664,7 +672,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   box-sizing: border-box;
   width: 34px;
   height: 34px;
-  border: 2px solid #ccc;
+  border: 2px solid var(--km-marker-border);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -684,10 +692,10 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   position: absolute;
   bottom: 2.5rem;
   right: 0.5rem;
-  background: #ffffffe6;
+  background: color-mix(in srgb, var(--ui-panel) 90%, transparent);
   border-radius: 0.5rem;
   padding: 0.5rem 0.7rem;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--shadow-color) 20%, transparent);
   font-size: 0.75rem;
   max-width: 10rem;
   z-index: 1;
@@ -702,7 +710,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 .route-extras-legend-title {
   font-weight: 600;
   margin-bottom: 0.3rem;
-  color: #1e293b;
+  color: var(--ui-text-strong);
   text-align: center;
 }
 
@@ -716,7 +724,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  color: #64748b;
+  color: var(--ui-text-muted);
   font-size: 0.65rem;
 }
 
@@ -730,7 +738,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  color: #475569;
+  color: var(--ui-text);
 }
 
 .route-extras-legend-swatch {
@@ -743,7 +751,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 /* A zero sized box, so that maplibre puts its top left corner on the cursor position.
    Both children are placed from that corner, which is the tip of the arrow. */
 .remote-cursor {
-  --remote-cursor-color: #0d6efd;
+  --remote-cursor-color: var(--remote-cursor-default);
 
   position: fixed;
   width: 0;
@@ -762,8 +770,8 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 
   /* white halo first, then a soft dark shadow: readable on light and on dark base maps */
   filter:
-    drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)
-    drop-shadow(0 1px 2px rgb(0 0 0 / 45%));
+    drop-shadow(0 0 1px var(--halo-color)) drop-shadow(0 0 1px var(--halo-color))
+    drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-color) 45%, transparent));
 }
 
 /* Sits in the crook of the arrow: near enough to touch, wide enough to leave both
@@ -774,18 +782,18 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
   top: 0.7rem;
   width: 1.5rem;
   height: 1.5rem;
-  background: #fff;
+  background: var(--ui-panel);
   border: 2px solid var(--remote-cursor-color);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--shadow-color) 45%, transparent);
 }
 
 /* Same metrics as .dropdown-menu, the items are plain divs and get no bootstrap styling. */
 #map-context-menu {
   position: fixed;
-  background: #fffd;
+  background: color-mix(in srgb, var(--ui-panel) 87%, transparent);
   border-radius: 0.375rem;
   padding: 0.5rem 0;
-  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 20%);
+  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--shadow-color) 20%, transparent);
   overflow: hidden;
 }
 
@@ -796,7 +804,7 @@ body:has(#feature-details-modal.show #feature-details-body:not(.hidden)) .featur
 
 @media (hover: hover) {
   #map-context-menu .context-menu-item:hover {
-    background-color: rgb(0 0 0 / 10%);
+    background-color: color-mix(in srgb, var(--ui-tint) 10%, transparent);
   }
 }
 

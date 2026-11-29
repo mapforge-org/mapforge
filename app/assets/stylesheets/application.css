@@ -34,12 +34,10 @@
   --color-light-sand: #E5E5D7;
   --color-light-beige: #DAE2C8;
   --color-light-teagreen: #CEDFB9;
-  --color-light-alabaster: #E5E5D7;
   --color-light-steel-blue: #c8dff1;
   --color-mid-ecru: #DAC591;
   --color-mid-fawn: #E6AA68;
   --color-orange: #D97A2E;
-  --color-golden-brown: #DD882C;
   --color-mid-rust: #B85E1E;
   --color-mid-brown: #8C4718;
   --color-mid-chili: #CA3C25;
@@ -48,12 +46,167 @@
   --color-dark-smoky-black: #1D1A05;
   --color-dark-charcoal: #354A51;
   --color-dark-moss-green: #354620;
+  --color-light-blue-slate: color-mix(in srgb, var(--color-mid-blue-slate) 20%, var(--color-white));
+  --color-light-anti-flash: #f1f3f6;
+  --color-light-platinum: #dfe4eb;
+  --color-mid-cool-gray: #97a0ae;
+  --color-mid-gray: #6b7280;
+  --color-dark-slate: #475569;
+  --color-dark-gunmetal: #1f2937;
+  --color-mid-coral-red: #ef4444;
+  --color-mid-red: #dc2626;
+  --color-white: #FFF;
+  --color-black: #000;
+  --color-light-gainsboro: #DDD;
+  --color-light-silver: #CCC;
+  --color-mid-silver: #BBB;
+  --color-mid-battleship-gray: #888;
+  --color-mid-sonic-silver: #7C7C7C;
+  --color-mid-dim-gray: #666;
+  --color-dark-davys-gray: #555;
+  --color-dark-jet: #333;
+  --color-dark-eerie-black: #222;
+  --color-light-ghost-white: #F8FAFC;
+  --color-light-pewter: #CFD5DE;
+  --color-light-french-gray: #C3C8D0;
+  --color-mid-slate-gray: #6C757D;
+  --color-dark-gray: #565E64;
+  --color-light-ivory: #FBF9F3;
+  --color-light-linen: #F4F1E6;
+  --color-light-rose: #FFF5F5;
+  --color-light-pink: #FEE2E2;
+  --color-light-salmon: #FF935E;
+  --color-light-mustard: #FFD27B;
+  --color-mid-green: #3FA34D;
+  --color-mid-sky-blue: #1DA1F2;
+  --color-mid-royal-blue: #0D6EFD;
+  --color-dark-forest: #141E10;
+  --color-dark-jungle: #1E241A;
+  --color-dark-pine: #283122;
+  --color-mid-sage: #8A9A80;
+  --color-mid-terracotta: #E8704F;
+  --color-mid-saffron: #E4B04A;
+  --color-mid-pistachio: #84B35C;
+  --color-mid-sandy-brown: #F2A65A;
+  --color-light-cornflower: #8AB8D8;
+  --color-light-yellow-green: #A3D16F;
+
+  /* Bootstrap takes some colors as "r, g, b" triplets */
+  --color-mid-slate-gray-rgb: 130, 138, 145;
+  --color-light-sand-rgb: 229, 229, 215;
+
+  /* Use cases: each one points to a color above, never to a literal value.
+     The rest of the CSS and the JS only read the use cases, never the palette. */
+
+  /* Page and brand */
   --text-color: var(--color-dark-smoky-black);
+  --text-secondary: var(--color-dark-charcoal);
   --hover-color: var(--color-dark-charcoal);
   --accent-color: var(--color-mid-chili);
+  --page-bg: var(--color-light-sand);
+  --brand-color: var(--color-dark-moss-green);
+  --brand-light: var(--color-light-teagreen);
+  --brand-accent: var(--color-orange);
+  --brand-accent-light: var(--color-mid-fawn);
+  --brand-accent-strong: var(--color-mid-rust);
+  --brand-accent-dark: var(--color-mid-brown);
+  --surface-tinted: var(--color-light-beige);
+  --highlight-color: var(--color-mid-ecru);
+
+  /* Text and lines on --brand-color */
   --default-color: var(--color-light-sand);
+  --default-color-rgb: var(--color-light-sand-rgb);
+
+  /* Buttons, and the blue of selected items and actions */
+  --btn-border: var(--color-mid-slate-gray);
+  --btn-border-strong: var(--color-dark-gray);
+  --btn-focus-shadow-rgb: var(--color-mid-slate-gray-rgb);
+  --action-color: var(--color-mid-steel-blue);
+  --action-strong: var(--color-mid-blue-slate);
+  --action-surface: var(--color-light-steel-blue);
+  --action-surface-subtle: var(--color-light-platinum);
+
+  /* Map controls */
   --ctrl-button-color: var(--color-mid-blue-slate);
-  --ctrl-hover-color: color-mix(in srgb, var(--color-mid-blue-slate) 20%, #FFF);
+  --ctrl-hover-color: var(--color-light-blue-slate);
+
+  /* The map control icons are SVGs with a fixed fill: brightness(0) flattens one to black,
+     the rest tints it to --ctrl-button-color, or to --text-inverse on an active button */
+  --ctrl-icon-filter: brightness(0) invert(61%) sepia(19%) saturate(969%) hue-rotate(163deg) brightness(54%) contrast(91%);
+  --ctrl-icon-active-filter: brightness(0) invert(1);
+
+  /* The feature modal, the hover card and other white panels */
+  --ui-panel: var(--color-white);
+  --ui-text-strong: var(--color-dark-gunmetal);
+  --ui-text: var(--color-dark-slate);
+  --ui-text-muted: var(--color-mid-gray);
+  --ui-text-subtle: var(--color-mid-cool-gray);
+  --ui-text-faint: var(--color-mid-battleship-gray);
+  --ui-border: var(--color-light-platinum);
+  --ui-control-border: var(--color-light-pewter);
+  --ui-outline: var(--color-mid-silver);
+  --ui-surface: var(--color-light-anti-flash);
+  --ui-fill: var(--color-light-platinum);
+  --ui-hover-bg: var(--color-light-ghost-white);
+  --ui-handle: var(--color-light-silver);
+  --ui-handle-hover: var(--color-mid-sonic-silver);
+  --close-btn-color: var(--color-dark-davys-gray);
+  --close-btn-hover-color: var(--color-dark-eerie-black);
+  --scrollbar-thumb: var(--color-mid-battleship-gray);
+
+  /* Mixed with transparent to darken a surface on hover, or for faint borders */
+  --ui-tint: var(--color-black);
+  --ui-divider: color-mix(in srgb, var(--ui-tint) 11%, transparent);
+
+  /* Text, halos and shadows on any background */
+  --text-strong: var(--color-black);
+  --text-inverse: var(--color-white);
+  --halo-color: var(--color-white);
+  --shadow-color: var(--color-black);
+
+  /* Status messages */
+  --success-color: var(--color-mid-green);
+  --danger-color: var(--color-mid-red);
+  --danger-border: var(--color-mid-coral-red);
+  --danger-surface: var(--color-light-rose);
+  --danger-surface-hover: var(--color-light-pink);
+  --error-surface: var(--color-light-salmon);
+  --warning-surface: var(--color-light-mustard);
+
+  /* Map */
+  --map-space: var(--color-black);
+  --map-label-text: var(--color-dark-jet);
+  --map-label-shadow: var(--color-mid-dim-gray);
+  --marker-icon-bg: var(--color-dark-charcoal);
+  --location-color: var(--color-mid-sky-blue);
+  --hover-card-text: var(--color-dark-eerie-black);
+  --hover-card-muted: var(--color-mid-dim-gray);
+  --banner-border: var(--color-black);
+  --km-marker-border: var(--color-light-silver);
+  --remote-cursor-default: var(--color-mid-royal-blue);
+
+  /* Suggestions in the feature color picker, a space separated list read by modal_controller.js */
+  --feature-color-presets: var(--color-light-sand) var(--color-light-beige) var(--color-light-teagreen)
+    var(--color-light-steel-blue) var(--color-mid-ecru) var(--color-mid-fawn) var(--color-orange)
+    var(--color-mid-rust) var(--color-mid-brown) var(--color-mid-chili) var(--color-mid-steel-blue)
+    var(--color-dark-charcoal) var(--color-dark-moss-green) var(--color-dark-smoky-black);
+
+  /* Frontpage */
+  --card-warm-bg: var(--color-light-ivory);
+  --card-warm-hover-bg: var(--color-light-linen);
+  --video-label-bg: var(--color-dark-forest);
+  --terminal-bg: var(--color-dark-jungle);
+  --terminal-bar-bg: var(--color-dark-pine);
+  --terminal-muted: var(--color-mid-sage);
+  --terminal-prompt: var(--color-mid-sandy-brown);
+  --terminal-key: var(--color-light-cornflower);
+  --terminal-ok: var(--color-light-yellow-green);
+  --terminal-red: var(--color-mid-terracotta);
+  --terminal-yellow: var(--color-mid-saffron);
+  --terminal-green: var(--color-mid-pistachio);
+
+  /* A data URI cannot read a CSS variable: white halo, stroke in --ctrl-button-color */
+  --menu-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='white' stroke-linecap='round' stroke-miterlimit='10' stroke-width='4' d='M4 7h22M4 15h22M4 23h22'/%3e%3cpath stroke='%233D607B' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
 html,
@@ -75,7 +228,7 @@ body {
 
 /* Chrome on Android 15+ paints the area behind the system buttons with the html background */
 html {
-  background-color: var(--color-dark-moss-green);
+  background-color: var(--brand-color);
 }
 
 /* the body background must cover the viewport, else the html background shows below short pages
@@ -178,7 +331,7 @@ a:active, .link:active {
 /* Same corner radius as the pills below the map header. */
 .tooltip {
   /* Bootstrap paints the arrow with --bs-tooltip-bg, so the body color moves to .tooltip-inner. */
-  --bs-tooltip-bg: white;
+  --bs-tooltip-bg: var(--ui-panel);
   --bs-tooltip-border-radius: 0.4rem;
   --bs-tooltip-opacity: 0.9;
 
@@ -186,7 +339,7 @@ a:active, .link:active {
 }
 
 .tooltip-inner {
-  border: 2px solid white;
+  border: 2px solid var(--ui-panel);
   background-color: var(--ctrl-button-color);
 }
 
@@ -196,7 +349,7 @@ a:active, .link:active {
 
 .shadow {
   /* offset-x | offset-y | blur-radius | color */
-  text-shadow: 1px 1px 2px white;
+  text-shadow: 1px 1px 2px var(--halo-color);
 }
 
 .center {
@@ -206,28 +359,28 @@ a:active, .link:active {
 /* Links styled as Bootstrap buttons keep the button colors: these link rules would outrank
    .btn:hover and paint the hovered button text in the link hover color. */
 .background-dark, .dark-background {
-  background-color: var(--color-dark-moss-green);
-  color: var(--color-light-sand);
+  background-color: var(--brand-color);
+  color: var(--default-color);
 
   a:where(:not(.btn)), .link {
-    color: #fff;
+    color: var(--text-inverse);
     cursor: pointer;
   }
 
   a:where(:not(.btn)):active, .link:active {
-    color: var(--color-light-teagreen);
+    color: var(--brand-light);
   }
 
   /* only add hover effects to supported browsers */
   @media (hover: hover) {
     a:where(:not(.btn)):hover, .link:hover {
-      color: var(--color-light-teagreen);
+      color: var(--brand-light);
     }
   }
 }
 
 .background-bright {
-  background-color: var(--color-light-sand);
+  background-color: var(--page-bg);
   color: var(--text-color);
 
   a:where(:not(.btn)), .link { /* stylelint-disable-line */

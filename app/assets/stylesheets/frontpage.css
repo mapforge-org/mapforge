@@ -1,11 +1,10 @@
 .light-background {
-  --background-color: var(--color-light-sand);
+  --background-color: var(--page-bg);
 }
 
 .dark-background {
-  --background-color: var(--color-dark-moss-green);
-  --default-color: var(--color-light-sand);
-  --accent-color: var(--color-light-sand);
+  --background-color: var(--brand-color);
+  --accent-color: var(--default-color);
 }
 
 /* --------------------------------------------------------------
@@ -111,8 +110,8 @@ section,
 
 .landing-hero {
   padding: 8rem 0 4rem;
-  background-color: var(--color-dark-moss-green);
-  color: var(--color-light-sand);
+  background-color: var(--brand-color);
+  color: var(--default-color);
 }
 
 .landing-hero-grid {
@@ -159,9 +158,9 @@ section,
   align-items: center;
   gap: 0.6rem;
   padding: 0.35rem 0.9rem 0.35rem 0.35rem;
-  border: 1px solid rgb(255 255 255 / 22%);
+  border: 1px solid color-mix(in srgb, var(--text-inverse) 22%, transparent);
   border-radius: 999px;
-  background: rgb(255 255 255 / 10%);
+  background: color-mix(in srgb, var(--text-inverse) 10%, transparent);
   color: inherit;
   font-size: 0.9rem;
   font-weight: 600;
@@ -175,7 +174,7 @@ section,
 
 @media (hover: hover) {
   .landing-badge:hover {
-    background: rgb(255 255 255 / 18%);
+    background: color-mix(in srgb, var(--text-inverse) 18%, transparent);
     color: inherit;
   }
 }
@@ -183,8 +182,8 @@ section,
 .landing-badge-label {
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
-  background: var(--color-mid-fawn);
-  color: var(--color-dark-moss-green);
+  background: var(--brand-accent-light);
+  color: var(--brand-color);
   font-weight: 700;
 }
 
@@ -216,24 +215,24 @@ section,
 }
 
 .landing-actions .btn-outline-light {
-  --bs-btn-color: var(--color-light-sand);
-  --bs-btn-border-color: color-mix(in srgb, var(--color-light-sand) 60%, transparent);
-  --bs-btn-focus-shadow-rgb: 229, 229, 215;
+  --bs-btn-color: var(--default-color);
+  --bs-btn-border-color: color-mix(in srgb, var(--default-color) 60%, transparent);
+  --bs-btn-focus-shadow-rgb: var(--default-color-rgb);
 
   /* reset hover effect for browsers without hover support */
-  --bs-btn-hover-color: var(--color-light-sand);
+  --bs-btn-hover-color: var(--default-color);
   --bs-btn-hover-bg: transparent;
-  --bs-btn-hover-border-color: color-mix(in srgb, var(--color-light-sand) 60%, transparent);
-  --bs-btn-active-color: var(--color-dark-moss-green);
-  --bs-btn-active-bg: var(--color-light-sand);
-  --bs-btn-active-border-color: var(--color-light-sand);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--default-color) 60%, transparent);
+  --bs-btn-active-color: var(--brand-color);
+  --bs-btn-active-bg: var(--default-color);
+  --bs-btn-active-border-color: var(--default-color);
 }
 
 /* only add hover effects to supported browsers */
 @media (hover: hover) {
   .landing-actions .btn-outline-light {
-    --bs-btn-hover-bg: color-mix(in srgb, var(--color-light-sand) 18%, transparent);
-    --bs-btn-hover-border-color: var(--color-light-sand);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--default-color) 18%, transparent);
+    --bs-btn-hover-border-color: var(--default-color);
   }
 }
 
@@ -243,8 +242,8 @@ section,
   margin-left: 0.3em;
   padding: 0 0.4em;
   border-radius: 1em;
-  background: var(--color-mid-fawn);
-  color: var(--color-dark-moss-green);
+  background: var(--brand-accent-light);
+  color: var(--brand-color);
   font-size: 0.8em;
   line-height: 1.6;
   text-align: center;
@@ -300,9 +299,9 @@ section,
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 2px solid var(--color-light-sand);
+  border: 2px solid var(--default-color);
   border-radius: 1rem;
-  box-shadow: 0 30px 60px rgb(0 0 0 / 35%);
+  box-shadow: 0 30px 60px color-mix(in srgb, var(--shadow-color) 35%, transparent);
 }
 
 .landing-video-frame video {
@@ -315,7 +314,7 @@ section,
 
 /* The frame clips anything outside of it */
 .landing-video-frame video:focus-visible {
-  outline: 3px solid var(--color-mid-rust);
+  outline: 3px solid var(--brand-accent-strong);
   outline-offset: -3px;
 }
 
@@ -332,9 +331,9 @@ section,
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--color-mid-rust);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
-  color: #fff;
+  background: var(--brand-accent-strong);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--shadow-color) 35%, transparent);
+  color: var(--text-inverse);
   font-size: 3rem;
   transition: transform 0.15s ease;
 }
@@ -362,8 +361,8 @@ section,
   bottom: 1rem;
   padding: 0.2rem 0.55rem;
   border-radius: 0.4rem;
-  background: rgb(20 30 16 / 80%);
-  color: #fff;
+  background: color-mix(in srgb, var(--video-label-bg) 80%, transparent);
+  color: var(--text-inverse);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -375,7 +374,7 @@ section,
   --landing-stats-green: 2.5rem;
 
   padding: 0 0 3rem;
-  background: linear-gradient(var(--color-dark-moss-green) var(--landing-stats-green), var(--color-light-sand) 0);
+  background: linear-gradient(var(--brand-color) var(--landing-stats-green), var(--page-bg) 0);
 }
 
 /* The 1px gap shows the grid background as cell dividers, in every column count.
@@ -388,8 +387,8 @@ section,
   gap: 1px;
   overflow: hidden;
   border-radius: 0.75rem;
-  background-color: color-mix(in srgb, var(--color-dark-moss-green) 12%, transparent);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 15%);
+  background-color: color-mix(in srgb, var(--brand-color) 12%, transparent);
+  box-shadow: 0 0.5rem 1.5rem color-mix(in srgb, var(--shadow-color) 15%, transparent);
 }
 
 .landing-stat {
@@ -398,14 +397,14 @@ section,
   gap: 0.9rem;
   align-items: center;
   padding: 1.1rem 1.25rem;
-  background-color: #FBF9F3;
+  background-color: var(--card-warm-bg);
   color: var(--text-color);
   text-decoration: none;
 }
 
 @media (hover: hover) {
   a.landing-stat:hover {
-    background-color: #F4F1E6;
+    background-color: var(--card-warm-hover-bg);
   }
 }
 
@@ -416,17 +415,17 @@ section,
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.5rem;
-  background-color: color-mix(in srgb, var(--color-dark-moss-green) 12%, transparent);
-  color: var(--color-dark-moss-green);
+  background-color: color-mix(in srgb, var(--brand-color) 12%, transparent);
+  color: var(--brand-color);
 }
 
 .landing-stat-icon-accent {
-  background-color: color-mix(in srgb, var(--color-orange) 18%, transparent);
-  color: var(--color-mid-rust);
+  background-color: color-mix(in srgb, var(--brand-accent) 18%, transparent);
+  color: var(--brand-accent-strong);
 }
 
 .landing-stat-value {
-  color: var(--color-dark-moss-green);
+  color: var(--brand-color);
   font-size: 1.6rem;
   line-height: 1.15;
 }
@@ -468,9 +467,9 @@ section,
 
 .landing-feature {
   padding: 1.25rem 1.75rem 1.75rem;
-  border: 1px solid color-mix(in srgb, var(--color-dark-moss-green) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-color) 12%, transparent);
   border-radius: 1rem;
-  background-color: #FBF9F3;
+  background-color: var(--card-warm-bg);
 }
 
 /* The art reaches the edges of its card, the drawing lies on the photo */
@@ -491,7 +490,7 @@ section,
 
 /* The shadow lifts the drawings off the dark photos */
 .landing-feature-photo-routing + img, .landing-feature-photo-terrain + img {
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 70%));
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-color) 70%, transparent));
 }
 
 .landing-feature-art .landing-feature-photo {
@@ -518,7 +517,7 @@ section,
 
 .landing-route path {
   fill: none;
-  stroke: var(--color-mid-rust);
+  stroke: var(--brand-accent-strong);
   stroke-dasharray: 10 12;
   stroke-linecap: round;
   stroke-width: 3;
@@ -532,13 +531,13 @@ section,
 /* The light outline gives the route contrast on the dark green and on the photos.
    The round caps of the wider copy put it around every dash. */
 .landing-route .landing-route-outline {
-  stroke: var(--color-mid-fawn);
+  stroke: var(--brand-accent-light);
   stroke-width: 4.8;
 }
 
 .landing-route circle {
-  fill: var(--color-mid-rust);
-  stroke: var(--color-mid-fawn);
+  fill: var(--brand-accent-strong);
+  stroke: var(--brand-accent-light);
   stroke-width: 1.5;
 }
 
@@ -548,23 +547,23 @@ section,
   z-index: 2;
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--color-mid-fawn);
-  -webkit-text-stroke: 3px var(--color-mid-brown);
+  color: var(--brand-accent-light);
+  -webkit-text-stroke: 3px var(--brand-accent-dark);
   paint-order: stroke fill;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 45%));
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-color) 45%, transparent));
 }
 
 /* The hero pins and the flag stand on the dark green, a light outline sets them off */
 .landing-checks .bi, .landing-route-pin.bi-flag-fill {
-  color: var(--color-mid-rust);
-  -webkit-text-stroke: 3px var(--color-light-sand);
+  color: var(--brand-accent-strong);
+  -webkit-text-stroke: 3px var(--default-color);
   paint-order: stroke fill;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 45%));
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--shadow-color) 45%, transparent));
 }
 
 /* The hole of the pin glyph is a circle around 8,6 in its 16x16 box. The route passes behind it. */
 .landing-route-pin.bi-geo-alt-fill, .landing-checks .bi-geo-alt-fill {
-  background: radial-gradient(circle at 50% 37.5%, var(--color-light-sand) 0.25em, transparent 0.26em);
+  background: radial-gradient(circle at 50% 37.5%, var(--default-color) 0.25em, transparent 0.26em);
 }
 
 /* The pins of a list stand in the place of its bullets. The shadows in the color of the section
@@ -621,20 +620,20 @@ section,
 -------------------------------------------------------------- */
 
 #features {
-  border-top: 2px solid var(--color-dark-moss-green);
+  border-top: 2px solid var(--brand-color);
   font-size: 1.1rem;
 }
 
 #features .landing-showcase {
-  --showcase-bg: color-mix(in srgb, var(--color-light-sand), white 70%);
+  --showcase-bg: color-mix(in srgb, var(--page-bg), var(--ui-panel) 70%);
 
   padding-block: 4.75rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-light-sand), black 7%);
+  border-top: 1px solid color-mix(in srgb, var(--page-bg), var(--ui-tint) 7%);
   background-color: var(--showcase-bg);
 }
 
 #features .landing-showcase:nth-child(even) {
-  --showcase-bg: color-mix(in srgb, var(--color-light-sand), white 25%);
+  --showcase-bg: color-mix(in srgb, var(--page-bg), var(--ui-panel) 25%);
 }
 
 .landing-showcase-grid {
@@ -666,7 +665,7 @@ section,
 
 .landing-eyebrow {
   margin-bottom: 0.6rem;
-  color: var(--color-mid-rust);
+  color: var(--brand-accent-strong);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -704,7 +703,7 @@ section,
 }
 
 footer {
-  border-top: 2px solid var(--color-dark-moss-green);
+  border-top: 2px solid var(--brand-color);
 }
 
 .landing-gallery-head {
@@ -738,9 +737,9 @@ footer {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-light-sand), black 7%);
+  border: 1px solid color-mix(in srgb, var(--page-bg), var(--ui-tint) 7%);
   border-radius: 1rem;
-  background: #fff;
+  background: var(--ui-panel);
   text-decoration: none;
   transition: transform 0.15s ease;
 }
@@ -784,8 +783,8 @@ footer {
 
 /* The look of the hero, where this button stands on the dark green of the page */
 .landing-showcase .landing-actions .btn-outline-light {
-  --bs-btn-bg: var(--color-dark-moss-green);
-  --bs-btn-hover-bg: color-mix(in srgb, var(--color-dark-moss-green), var(--color-light-sand) 18%);
+  --bs-btn-bg: var(--brand-color);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--brand-color), var(--default-color) 18%);
 }
 
 /* The design of the navbar buttons, at the height of the button next to it */
@@ -800,14 +799,14 @@ footer {
 }
 
 .landing-terminal {
-  --hover-color: #f2a65a;
-  --text-color: var(--color-light-sand);
+  --hover-color: var(--terminal-prompt);
+  --text-color: var(--default-color);
 
   min-width: 0;
   border-radius: 1.5rem;
   overflow: hidden;
-  background: #1e241a;
-  box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 18%);
+  background: var(--terminal-bg);
+  box-shadow: 0 1.5rem 3rem color-mix(in srgb, var(--shadow-color) 18%, transparent);
   color: var(--text-color);
   font-family: ui-monospace, monospace;
   font-size: 0.95rem;
@@ -818,8 +817,8 @@ footer {
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 0.9rem 1.4rem;
-  background: #283122;
-  color: #8a9a80;
+  background: var(--terminal-bar-bg);
+  color: var(--terminal-muted);
   font-size: 0.85rem;
 }
 
@@ -832,15 +831,15 @@ footer {
   width: 0.8rem;
   height: 0.8rem;
   border-radius: 50%;
-  background: #e8704f;
+  background: var(--terminal-red);
 }
 
 .landing-terminal-dots i:nth-child(2) {
-  background: #e4b04a;
+  background: var(--terminal-yellow);
 }
 
 .landing-terminal-dots i:nth-child(3) {
-  background: #84b35c;
+  background: var(--terminal-green);
 }
 
 .landing-terminal-body {
@@ -850,7 +849,7 @@ footer {
 }
 
 .landing-terminal-command::before {
-  color: #f2a65a;
+  color: var(--terminal-prompt);
   content: "$ ";
   user-select: none;
 }
@@ -863,7 +862,7 @@ footer {
   display: inline-block;
   width: 0.65em;
   height: 1.2em;
-  background: #f2a65a;
+  background: var(--terminal-prompt);
   content: "";
   vertical-align: text-bottom;
 }
@@ -874,15 +873,15 @@ footer {
 }
 
 .landing-terminal-row span:first-child {
-  color: #8ab8d8;
+  color: var(--terminal-key);
 }
 
 .landing-terminal-row span:last-child {
-  color: #8a9a80;
+  color: var(--terminal-muted);
 }
 
 .landing-terminal-ok span:first-child {
-  color: #a3d16f;
+  color: var(--terminal-ok);
 }
 
 .landing-terminal-ok span:first-child::before {
@@ -892,7 +891,7 @@ footer {
 
 .landing-terminal-comment {
   margin-top: 1.25rem;
-  color: #8a9a80;
+  color: var(--terminal-muted);
 }
 
 .landing-terminal a {
@@ -909,8 +908,8 @@ footer {
   margin-top: 5.5rem;
   padding: 4.5rem 2.5rem;
   border-radius: 1.5rem;
-  background: var(--color-dark-moss-green);
-  color: var(--color-light-sand);
+  background: var(--brand-color);
+  color: var(--default-color);
   text-align: center;
 }
 

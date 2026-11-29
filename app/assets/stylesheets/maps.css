@@ -47,7 +47,7 @@ nav.fixed-top~#maps {
   border-radius: 4px;
   border-width: 2px;
   border-style: solid;
-  border-color: var(--color-light-sand);
+  border-color: var(--default-color);
   text-align: center;
 
   a {
@@ -123,7 +123,7 @@ nav.fixed-top~#maps {
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 1.5rem;
-  color: var(--color-dark-moss-green);
+  color: var(--brand-color);
   font-weight: 400;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -145,9 +145,9 @@ nav.fixed-top~#maps {
 }
 
 .text-glow {
-  -webkit-text-stroke: 3px white;
+  -webkit-text-stroke: 3px var(--halo-color);
   paint-order: stroke fill;
-  text-shadow: 0 0 6px white;
+  text-shadow: 0 0 6px var(--halo-color);
 }
 
 .map-auth {
@@ -156,7 +156,7 @@ nav.fixed-top~#maps {
   left: 0.2rem;
   z-index: 2;
   font-size: 1rem;
-  background: var(--color-light-sand);
+  background: var(--page-bg);
   border-radius: 50%;
   width: 1.5rem;
   height: 1.5rem;
@@ -171,7 +171,7 @@ nav.fixed-top~#maps {
   font-size: 0.875rem;
 
   &.featured {
-    border-color: var(--color-orange);
+    border-color: var(--brand-accent);
   }
 }
 
@@ -197,13 +197,13 @@ nav.fixed-top~#maps {
 
 .map-card-badge {
   top: 0.5rem;
-  background-color: rgb(255 255 255 / 85%);
+  background-color: color-mix(in srgb, var(--ui-panel) 85%, transparent);
 }
 
 .map-card-featured {
   bottom: 0.5rem;
-  color: white;
-  background-color: var(--color-mid-rust);
+  color: var(--text-inverse);
+  background-color: var(--brand-accent-strong);
 }
 
 .map-avatars {
@@ -220,17 +220,17 @@ nav.fixed-top~#maps {
   height: 1.5rem;
   opacity: 0.8;
   border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 2px 2px 6px rgb(0 0 0 / 40%);
+  border: 2px solid var(--halo-color);
+  box-shadow: 2px 2px 6px color-mix(in srgb, var(--shadow-color) 40%, transparent);
 }
 
 span.map-avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: var(--text-inverse);
   font-size: 0.75rem;
-  background-color: var(--color-mid-brown);
+  background-color: var(--brand-accent-dark);
 }
 
 .map-card-body {
@@ -239,7 +239,7 @@ span.map-avatar {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.75rem;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
   container-type: inline-size;
 }
 
@@ -254,7 +254,7 @@ span.map-avatar {
 
   &.untitled {
     font-style: italic;
-    color: var(--color-dark-charcoal);
+    color: var(--text-secondary);
     opacity: 0.6;
   }
 }
@@ -274,8 +274,8 @@ span.map-avatar {
 .map-card-tag {
   padding: 0.1rem 0.5rem;
   border-radius: 1rem;
-  color: var(--color-dark-moss-green);
-  background-color: var(--color-light-teagreen);
+  color: var(--brand-color);
+  background-color: var(--brand-light);
 }
 
 .map-card-garmin {
@@ -286,7 +286,7 @@ span.map-avatar {
 
 .map-card-stats {
   padding-top: 0.5rem;
-  border-top: 1px solid var(--color-light-beige);
+  border-top: 1px solid var(--surface-tinted);
 }
 
 .map-card-footer {
@@ -310,7 +310,7 @@ span.map-avatar {
 }
 
 .list-header {
-  --list-border: color-mix(in srgb, var(--color-light-sand) 45%, transparent);
+  --list-border: color-mix(in srgb, var(--default-color) 45%, transparent);
 
   /* The sort button floats right. The search and the filters are inline boxes that flow
      around it, so filters that do not fit move below the button and get the full line. */
@@ -335,7 +335,7 @@ span.map-avatar {
     top: 50%;
     left: 0.8rem;
     transform: translateY(-50%);
-    color: var(--color-dark-charcoal);
+    color: var(--text-secondary);
     pointer-events: none;
   }
 }
@@ -382,7 +382,7 @@ span.map-avatar {
   align-items: center;
   gap: 0.4rem;
   font-size: 0.8rem;
-  color: var(--color-dark-charcoal);
+  color: var(--text-secondary);
 }
 
 .list-search-clear {
@@ -400,18 +400,18 @@ span.map-avatar {
   #tag-filter:focus {
     padding-left: 2.3rem;
     padding-right: 2rem;
-    color: #fff;
-    background-color: var(--color-dark-moss-green);
+    color: var(--text-inverse);
+    background-color: var(--brand-color);
     border-color: var(--list-border);
   }
 
   #tag-filter::placeholder {
-    color: rgb(255 255 255 / 70%);
+    color: color-mix(in srgb, var(--text-inverse) 70%, transparent);
   }
 
   > .bi-tag,
   .list-search-clear {
-    color: #fff;
+    color: var(--text-inverse);
   }
 }
 
@@ -482,12 +482,12 @@ span.map-avatar {
   padding: 0 0.45rem;
   border-radius: 1rem;
   font-size: 0.75rem;
-  background-color: rgb(255 255 255 / 20%);
+  background-color: color-mix(in srgb, var(--text-inverse) 20%, transparent);
 
   .active &,
   .tag-menu & {
-    color: white;
-    background-color: var(--color-dark-moss-green);
+    color: var(--text-inverse);
+    background-color: var(--brand-color);
   }
 }
 

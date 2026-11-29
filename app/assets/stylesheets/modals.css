@@ -22,15 +22,15 @@
   overflow-y: hidden;
   margin: 0 1rem;
   border-radius: 0.7rem;
-  background-color: rgb(255 255 255 / 95%);
+  background-color: color-mix(in srgb, var(--ui-panel) 95%, transparent);
 
   /* Todo: Looks cool, but slows down browsers */
 
   /* backdrop-filter: blur(3px); */
   z-index: 1000;
   padding: 1.5em 1rem 0.5rem 1.5rem;
-  box-shadow: 0 0 0 1.5px #BBB;
-  scrollbar-color: #888 #f1f1f1;
+  box-shadow: 0 0 0 1.5px var(--ui-outline);
+  scrollbar-color: var(--scrollbar-thumb) var(--ui-surface);
   scrollbar-width: auto;
 
   p {
@@ -48,7 +48,7 @@
 }
 
 .map-modal-header {
-  border-bottom: 2px solid #BBB;
+  border-bottom: 2px solid var(--ui-outline);
 }
 
 .map-modal-content {
@@ -79,9 +79,9 @@ details.feature-section-card > summary {
   align-items: center;
   gap: 0.3rem;
   padding: 0.6rem 0.3rem;
-  border: 1px solid #ccd3dd;
+  border: 1px solid var(--ui-control-border);
   border-radius: 0.4rem;
-  background: #fff;
+  background: var(--ui-panel);
   font-size: 0.8rem;
   line-height: 1.1;
   text-align: center;
@@ -116,7 +116,7 @@ details.feature-section-card > summary {
 @media (hover: hover) {
   button.welcome-tile:hover:not(:disabled),
   .welcome-tile-icons button:hover {
-    background: #e2e7ee;
+    background: var(--ui-fill);
   }
 }
 
@@ -124,7 +124,7 @@ details.feature-section-card > summary {
 .inline-scroll {
   overflow: hidden auto;
   scrollbar-width: auto; /* auto | thin | none */
-  scrollbar-color: #888 #fff;
+  scrollbar-color: var(--scrollbar-thumb) var(--ui-panel);
   padding-right: 0.5rem;
   mask-image: linear-gradient(to bottom, transparent, black 0.75rem, black calc(100% - 0.75rem), transparent);
 }
@@ -136,14 +136,14 @@ details.feature-section-card > summary {
 }
 
 .inline-scroll::-webkit-scrollbar-track {
-  background: #fff;
+  background: var(--ui-panel);
   border-radius: 1rem;
 }
 
 .inline-scroll::-webkit-scrollbar-thumb {
-  background: #fff;
+  background: var(--ui-panel);
   border-radius: 1rem;
-  border: 2px solid #f0f0f0;
+  border: 2px solid var(--ui-surface);
 }
 
 /* settings modal */
@@ -160,7 +160,7 @@ details.feature-section-card > summary {
 
 .base-map-current {
   padding: 0.3rem;
-  border: 2px solid var(--color-mid-steel-blue);
+  border: 2px solid var(--action-color);
   border-radius: 0.7rem;
   background: none;
   color: inherit;
@@ -204,7 +204,7 @@ details.feature-section-card > summary {
 
 .base-map-item.active {
   color: inherit;
-  background-color: var(--color-light-steel-blue);
+  background-color: var(--action-surface);
 }
 
 .map-settings {
@@ -225,7 +225,7 @@ details.feature-section-card > summary {
   gap: 0.4rem;
   flex: 1 1 13rem;
   padding: 0.5rem 0.6rem;
-  border: 2px solid var(--color-light-steel-blue);
+  border: 2px solid var(--action-surface);
   border-radius: 0.5rem;
   cursor: pointer;
   opacity: 0.55;
@@ -234,13 +234,13 @@ details.feature-section-card > summary {
 
 .view-card input {
   margin-top: 0.25rem;
-  accent-color: var(--color-mid-steel-blue); /* the global light accent disappears on the active card */
+  accent-color: var(--action-color); /* the global light accent disappears on the active card */
 }
 
 .view-card:has(input:checked) {
   opacity: 1;
-  background: var(--color-light-steel-blue);
-  border-color: var(--color-mid-steel-blue);
+  background: var(--action-surface);
+  border-color: var(--action-color);
 }
 
 .view-card:has(input:disabled) {
@@ -273,8 +273,8 @@ details.feature-section-card > summary {
 
 .view-values {
   font-family: monospace;
-  background: var(--color-light-steel-blue);
-  border: 1px solid var(--color-mid-steel-blue);
+  background: var(--action-surface);
+  border: 1px solid var(--action-color);
   border-radius: 3px;
   font-size: 0.9rem;
   padding: 0.15rem;
@@ -294,25 +294,25 @@ details.feature-section-card > summary {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgb(200 200 200 / 50%);
+  background: color-mix(in srgb, var(--ui-handle) 50%, transparent);
   border: none;
   border-radius: 0.4rem;
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
-  color: #555;
-  text-shadow: 0 0 2px #fff, 0 0 3px #fff;
+  color: var(--close-btn-color);
+  text-shadow: 0 0 2px var(--halo-color), 0 0 3px var(--halo-color);
   transition: background 0.15s, color 0.15s, transform 0.2s;
 }
 
 .background-dark .close-button {
-  color: #fff;
+  color: var(--text-inverse);
 }
 
 @media (hover: hover) {
   .modal-close-button:hover {
-    background: rgb(200 200 200 / 75%);
-    color: #222;
+    background: color-mix(in srgb, var(--ui-handle) 75%, transparent);
+    color: var(--close-btn-hover-color);
   }
 }
 
@@ -352,8 +352,8 @@ body.map-mode-rw .ro-only {
 }
 
 .badge-owner, .badge-edit, .badge-view {
-  background-color: rgb(255 255 255 / 30%);
-  color: #fff;
+  background-color: color-mix(in srgb, var(--text-inverse) 30%, transparent);
+  color: var(--text-inverse);
 }
 
 #share-modal .form-floating > .form-select {
@@ -361,9 +361,9 @@ body.map-mode-rw .ro-only {
 }
 
 .btn-download {
-  --bs-btn-bg: var(--color-mid-steel-blue);
-  --bs-btn-hover-bg: var(--color-mid-blue-slate);
-  --bs-btn-active-bg: var(--color-mid-blue-slate);
+  --bs-btn-bg: var(--action-color);
+  --bs-btn-hover-bg: var(--action-strong);
+  --bs-btn-active-bg: var(--action-strong);
 
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
@@ -382,13 +382,13 @@ body.map-mode-rw .ro-only {
 }
 
 #map-gallery-toggle:checked {
-  background-color: var(--color-mid-steel-blue);
-  border-color: var(--color-mid-steel-blue);
+  background-color: var(--action-color);
+  border-color: var(--action-color);
 }
 
 #map-gallery-toggle:focus {
-  border-color: var(--color-mid-steel-blue);
-  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--color-mid-steel-blue), transparent 75%);
+  border-color: var(--action-color);
+  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--action-color), transparent 75%);
 }
 
 #map-gallery-toggle:not(:checked) + label {
@@ -416,7 +416,7 @@ body.map-mode-rw .ro-only {
 }
 
 .copy-success {
-  color: var(--color-dark-moss-green) !important;
+  color: var(--brand-color) !important;
   transition: all 0.2s ease-in-out;
   animation: copy-pulse 0.4s ease-in-out;
 }
@@ -459,7 +459,7 @@ body.map-mode-rw .ro-only {
 
 .layer-actions-dropdown .dropdown-menu {
   background-color: var(--ctrl-hover-color);
-  box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 20%);
+  box-shadow: 0 0.5rem 1rem color-mix(in srgb, var(--shadow-color) 20%, transparent);
   z-index: 1050;
 }
 
@@ -505,8 +505,8 @@ body.map-mode-rw .ro-only {
 
 /* new features go to this layer */
 .layer-item.layer-item-active {
-  background: #e3ebf4;
-  border-color: var(--color-mid-steel-blue);
+  background: var(--action-surface-subtle);
+  border-color: var(--action-color);
 }
 
 .layer-item-header {
@@ -690,15 +690,15 @@ body.map-mode-rw .ro-only {
   display: inline-block;
   padding: 0.25rem 0.3rem;
   margin: -0.25rem -0.3rem;
-  background-color: var(--color-light-steel-blue);
-  outline: 2px dashed var(--color-mid-steel-blue);
+  background-color: var(--action-surface);
+  outline: 2px dashed var(--action-color);
   outline-offset: -2px;
   border-radius: 0.2rem;
 }
 
 /* the layer item has a card background, so the ghost needs a visible outline */
 .layer-item.sortable-ghost {
-  outline: 2px dashed var(--color-mid-steel-blue);
+  outline: 2px dashed var(--action-color);
   outline-offset: -2px;
 }
 
@@ -708,8 +708,8 @@ body.map-mode-rw .ro-only {
 
 /* the ghost is the item in the list, the drag class marks the floating clone under the pointer */
 .layer-feature-item:is(.sortable-ghost, .sortable-drag) {
-  background-color: var(--color-light-steel-blue);
-  outline: 2px solid var(--color-mid-steel-blue);
+  background-color: var(--action-surface);
+  outline: 2px solid var(--action-color);
   outline-offset: -2px; /* a border would change the item height and make the list jump */
   border-radius: 0.5rem;
 }
@@ -754,7 +754,7 @@ body.map-mode-rw .ro-only {
 
 #map-description table td,
 #description-content table td {
-  border: 1px solid #ddd;
+  border: 1px solid var(--ui-border);
 }
 
 /* Media queries at end to ensure they override defaults */
@@ -767,13 +767,13 @@ body.map-mode-rw .ro-only {
     width: 45px;
     height: 8px;
     margin: auto;
-    background-color: rgb(200 200 200);
+    background-color: var(--ui-handle);
     border-radius: 3px;
   }
 
   @media (hover: hover) {
     .modal-pull-button:hover {
-      background-color: rgb(124 124 124);
+      background-color: var(--ui-handle-hover);
     }
   }
 
@@ -826,7 +826,7 @@ body.map-mode-rw .ro-only {
 
   /* Touch feedback */
   .copy-link:active {
-    background-color: rgb(0 0 0 / 8%);
+    background-color: color-mix(in srgb, var(--ui-tint) 8%, transparent);
     border-radius: 0.4rem;
   }
 
@@ -901,7 +901,7 @@ body.map-mode-rw .ro-only {
 
   /* Touch feedback */
   .copy-link:active {
-    background-color: rgb(0 0 0 / 8%);
+    background-color: color-mix(in srgb, var(--ui-tint) 8%, transparent);
     border-radius: 0.4rem;
   }
 
@@ -943,7 +943,7 @@ body.map-mode-rw .ro-only {
 }
 
 #image-viewer::backdrop {
-  background: rgb(0 0 0 / 85%);
+  background: color-mix(in srgb, var(--shadow-color) 85%, transparent);
 }
 
 #image-viewer img {
@@ -966,7 +966,7 @@ body.map-mode-rw .ro-only {
 }
 
 #qr-viewer::backdrop {
-  background: rgb(0 0 0 / 85%);
+  background: color-mix(in srgb, var(--shadow-color) 85%, transparent);
 }
 
 #qr-viewer svg {
@@ -977,12 +977,12 @@ body.map-mode-rw .ro-only {
 
 #qr-viewer .qr-caption {
   margin: 1rem 0 0;
-  color: #fff;
+  color: var(--text-inverse);
   font-size: 1.5rem;
 }
 
 #qr-viewer .qr-label {
-  color: rgb(255 255 255 / 75%);
+  color: color-mix(in srgb, var(--text-inverse) 75%, transparent);
 }
 
 @media (width < 380px) {

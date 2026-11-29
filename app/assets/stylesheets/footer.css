@@ -43,7 +43,7 @@
   line-height: 1.1;
   text-decoration-line: underline;
   text-decoration-style: dotted;
-  text-decoration-color: var(--color-dark-charcoal);
+  text-decoration-color: var(--text-secondary);
 }
 
 .footer .footer-links ul a.footer-coffee {
