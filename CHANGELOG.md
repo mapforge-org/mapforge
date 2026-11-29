@@ -7,9 +7,9 @@ All notable changes to this project will be documented in this file.
 * Send tracks to [Garmin Connect](https://connect.garmin.com/) as courses
 * Import maps from [uMap](https://umap-project.org/) (.umap files) and GeoJSON with Mapbox simplestyle properties
 * Support the [OpenMoji](https://openmoji.org/) icon set, and Pinhead number icons up to 50
-* Track hover card with an elevation silhouette, and elevation graphs also for tracks with gaps in the elevation data
-* Update to [Maplibre GL JS 6.20](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.20.0), 3D shapes show their exact opacity
-* Reworked feature details for tracks: stats, elevation chart with surfaces and waypoints, steepness and surface cards
+* Track hover card with an elevation silhouette
+* Update to [Maplibre GL JS 6.20](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.20.0)
+* Reworked feature details for tracks: stats, elevation chart with surfaces and waypoints
 
 ## 2026-11
 
