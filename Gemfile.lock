@@ -124,7 +124,7 @@ GEM
     childprocess (5.1.0)
       logger (~> 1.5)
     concurrent-ruby (1.3.8)
-    connection_pool (3.0.2)
+    connection_pool (3.0.3)
     crack (1.0.1)
       bigdecimal
       rexml
@@ -405,9 +405,9 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redcarpet (3.6.1)
-    redis (5.4.1)
-      redis-client (>= 0.22.0)
-    redis-client (0.30.1)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
       connection_pool
     regexp_parser (2.13.1)
     reline (0.7.0)
@@ -592,7 +592,7 @@ DEPENDENCIES
   rails
   rails-i18n
   redcarpet
-  redis (>= 4.0.1, < 6)
+  redis (>= 4.0.1, <= 6.1.1)
   rgeo
   rspec
   rspec-rails

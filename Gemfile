@@ -37,7 +37,7 @@ gem "rails-i18n" # core Rails i18n strings (date/time, number formatting, etc.) 
 
 # Databases
 # Action Cable's redis adapter hard-caps redis < 6 (actioncable 8.1.x)
-gem "redis", ">= 4.0.1", "< 6"
+gem "redis", ">= 4.0.1", "<= 6.1.1"
 gem "mongoid"
 # db:migrate with versioned data migrations in db/migrate, Mongoid has none of its own
 gem "mongoid_rails_migrations"
