@@ -177,6 +177,7 @@ GEM
       base64 (~> 0.2)
       concurrent-ruby (~> 1.1)
       websocket-driver (~> 0.7)
+    ffi (1.17.4)
     ffi (1.17.4-x86_64-linux-gnu)
     fiddle (1.1.8)
     forwardable (1.4.0)
@@ -251,6 +252,7 @@ GEM
     mini_magick (5.4.0)
       logger
     mini_mime (1.1.5)
+    mini_portile2 (2.8.9)
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
@@ -293,6 +295,9 @@ GEM
     net-smtp (0.5.2)
       net-protocol
     nio4r (2.7.5)
+    nokogiri (1.19.7)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     oauth2 (2.0.25)
@@ -339,6 +344,7 @@ GEM
     prime (0.1.4)
       forwardable
       singleton
+    prism (2.1.0)
     prism (2.1.0-x86_64-linux-gnu)
     prometheus-client (4.2.5)
       base64
@@ -506,6 +512,7 @@ GEM
     temple (0.10.7)
     text (1.3.1)
     thor (1.5.0)
+    thruster (0.1.28)
     thruster (0.1.28-x86_64-linux)
     tilt (2.9.0)
     timeout (0.6.1)
@@ -532,7 +539,7 @@ GEM
     websocket-driver (0.8.2)
       base64
       websocket-extensions (>= 0.1.0)
-    websocket-extensions (0.1.5)
+    websocket-extensions (0.2.0)
     xpath (3.2.0)
       nokogiri (~> 1.8)
     yabeda (0.16.0)
