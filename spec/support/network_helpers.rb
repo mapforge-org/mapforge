@@ -27,10 +27,10 @@ def stub_point_elevation(elevation: 300)
   end
 end
 
-def stub_fixture(method, url, file)
+def stub_fixture(method, url, file, content_type: "application/json")
   CapybaraMock.stub_request(method, url).to_return(
-    headers: { "Access-Control-Allow-Origin" => "*", "Content-Type" => "application/json" },
+    headers: { "Access-Control-Allow-Origin" => "*", "Content-Type" => content_type },
     status: 200,
-    body: File.read(Rails.root.join("spec", "fixtures", "files", file))
+    body: File.binread(Rails.root.join("spec", "fixtures", "files", file))
   )
 end

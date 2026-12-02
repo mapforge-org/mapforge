@@ -1,10 +1,9 @@
 require "rails_helper"
 
 describe "Waymarkedtrails layer" do
-  # a file the test server serves, extractTheme() reads the theme 'hiking' from the url
   let(:layer) do
     create(:layer, type: "raster", name: "trails",
-      query: "/logo/pwa/mapforge-logo-pwa-512.png?waymarkedtrails.org/hiking/{z}/{x}/{y}")
+      query: "https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png")
   end
   let(:map) { create(:map, name: "Trails test").tap { |m| m.layers << layer } }
 
@@ -32,6 +31,7 @@ describe "Waymarkedtrails layer" do
     # the details of a line show its elevation profile
     stub_fixture(:post, /api\.heigit\.org\/openelevationservice\/v0\/line/, "ors_elevation.json")
     stub_point_elevation
+    stub_fixture(:get, %r{tile\.waymarkedtrails\.org/hiking/}, "mapforge-logo-icon.png", content_type: "image/png")
     stub_json(%r{hiking\.waymarkedtrails\.org/api/v1/tiles/12/}, {
       type: "FeatureCollection",
       features: [

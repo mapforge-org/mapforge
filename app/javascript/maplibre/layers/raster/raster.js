@@ -9,8 +9,11 @@ import { defaults } from 'maplibre/styles/defaults'
 export class RasterLayer extends Layer {
   constructor(layer) {
     super(layer)
-    this.isWaymarkedtrails = layer.query && layer.query.includes('waymarkedtrails.org')
     this.highlightedFeatureId = null
+  }
+
+  get isWaymarkedtrails() {
+    return !!extractTheme(this.query)
   }
 
   set show(value) {
@@ -67,7 +70,6 @@ export class RasterLayer extends Layer {
     this.cleanup()
     removeGeoJSONSource(this.sourceId)
     super.update(data)
-    this.isWaymarkedtrails = this.query?.includes('waymarkedtrails.org')
     this.createSource()
   }
 
@@ -229,13 +231,8 @@ export class RasterLayer extends Layer {
 
   setupEventHandlers() {
     super.setupEventHandlers()
-    if (!this.isWaymarkedtrails) return
-
     const theme = extractTheme(this.query)
-    if (!theme) {
-      console.warn('Could not extract theme from waymarkedtrails URL:', this.query)
-      return
-    }
+    if (!theme) return
 
     this.listen('click', async (e) => {
       if (!this.show) return

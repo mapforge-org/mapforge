@@ -4,10 +4,17 @@ import { featureId } from 'helpers/functions'
 const tileCache = new Map()
 const routeDetailsCache = new Map()
 
-// Extracts the activity theme (hiking, cycling, mtb, slopes) from a waymarkedtrails tile URL
+// Extracts the activity theme (hiking, cycling, mtb, slopes) from a waymarkedtrails tile URL,
+// null for any other URL. The theme becomes a subdomain of the api host, so it must not contain
+// url syntax like '@' or '#'.
 export function extractTheme(tileUrl) {
-  const match = tileUrl.match(/waymarkedtrails\.org\/([^/]+)\//)
-  return match ? match[1] : null
+  try {
+    const { hostname, pathname } = new URL(tileUrl)
+    if (hostname !== 'waymarkedtrails.org' && !hostname.endsWith('.waymarkedtrails.org')) { return null }
+    return pathname.match(/^\/([\w-]+)\//)?.[1] ?? null
+  } catch {
+    return null
+  }
 }
 
 // Converts WGS84 coordinates to slippy map tile indices (https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames)
