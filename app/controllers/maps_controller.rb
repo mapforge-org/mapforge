@@ -140,6 +140,8 @@ class MapsController < ApplicationController
   end
 
   def garmin_upload
+    # A user who linked Garmin before the keys were removed still has a token
+    head :not_found and return if ENV["GARMIN_CLIENT_ID"].blank?
     feature = @map.features.find(params["feature_id"])
     head :not_found and return unless feature&.geometry&.dig("type") == "LineString"
     head :unauthorized and return unless @user&.garmin_token

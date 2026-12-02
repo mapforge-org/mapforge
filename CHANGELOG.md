@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 * Track hover card with an elevation silhouette
 * Update to [Maplibre GL JS 6.20](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.20.0)
 * Reworked feature details for tracks: stats, elevation chart with surfaces and waypoints
+* Layers can get re-ordered
 
 ## 2026-11
 

@@ -78,6 +78,7 @@ Every key here is optional. Without the key, the application hides the feature.
 | `THUNDERFOREST_KEY`    | API key for [Thunderforest](https://www.thunderforest.com/) maps  | The app hides the Thunderforest background maps.                    |
 | `PROTOMAPS_KEY`        | API key for [Protomaps](https://protomaps.com/api) maps           | The app hides the Protomaps background maps.                        |
 | `DEFAULT_MAP`          | Default background map                                            | Falls back to [versatilesColorful](https://versatiles.org/).        |
+| `GARMIN_CLIENT_ID`, `GARMIN_CLIENT_SECRET` | OAuth credentials from the [Garmin Connect Developer Program](https://developer.garmin.com/gc-developer-program/). Set both to send tracks to Garmin Connect as courses. The redirect URL is `https://<your host>/auth/garmin/callback`. | The feature details hide the Garmin button, and the app refuses course uploads. |
 
 [gh-oauth]: https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app
 [google-oauth]: https://developers.google.com/identity/protocols/oauth2/web-server

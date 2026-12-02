@@ -79,7 +79,18 @@ describe MapsController do
       OAuth2::Error.new(OAuth2::Response.new(Faraday::Response.new(status:, body:)))
     end
 
-    before { sign_in(user) }
+    before do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("GARMIN_CLIENT_ID").and_return("id")
+      sign_in(user)
+    end
+
+    it "is not available without GARMIN_CLIENT_ID" do
+      allow(ENV).to receive(:[]).with("GARMIN_CLIENT_ID").and_return(nil)
+      expect_any_instance_of(User).not_to receive(:upload_garmin_course)
+      post path
+      expect(response).to have_http_status(:not_found)
+    end
 
     # Stubbed on the client, so the token still adds its Authorization header to the request
     it "creates the course and remembers its id" do

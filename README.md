@@ -24,7 +24,7 @@ Mapforge is an open source GIS web application. Create and share your places, tr
 - Create maps with your own data on top of various available base maps.
 - 3D terrain, hillshade, contour lines and globe projection
 - Draw shapes and [style them](https://mapforge.org/doc/geojson_style_spec): Add pictures, customize colors, symbols, labels, (3D) polygons, indoor maps and more. The style attributes are fully compatible with the [GeoJSON](https://macwright.com/2015/03/23/geojson-second-bite.html) / [Mapbox simplestyle](https://github.com/mapbox/simplestyle-spec/tree/master/1.1.0) spec, and extend it.
-- Import and export GeoJSON, GPX and KML
+- Import GeoJSON, GPX, KML and KMZ, export GeoJSON and GPX
 - Search places and addresses, including the features of the open map
 - [Integration](https://mapforge.org/doc/overpass_layers) with [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL) for custom OpenStreetMap queries
 
@@ -42,6 +42,7 @@ Mapforge is an open source GIS web application. Create and share your places, tr
 - Desktop and mobile UI
 - [PWA support](docs/tutorials/app.md) by default, ships as an [Android app](https://play.google.com/store/apps/details?id=org.mapforge.twa) via Bubblewrap
 - Record GPS tracks with the built in [µlogger API](engines/ulogger/README.md)
+- Send tracks to [Garmin Connect](https://connect.garmin.com/) as courses for your Garmin device
 - Login with Google, GitHub or OSM OAuth, no auth system to maintain
 
 ### Privacy and self-hosting
@@ -58,10 +59,10 @@ Mapforge is an open source GIS web application. Create and share your places, tr
 | Real-time collaboration              | yes                              | yes, opt-in                  | through account sharing      | yes                      |
 | Vector base maps, 3D terrain, globe  | yes                              | no, Leaflet 2D               | no                           | no                       |
 | Routing with elevation profile       | yes, with [ORS key][ors-key]     | yes (ORS)                         | directions only              | no                       |
-| Import formats                       | GeoJSON, GPX, KML                | CSV, GeoJSON, GPX, KML, OSM  | CSV, XLSX, KML, GPX, Sheets  | Shapefile, GeoTIFF, CSV  |
+| Import formats                       | GeoJSON, GPX, KML, KMZ           | CSV, GeoJSON, GPX, KML, OSM  | CSV, XLSX, KML, GPX, Sheets  | Shapefile, GeoTIFF, CSV  |
 | Spatial analysis (buffers, joins)    | no                               | no                           | no                           | yes                      |
-| Icon markers                        | yes, emoji + [Pinhead][pinhead]  | yes, icon symbol field       | no, icon images only         | yes                      |
-| Photo upload                         | yes, max 5 MB                    | no, image URL only           | yes                          | yes, with EXIF position  |
+| Icon markers                        | yes, emoji, [Pinhead][pinhead], [Font Awesome][fontawesome], [OpenMoji][openmoji] | yes, icon symbol field       | no, icon images only         | yes                      |
+| Photo upload                         | yes, max 15 MB                   | no, image URL only           | yes                          | yes, with EXIF position  |
 | Live GPS track recording             | yes, [µlogger API][ulogger]      | no                           | no                           | yes, field app           |
 | Mobile app                           | PWA and Android app              | responsive web only          | view only, no edit           | iOS and Android          |
 | Interface languages                  | English, German                  | 47 languages                 | Google account language      | English                  |
@@ -83,4 +84,6 @@ Mapforge uses the [AGPL v3](LICENSE) license. See [THIRD-PARTY-LICENSES.md](THIR
 [felt]: https://felt.com/
 [ors-key]: SELF-HOSTING.md#map-and-routing-service-keys
 [pinhead]: https://github.com/waysidemapping/pinhead
+[fontawesome]: https://fontawesome.com/
+[openmoji]: https://openmoji.org/
 [ulogger]: https://mapforge.org/doc/ulogger

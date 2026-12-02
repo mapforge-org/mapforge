@@ -18,6 +18,13 @@ describe "Feature Garmin export" do
     expect(page).to have_no_css("#feature-export-garmin .garmin-course")
   end
 
+  it "hides the Garmin export without GARMIN_CLIENT_ID" do
+    allow(ENV).to receive(:[]).with("GARMIN_CLIENT_ID").and_return(nil)
+    visit map_path(id: map.private_id, f: feature.id)
+    expect(page).to have_css("#feature-export-gpx")
+    expect(page).to have_no_css("#feature-export-garmin")
+  end
+
   it "links the course and offers a refresh for a track that was sent" do
     user.update!(garmin_course_ids: { feature.id.to_s => 43 })
     visit map_path(id: map.private_id, f: feature.id)

@@ -1,6 +1,6 @@
 ## Development
 
-Mapforge is build with a Ruby on Rails backend and uses Maplibre and Stimulus on the frontend.
+Mapforge is built with a Ruby on Rails backend and uses Maplibre and Stimulus on the frontend.
 
 To report a bug or to send a pull request, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -43,6 +43,14 @@ bin/rails db:migrate db:mongoid:create_indexes
 Then start the Mapforge app:
 
 ```bash
+bin/dev
+```
+
+`bin/dev` starts the Rails server on http://localhost:3000. If [Caddy](https://caddyserver.com) is installed, `bin/dev` also starts it, see [HTTP/2 for local profiling](#http2-for-local-profiling).
+
+The container image runs [Thruster](https://github.com/basecamp/thruster) in front of Rails. Thruster adds asset caching and compression. To run the app the same way, use this command instead, and open http://localhost:3001:
+
+```bash
 HTTP_PORT=3001 bin/thrust rails server
 ```
 
@@ -60,7 +68,7 @@ Then open https://localhost:3443. On the first run, Caddy installs its local roo
 Available base maps can be customized in:
 
 ```text
-app/javascript/maplibre/basemaps.js
+app/javascript/maplibre/styles/basemaps.js
 ```
 
 ### Map URL Parameters
@@ -69,6 +77,7 @@ A map URL accepts these parameters. They are useful for embedded maps:
 
 - `nomenu=true` hides the navigation toggle.
 - `nocontrols=true` hides all map controls, the view/edit mode badge and the route extras legend.
+- `level=<level>` opens an indoor map on this level, for example `level=1`. When you change the level, the map updates the parameter.
 
 ### Rake Tasks
 
@@ -155,10 +164,18 @@ Fix JavaScript style with ESLint:
 npm run fix:js
 ```
 
-Run the test suite:
+The browser specs use Cuprite, so they need Chrome or Chromium.
+
+Run one spec file:
 
 ```bash
-bin/rspec
+bin/rspec spec/models/map_spec.rb
+```
+
+Run the full test suite in parallel, like CI. `bin/rspec` without arguments runs only the specs in `spec/` and skips the specs of the µlogger engine in `engines/`.
+
+```bash
+bin/parallel_rspec spec engines
 ```
 
 GitHub Actions workflows run these checks automatically. You can run them locally
@@ -180,7 +197,7 @@ Now run Mapforge with the local image or the latest image from the GitHub Contai
 
 ```bash
 podman run \
-  --name mapforge
+  --name mapforge \
   -e SECRET_KEY_BASE=e3c9f2... \
   -e DEVELOPER_LOGIN_ENABLED=true \
   --network=host \
