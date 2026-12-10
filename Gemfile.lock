@@ -592,7 +592,7 @@ DEPENDENCIES
   rails
   rails-i18n
   redcarpet
-  redis (>= 4.0.1, <= 6.1.1)
+  redis (>= 4.0.1, < 7)
   rgeo
   rspec
   rspec-rails

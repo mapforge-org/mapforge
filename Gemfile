@@ -36,8 +36,8 @@ gem "gettext", require: false # needed at build time by rake gettext:find / gett
 gem "rails-i18n" # core Rails i18n strings (date/time, number formatting, etc.) for non-English locales
 
 # Databases
-# Action Cable's redis adapter hard-caps redis < 6 (actioncable 8.1.x)
-gem "redis", ">= 4.0.1", "<= 6.1.1"
+# Action Cable's redis adapter caps redis < 7 (actioncable 8.1.x)
+gem "redis", ">= 4.0.1", "< 7"
 gem "mongoid"
 # db:migrate with versioned data migrations in db/migrate, Mongoid has none of its own
 gem "mongoid_rails_migrations"
