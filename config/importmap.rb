@@ -95,6 +95,6 @@ pin "@turf/bearing", to: "@turf--bearing.js", preload: "map" # @7.4.0
 pin "@turf/destination", to: "@turf--destination.js", preload: "map" # @7.4.0
 pin "@turf/length", to: "@turf--length.js", preload: "map" # @7.4.0
 pin "@turf/area", to: "@turf--area.js", preload: "map" # @7.5.1
-pin "@turf/bbox", to: "@turf--bbox.js", preload: "map" # @7.4.0
+pin "@turf/bbox", to: "@turf--bbox.js", preload: "map" # @7.5.1
 pin "@turf/center", to: "@turf--center.js", preload: "map" # @7.4.0
 pin "@kurkle/color", to: "@kurkle--color.js" # @0.6.6
