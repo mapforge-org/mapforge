@@ -19,11 +19,19 @@ def set_color_input(selector, color)
   page.execute_script("arguments[0].dispatchEvent(new Event('change', { bubbles: true }))", color_input)
 end
 
+# emoji-mart renders its shadow dom, and registers its click outside handler, a moment after
+# the element is in the page.
+def find_emoji_picker
+  picker = find("em-emoji-picker")
+  wait_for { page.evaluate_script("!!arguments[0].shadowRoot.querySelector('input[type=\"search\"]')", picker) }.to be true
+  picker
+end
+
 # Capybara cannot select in the shadow dom of the picker. The picker renders only the rows
 # in view, so the entry gets searched for. Scoped to the grid: while a grid icon waits for
 # its lazy src, a hover preview of the same icon keeps its own src without a click handler.
 def pick_from_emoji_picker(search, selector)
-  find("em-emoji-picker")
+  find_emoji_picker
   page.execute_script(<<~JS)
     const input = document.querySelector('em-emoji-picker').shadowRoot.querySelector('input[type="search"]');
     input.value = '#{search}';
