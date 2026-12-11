@@ -80,7 +80,7 @@ pin "exif-reader", preload: false # @2.3.0
 # https://turfjs.org/
 # Turf libs needed by mapbox-gl-draw
 pin "@turf/projection", to: "@turf--projection.js", preload: "map" # @7.4.0
-pin "@turf/clone", to: "@turf--clone.js", preload: "map" # @7.4.0
+pin "@turf/clone", to: "@turf--clone.js", preload: "map" # @7.5.1
 pin "@turf/helpers", to: "@turf--helpers.js", preload: "map" # @7.5.1
 pin "@turf/meta", to: "@turf--meta.js", preload: "map" # @7.5.1
 # Turf libs needed by app
