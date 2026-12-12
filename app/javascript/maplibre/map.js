@@ -172,6 +172,8 @@ export async function initializeMap (divId = 'maplibre-map') {
   // This ensures the level is set before style.load triggers initializeLayers
   initLevelFromURL()
 
+  // The properties of the previous map would count as a change, and animate that removed map
+  mapProperties = null
   initializeMaplibreProperties()
   resetEditMode()
   try {

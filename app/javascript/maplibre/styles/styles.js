@@ -837,6 +837,7 @@ function textLayerStyles(mode) {
     'text-halo-width': ['case', hasLabelBox(), 0, labelShadowWidth()]
   }
 
+  const isPolygon = ['any', ['==', ['geometry-type'], 'Polygon'], ['==', ['geometry-type'], 'MultiPolygon']]
   // a blank label would still show its box
   const hasLabel = ['any', present('label'), present('label-title')]
   // the label of a point below another point, see hideCoveredLabels
@@ -870,6 +871,8 @@ function textLayerStyles(mode) {
   // global state rebuilds the tiles. The copy places every label, but shows only the one in front.
   // A point whose label does not show its title shows the title there instead, in the default
   // place and the look of its label. A centered label is in the image, see 'text-layer-title-front'.
+  // A polygon gets a label per part and per tile piece. Only collision hides the copies, so its
+  // label stays in the layer below.
   const title = ['to-string', styleProp(['title', 'user_title', 'name', 'user_name'], '')]
   const showsTitle = ['let', 'title', title, ['all', ['==', ['geometry-type'], 'Point'], ['!', blank(['var', 'title'])],
     ['!=', ['var', 'title'], labelText()], ['!=', ['var', 'title'], ['to-string', ['coalesce', ['get', 'label-title'], '']]]]]
@@ -880,13 +883,17 @@ function textLayerStyles(mode) {
   return {
     [layerId]: {
       ...style,
-      paint: { ...sharedPaint, 'text-opacity': hideInFront(1), 'icon-opacity': hideInFront(sharedPaint['icon-opacity']) }
+      paint: {
+        ...sharedPaint,
+        'text-opacity': ['case', isPolygon, 1, hideInFront(1)],
+        'icon-opacity': ['case', isPolygon, sharedPaint['icon-opacity'], hideInFront(sharedPaint['icon-opacity'])]
+      }
     },
     'text-layer-front': {
       ...style,
       id: 'text-layer-front',
       // a covered label shows while it is hovered
-      filter: ['all', ...kindFilter, ['any', hasLabel, showsTitle], ...restFilter],
+      filter: ['all', ...kindFilter, ['!', isPolygon], ['any', hasLabel, showsTitle], ...restFilter],
       layout: {
         ...style.layout,
         'text-field': ['case', showsTitle, ['format', title, textFont], style.layout['text-field']],
