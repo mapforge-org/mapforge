@@ -36,7 +36,7 @@
 
 - if params['nomenu'] == 'true'
   = link_to root_url, { '_target': 'blank' } do
-    %img.mapforge-embed-logo{ src: "/logo/mapforge-logo-icon.png", alt: "Logo" }
+    %img.mapforge-embed-logo{ src: "/logo/sticker/mapforge-sticker-256.png", alt: "Logo" }
 
 #maplibre-map.map{ data: { 'controller': "map header", 'action': "click->header#hideNav touchstart->header#hideNav paste@window->map#paste" } }
   - # the popovers live inside the map, because .map is position:fixed and opens a stacking

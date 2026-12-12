@@ -271,12 +271,19 @@ body:has(#map-mode-badge) .layer-popover {
 
 .mapforge-embed-logo {
   z-index: 1;
-  width: 2rem;
-  height: 2rem;
+  width: 2.6rem;
+  height: 2.6rem;
   position: absolute;
-  top: 0.6rem;
-  left: 0.6rem;
+  top: 0.4rem;
+  left: 0.4rem;
   opacity: 0.9;
+}
+
+/* A short viewport moves the top left controls up to top: 0, see controls.css */
+@media (height < 410px) {
+  .mapforge-embed-logo {
+    left: 3rem;
+  }
 }
 
 .map {
