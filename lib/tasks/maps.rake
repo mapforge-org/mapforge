@@ -9,8 +9,11 @@ namespace :maps do
 
     # https://github.com/rubycdp/ferrum
     # Launch browser once for all maps
+    # MapLibre needs WebGL2. Without a GPU, Chrome only offers software WebGL (SwiftShader)
+    # with this flag, and without WebGL2 the map never sets data-map-loaded.
     browser = Ferrum::Browser.new(headless: true, window_size: [ 800, 600 ], timeout: 90,
-      browser_options: { "ignore-certificate-errors" => nil, "disable-features" => "ServiceWorker" })
+      browser_options: { "ignore-certificate-errors" => nil, "disable-features" => "ServiceWorker",
+                         "enable-unsafe-swiftshader" => nil })
     Map.each do |map|
       last_update = File.mtime(map.screenshot_file) if File.exist?(map.screenshot_file)
       # Scheduled job is running each 10 minutes
