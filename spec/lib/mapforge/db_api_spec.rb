@@ -152,6 +152,15 @@ RSpec.describe Mapforge::DbApi do
           "Content-Type" => "application/json" })
     end
 
+    it "gets the station search with the credentials in the headers" do
+      allow(http).to receive(:get).and_return(response(Net::HTTPOK, "200"))
+
+      client.send(:request, described_class::STATIONS_URL, "netex?stopPlaceName=Forth")
+      expect(http).to have_received(:get).with(
+        "/db-api-marketplace/apis/open-station/v1/netex?stopPlaceName=Forth",
+        { "DB-Client-Id" => "id", "DB-Api-Key" => "key" })
+    end
+
     it "raises rather than parse anything but a success" do
       allow(http).to receive(:post).and_return(response(Net::HTTPNotFound, "404"))
 
