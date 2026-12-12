@@ -34,7 +34,7 @@ namespace :maps do
           puts "Failed to capture: #{map_url}, Status Code: #{page.network.status}"
           next
         end
-        page.network.wait_for_idle(duration: 0.5, timeout: 30)
+        page.network.wait_idle(timeout: 30)
         { "map-loaded" => 45, "geojson-loaded" => 30, "map-idle" => 30 }.each do |attribute, timeout|
           deadline = Time.current + timeout
           until page.at_css("#maplibre-map[data-#{attribute}='true']")
