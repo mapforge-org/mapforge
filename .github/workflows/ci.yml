@@ -82,9 +82,10 @@ jobs:
       CI_PART: ${{ matrix.part }} # turns off the per job coverage minimum
     steps:
       # A service container blocks the job until its image is pulled. In the background,
-      # the pull overlaps the setup steps. Its output must not hold the step's stdio open.
+      # the pull overlaps the setup steps. Its output must not hold the step's stdio open, so it
+      # goes to a file that "Wait for MongoDB" prints when the container never comes up.
       - name: Start MongoDB
-        run: (docker run -d --name mongo -p 27017:27017 mongo:9.0.4 > /dev/null 2>&1 &)
+        run: (docker run -d --name mongo -p 27017:27017 mongo:9.0.4 > "$RUNNER_TEMP/mongo.log" 2>&1 &)
       - name: Checkout code
         uses: actions/checkout@v7
       - name: Install dependencies
@@ -105,7 +106,8 @@ jobs:
           path: tmp
       - name: Wait for MongoDB
         run: |
-          timeout 90 bash -c 'until docker exec mongo mongosh --quiet --eval "db.adminCommand({ping: 1})"; do sleep 1; done'
+          timeout 90 bash -c 'until docker exec mongo mongosh --quiet --eval "db.adminCommand({ping: 1})"; do sleep 1; done' \
+            || { cat "$RUNNER_TEMP/mongo.log"; exit 1; }
       - name: Run tests
         id: rspec
         run: |
