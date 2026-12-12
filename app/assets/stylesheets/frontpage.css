@@ -409,18 +409,12 @@ section,
 }
 
 .landing-stat-icon {
-  display: grid;
   flex: none;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.5rem;
-  background-color: color-mix(in srgb, var(--brand-color) 12%, transparent);
   color: var(--brand-color);
+  font-size: 1.6rem;
 }
 
 .landing-stat-icon-accent {
-  background-color: color-mix(in srgb, var(--brand-accent) 18%, transparent);
   color: var(--brand-accent-strong);
 }
 
@@ -462,20 +456,13 @@ section,
 .landing-features-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  gap: 3rem 2.5rem;
 }
 
-.landing-feature {
-  padding: 1.25rem 1.75rem 1.75rem;
-  border: 1px solid color-mix(in srgb, var(--brand-color) 12%, transparent);
-  border-radius: 1rem;
-  background-color: var(--card-warm-bg);
-}
-
-/* The art reaches the edges of its card, the drawing lies on the photo */
+/* The drawing lies on the photo */
 .landing-feature-art {
   position: relative;
-  margin: -1.25rem -1.75rem 1rem;
+  margin-bottom: 1rem;
 }
 
 .landing-feature-art img {
@@ -497,7 +484,7 @@ section,
   position: absolute;
   inset: 0;
   height: 100%;
-  border-radius: 1rem 1rem 0 0;
+  border-radius: 1rem;
   object-fit: cover;
 }
 
@@ -661,15 +648,6 @@ section,
   .landing-showcase:nth-child(even) .landing-showcase-grid > svg {
     order: 1;
   }
-}
-
-.landing-eyebrow {
-  margin-bottom: 0.6rem;
-  color: var(--brand-accent-strong);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .landing-showcase h2 {
@@ -880,11 +858,11 @@ footer {
   color: var(--terminal-muted);
 }
 
-.landing-terminal-ok span:first-child {
+.landing-terminal-ok {
   color: var(--terminal-ok);
 }
 
-.landing-terminal-ok span:first-child::before {
+.landing-terminal-ok::before {
   content: "\2714  ";
   white-space: pre;
 }
@@ -917,10 +895,6 @@ footer {
 .landing-showcase .landing-cta h2 {
   width: fit-content;
   margin-inline: auto;
-}
-
-.landing-cta p {
-  margin-bottom: 1.5rem;
 }
 
 .landing-cta-action {

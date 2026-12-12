@@ -68,13 +68,13 @@
 
   %section.landing-features.background-bright
     .landing-wrap
-      %h2.mapforge-font= _("Build the map you have in mind")
+      %h2.mapforge-font= _("What you can do with Mapforge")
       %p.landing-features-lead= _("Plan a bicycle tour, map the floor plan for your conference, or create a guide for your wedding guests")
       .landing-features-grid{ data: { 'frontpage-route-target': "grid" } }
         - overpass_link = link_to 'Overpass', doc_path(id: 'overpass_layers')
         - # The pin is a point in the 320x130 SVG drawing
         - # Phones skip the terrain tile, so the base maps text names the terrain there
-        - [["import", _("Import your data"), _("Import from GeoJSON, GPX and KML/KMZ"), [118, 92]],
+        - [["import", _("Import and export"), _("Import from GeoJSON, GPX and KML/KMZ. Export as GeoJSON or GPX, or send tracks to Garmin Connect."), [118, 92]],
            ["draw", _("Draw and style"), _("Add pictures, customize colors, symbols, labels, (3D) polygons, indoor maps and more"), [290, 102]],
            ["routing", _("Routing with elevation profile"), _("Plan routes for walking, bicycle and car"), [268, 73]],
            ["layers", _("Dynamic layers"), raw(_("Show live OpenStreetMap data with %{overpass_link}") % { overpass_link: overpass_link })],
@@ -93,21 +93,20 @@
 
   %section#features.section
     - ulogger_link = link_to "µlogger", "https://github.com/mapforge-org/mapforge/blob/main/engines/ulogger/README.md"
-    - [["share_drawing", _("A team edits a map on a laptop with the edit link, guests view the same map on a phone with the view link. The map can also be embedded on a website or published in the gallery."), _("Share"),
-        _("One link to view, one to edit"), _("Publish in the gallery or share privately – you decide."),
+    - [["share_drawing", _("A team edits a map on a laptop with the edit link, guests view the same map on a phone with the view link. The map can also be embedded on a website or published in the gallery."),
+        _("One link to view, one to edit"), _("Publish your map in the gallery, or give the link only to the people you choose."),
         [[_("Embedding"), _("your map on any web page.")],
          [_("Real-time"), _("changes are visible to everyone right away.")],
          [_("Account"), _("all your maps in one place.")]]],
-       ["go_drawing", _("A phone shows your GPS position on the map, next to a compass."), _("On the go"),
-        _("The map goes with you"), _("Plan on desktop, edit in the field on your phone."),
+       ["go_drawing", _("A phone shows your GPS position on the map, next to a compass."),
+        _("Use your map in the field"), _("Plan on desktop, edit in the field on your phone."),
         [[_("GPS & compass"), _("the map shows where you are.")],
          [link_to(_("Install as an app"), doc_path(id: 'app')), _("right from the browser.")],
-         [_("Live tracking"), raw(_("share your track in real time with %{ulogger_link}.") % { ulogger_link: ulogger_link })]]]].each do |drawing, alt, eyebrow, title, lead, stops|
+         [_("Live tracking"), raw(_("share your track in real time with %{ulogger_link}.") % { ulogger_link: ulogger_link })]]]].each do |drawing, alt, title, lead, stops|
       .landing-showcase.background-bright{ data: { 'frontpage-route-target': "showcase" } }
         .landing-wrap.landing-showcase-grid
           = render drawing, alt: alt
           %div
-            .landing-eyebrow= eyebrow
             %h2.mapforge-font= title
             %p.landing-showcase-lead= lead
             %ul.landing-stops
@@ -124,9 +123,8 @@
       .landing-wrap
         .landing-showcase-grid
           %div
-            .landing-eyebrow= _("Open Source")
-            %h2.mapforge-font= _("The code is open. Your data is yours.")
-            %p.landing-showcase-lead= _("No ads, no tracking, no lock-in. Export anytime as GPX or GeoJSON – or run Mapforge on your own server.")
+            %h2.mapforge-font= _("Run on your own server")
+            %p.landing-showcase-lead= _("The code is open source under the AGPL-3.0 license. You can export your maps as GPX or GeoJSON at any time.")
             .landing-actions
               = link_to "https://github.com/mapforge-org/mapforge", class: 'btn btn-outline-light btn-lg' do
                 = _("View on GitHub")
@@ -144,12 +142,8 @@
                  "cd mapforge/deploy && cp .env.example .env",
                  "docker compose up -d"].each do |command|
                 .landing-terminal-command= command
-              - [["mongodb", "#{_("Database")} · Mongoid"],
-                 ["redis", "#{_("Live sync")} · Action Cable"],
-                 ["mapforge", "Rails 8 · #{_("runs on :3000")}"]].each do |service, status|
-                .landing-terminal-row.landing-terminal-ok
-                  %span= service
-                  %span= status
+              - %w[mongodb redis mapforge].each do |service|
+                .landing-terminal-ok= service
               .landing-terminal-comment= "# #{_("Built with")}"
               - [["backend", [["Ruby on Rails 8", "https://rubyonrails.org/"],
                               ["MongoDB", "https://www.mongodb.com/"],
@@ -166,9 +160,7 @@
               .landing-terminal-command.landing-terminal-cursor
 
         .landing-cta{ data: { 'frontpage-route-target': "cta" } }
-          %h2.mapforge-font= @user ? _("Ready for your next map?") : _("Ready for your first map?")
-          - unless @user
-            %p= _("Free to try, no signup needed.")
+          %h2.mapforge-font= @user ? _("Ready for your next map?") : _("Try it without an account")
           .landing-cta-action
             %i.bi.bi-flag-fill.landing-route-pin{ data: { 'frontpage-route-target': "flag" } }
             = button_to _("Create a new map"), create_map_path, class: 'btn btn-orange btn-lg'

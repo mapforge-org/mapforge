@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 13:15+0100\n"
-"PO-Revision-Date: 2026-11-21 13:15+0100\n"
+"POT-Creation-Date: 2026-12-12 13:57+0100\n"
+"PO-Revision-Date: 2026-12-12 13:57+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -44,15 +44,15 @@ msgstr[1] ""
 msgid "%{count} waypoints"
 msgstr ""
 
-#: ../app/javascript/maplibre/layers/layers.js:347 ../app/javascript/maplibre/undo.js:58
+#: ../app/javascript/maplibre/layers/layers.js:356 ../app/javascript/maplibre/undo.js:58
 msgid "%{type} added"
 msgstr ""
 
-#: ../app/javascript/controllers/feature/modal_controller.js:393 ../app/javascript/controllers/map/context_menu_controller.js:125
+#: ../app/javascript/controllers/feature/modal_controller.js:388 ../app/javascript/controllers/map/context_menu_controller.js:125
 msgid "%{type} copied to clipboard"
 msgstr ""
 
-#: ../app/javascript/maplibre/edit.js:485 ../app/javascript/maplibre/undo.js:59
+#: ../app/javascript/maplibre/edit.js:472 ../app/javascript/maplibre/undo.js:59
 msgid "%{type} deleted"
 msgstr ""
 
@@ -64,7 +64,7 @@ msgstr ""
 msgid "%{type} update"
 msgstr ""
 
-#: ../app/javascript/maplibre/layers/layers.js:377
+#: ../app/javascript/maplibre/layers/layers.js:386
 msgid "%{type} updated"
 msgstr ""
 
@@ -96,7 +96,7 @@ msgstr ""
 msgid "Ad-free and no tracking"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:50
+#: ../app/views/maps/modals/_layers.haml:52
 msgid "Add"
 msgstr ""
 
@@ -112,11 +112,11 @@ msgstr ""
 msgid "Add description"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:49
+#: ../app/views/maps/modals/_layers.haml:51
 msgid "Add layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:415
+#: ../app/javascript/maplibre/controls/shared.js:422
 msgid "Add new features to this layer"
 msgstr ""
 
@@ -156,7 +156,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: ../app/controllers/maps_controller.rb:156
+#: ../app/controllers/maps_controller.rb:158
 msgid "Allow courses for Mapforge in your Garmin Connect account"
 msgstr ""
 
@@ -176,7 +176,7 @@ msgstr ""
 msgid "Ascending"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:117
+#: ../app/javascript/maplibre/feature/details.js:132
 msgid "Ascent"
 msgstr ""
 
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Base maps"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:128
+#: ../app/views/maps/modals/_layers.haml:130
 msgid "Basemap Info (experimental)"
 msgstr ""
 
@@ -276,11 +276,7 @@ msgstr ""
 msgid "Browse maps by user %{email}"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:71
-msgid "Build the map you have in mind"
-msgstr ""
-
-#: ../app/views/frontpage/index.haml:153
+#: ../app/views/frontpage/index.haml:148
 msgid "Built with"
 msgstr ""
 
@@ -302,10 +298,6 @@ msgstr ""
 
 #: ../app/javascript/maplibre/routing/gpx_to_route.js:156
 msgid "Calculating route..."
-msgstr ""
-
-#: ../app/views/maps/modals/_share.haml:49
-msgid "Can Edit"
 msgstr ""
 
 #: ../app/javascript/maplibre/undo.js:175
@@ -352,7 +344,7 @@ msgstr ""
 msgid "Clear tag"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:111
+#: ../app/views/maps/modals/_share.haml:108
 msgid "Click to copy html to embed in your website"
 msgstr ""
 
@@ -432,7 +424,7 @@ msgstr ""
 msgid "Converting track to %{profile} route..."
 msgstr ""
 
-#: ../app/javascript/controllers/feature/modal_controller.js:400 ../app/javascript/controllers/map/settings_controller.js:61
+#: ../app/javascript/controllers/feature/modal_controller.js:395 ../app/javascript/controllers/map/settings_controller.js:61
 msgid "Coordinates copied to clipboard"
 msgstr ""
 
@@ -452,7 +444,7 @@ msgstr ""
 msgid "Copy coordinates to clipboard"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:34 ../app/views/maps/modals/_share.haml:50 ../app/views/maps/modals/_share.haml:66
+#: ../app/views/maps/modals/_share.haml:33 ../app/views/maps/modals/_share.haml:48 ../app/views/maps/modals/_share.haml:63
 msgid "Copy link to clipboard"
 msgstr ""
 
@@ -468,7 +460,7 @@ msgstr ""
 msgid "Could not read the file: %{error}"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:174
+#: ../app/views/frontpage/index.haml:167
 msgid "Create a new map"
 msgstr ""
 
@@ -500,20 +492,16 @@ msgstr ""
 msgid "Crosshatch"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:90
+#: ../app/views/maps/modals/_layers.haml:92
 msgid "Custom Overpass query"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:68
+#: ../app/views/maps/modals/_layers.haml:70
 msgid "Custom raster layer"
 msgstr ""
 
 #: ../app/javascript/maplibre/styles/basemaps.js:243
 msgid "Dark map, easy on the eyes at night"
-msgstr ""
-
-#: ../app/views/frontpage/index.haml:147
-msgid "Database"
 msgstr ""
 
 #: ../app/views/maps/modals/_settings.haml:92 ../app/views/maps/modals/_settings.haml:102
@@ -524,7 +512,7 @@ msgstr ""
 msgid "Default view when opening this map."
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:167 ../app/views/maps/modals/feature/_edit_ui.haml:291 ../app/javascript/maplibre/controls/context_menu.js:173
+#: ../app/views/maps/modals/_layers.haml:177 ../app/views/maps/modals/feature/_edit_ui.haml:291 ../app/javascript/maplibre/controls/context_menu.js:173
 msgid "Delete"
 msgstr ""
 
@@ -540,7 +528,7 @@ msgstr ""
 msgid "Delete midpoint"
 msgstr ""
 
-#: ../app/javascript/maplibre/layers/layers.js:402
+#: ../app/javascript/maplibre/layers/layers.js:411
 msgid "Deleting %{type}"
 msgstr ""
 
@@ -552,7 +540,7 @@ msgstr ""
 msgid "Descending"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:118
+#: ../app/javascript/maplibre/feature/details.js:133
 msgid "Descent"
 msgstr ""
 
@@ -636,7 +624,7 @@ msgstr ""
 msgid "Download as geoJSON"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:85
+#: ../app/views/maps/modals/_share.haml:82
 msgid "Download map"
 msgstr ""
 
@@ -664,7 +652,7 @@ msgstr ""
 msgid "Drag the polygon to rotate it"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:216
+#: ../app/javascript/maplibre/map.js:218
 msgid "Drag to rotate map, click to reset north"
 msgstr ""
 
@@ -712,7 +700,7 @@ msgstr ""
 msgid "Edit in OSM"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:48 ../app/views/maps/modals/_share.haml:52
+#: ../app/views/maps/modals/_share.haml:46 ../app/views/maps/modals/_share.haml:50
 msgid "Edit link"
 msgstr ""
 
@@ -724,7 +712,7 @@ msgstr ""
 msgid "Edit mode"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:163
+#: ../app/views/maps/modals/_layers.haml:165
 msgid "Edit query"
 msgstr ""
 
@@ -744,7 +732,7 @@ msgstr ""
 msgid "Embed code copied"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:105
+#: ../app/views/maps/modals/_share.haml:102
 msgid "Embed map"
 msgstr ""
 
@@ -752,15 +740,15 @@ msgstr ""
 msgid "Embedding"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:172
+#: ../app/views/maps/modals/_layers.haml:182
 msgid "Enter name / Search queries"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/openrouteservice.js:411
+#: ../app/javascript/maplibre/routing/openrouteservice.js:413
 msgid "Error building route"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:238
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:234
 msgid "Error converting track: %{message}"
 msgstr ""
 
@@ -768,11 +756,11 @@ msgstr ""
 msgid "Error detecting location: %{message}"
 msgstr ""
 
-#: ../app/javascript/controllers/feature/modal_controller.js:457 ../app/javascript/controllers/feature/modal_controller.js:460
+#: ../app/javascript/controllers/feature/modal_controller.js:452 ../app/javascript/controllers/feature/modal_controller.js:455
 msgid "Error sending to Garmin Connect"
 msgstr ""
 
-#: ../app/javascript/controllers/feature/edit_controller.js:85 ../app/javascript/controllers/feature/modal_controller.js:320
+#: ../app/javascript/controllers/feature/edit_controller.js:85 ../app/javascript/controllers/feature/modal_controller.js:315
 msgid "Error updating %{type}"
 msgstr ""
 
@@ -808,10 +796,6 @@ msgstr ""
 msgid "Featured in gallery"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:173 ../app/javascript/maplibre/routing/gpx_to_route.js:324
-msgid "Fetching elevation data..."
-msgstr ""
-
 #: ../app/javascript/controllers/map/layers_controller.js:52
 msgid "File exceeds 2.5MB. Please simplify it, for example with mapshaper.org"
 msgstr ""
@@ -832,7 +816,7 @@ msgstr ""
 msgid "Filter by tag"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:212
+#: ../app/javascript/maplibre/map.js:214
 msgid "Find my location"
 msgstr ""
 
@@ -868,10 +852,6 @@ msgstr ""
 msgid "Foot"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:171
-msgid "Free to try, no signup needed."
-msgstr ""
-
 #: ../app/views/frontpage/index.haml:96
 msgid "GPS & compass"
 msgstr ""
@@ -880,11 +860,7 @@ msgstr ""
 msgid "GPS location"
 msgstr ""
 
-#: ../app/views/frontpage/_featured_maps.haml:5
-msgid "Gallery"
-msgstr ""
-
-#: ../app/javascript/controllers/feature/modal_controller.js:454
+#: ../app/javascript/controllers/feature/modal_controller.js:449
 msgid "Garmin Connect login expired, reload the page to connect again"
 msgstr ""
 
@@ -948,7 +924,7 @@ msgstr ""
 msgid "Height:"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:147 ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:400
+#: ../app/views/maps/modals/_layers.haml:149 ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:409
 msgid "Hide layer"
 msgstr ""
 
@@ -1004,12 +980,16 @@ msgstr ""
 msgid "Image exceeds 15MB"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:38
+#: ../app/views/maps/modals/_layers.haml:39
 msgid "Images and photos"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:21
+#: ../app/views/maps/modals/_layers.haml:22
 msgid "Import"
+msgstr ""
+
+#: ../app/views/frontpage/index.haml:77
+msgid "Import and export"
 msgstr ""
 
 #: ../app/views/maps/modals/_settings.haml:50
@@ -1021,11 +1001,7 @@ msgid "Import data (gpx, kml, image)"
 msgstr ""
 
 #: ../app/views/frontpage/index.haml:77
-msgid "Import from GeoJSON, GPX and KML/KMZ"
-msgstr ""
-
-#: ../app/views/frontpage/index.haml:77
-msgid "Import your data"
+msgid "Import from GeoJSON, GPX and KML/KMZ. Export as GeoJSON or GPX, or send tracks to Garmin Connect."
 msgstr ""
 
 #: ../app/views/maps/my.haml:21
@@ -1052,7 +1028,7 @@ msgstr ""
 msgid "Latest changes"
 msgstr ""
 
-#: ../app/javascript/maplibre/layers/layers.js:343
+#: ../app/javascript/maplibre/layers/layers.js:352
 msgid "Layer %{name} is hidden, so the new element is not visible"
 msgstr ""
 
@@ -1064,11 +1040,11 @@ msgstr ""
 msgid "Layer deleted"
 msgstr ""
 
-#: ../app/javascript/controllers/map/layers_controller.js:204 ../app/javascript/maplibre/controls/shared.js:358 ../app/javascript/maplibre/layers/layers.js:327
+#: ../app/javascript/controllers/map/layers_controller.js:204 ../app/javascript/maplibre/controls/shared.js:367 ../app/javascript/maplibre/layers/layers.js:336
 msgid "Layer elements"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:144 ../app/views/maps/modals/_layers.haml:189
+#: ../app/views/maps/modals/_layers.haml:146 ../app/views/maps/modals/_layers.haml:199
 msgid "Layer name"
 msgstr ""
 
@@ -1084,7 +1060,7 @@ msgstr ""
 msgid "Learn how to style your map features with extended GeoJSON properties."
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:116
+#: ../app/javascript/maplibre/feature/details.js:131
 msgid "Length"
 msgstr ""
 
@@ -1120,10 +1096,6 @@ msgstr ""
 msgid "Lines"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:147
-msgid "Live sync"
-msgstr ""
-
 #: ../app/views/frontpage/index.haml:96
 msgid "Live tracking"
 msgstr ""
@@ -1132,11 +1104,11 @@ msgstr ""
 msgid "Load for this area"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:644
+#: ../app/javascript/maplibre/map.js:646
 msgid "Loaded base map %{name}"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:262
+#: ../app/javascript/maplibre/feature/details.js:278
 msgid "Loading description..."
 msgstr ""
 
@@ -1152,11 +1124,11 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:560
+#: ../app/javascript/maplibre/controls/shared.js:605
 msgid "Location (https only)"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:213
+#: ../app/javascript/maplibre/map.js:215
 msgid "Location not available"
 msgstr ""
 
@@ -1168,15 +1140,11 @@ msgstr ""
 msgid "Logout"
 msgstr ""
 
-#: ../app/views/frontpage/_featured_maps.haml:6
-msgid "Made with Mapforge"
-msgstr ""
-
-#: ../app/views/maps/modals/_share.haml:99 ../app/javascript/maplibre/map.js:214
+#: ../app/views/maps/modals/_share.haml:96 ../app/javascript/maplibre/map.js:216
 msgid "Map"
 msgstr ""
 
-#: ../app/views/frontpage/_featured_maps.haml:13 ../app/views/maps/_map.haml:12 ../app/views/maps/_map.haml:17 ../app/views/maps/_map_card.haml:8
+#: ../app/views/frontpage/_featured_maps.haml:11 ../app/views/maps/_map.haml:12 ../app/views/maps/_map.haml:17 ../app/views/maps/_map_card.haml:8
 msgid "Map '%{name}'"
 msgstr ""
 
@@ -1184,11 +1152,11 @@ msgstr ""
 msgid "Map Gallery"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:30
+#: ../app/views/maps/modals/_layers.haml:31
 msgid "Map data (gpx, kml, geojson)"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:98
+#: ../app/views/maps/modals/_share.haml:95
 msgid "Map export"
 msgstr ""
 
@@ -1196,11 +1164,11 @@ msgstr ""
 msgid "Map layers"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:215
+#: ../app/javascript/maplibre/map.js:217
 msgid "Map marker"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:39
+#: ../app/views/maps/modals/_share.haml:38
 msgid "Map owners have this map listed in their account with full permissions."
 msgstr ""
 
@@ -1228,11 +1196,15 @@ msgstr ""
 msgid "Mapforge: Create and share your own maps online"
 msgstr ""
 
+#: ../app/views/frontpage/_featured_maps.haml:4
+msgid "Maps from the gallery"
+msgstr ""
+
 #: ../app/views/maps/modals/feature/_edit_ui.haml:199 ../app/javascript/maplibre/feature/edit_ui.js:155
 msgid "Max. 5MB"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:400
+#: ../app/javascript/maplibre/map.js:402
 msgid "Maximum zoom level %{zoom} reached"
 msgstr ""
 
@@ -1244,7 +1216,7 @@ msgstr ""
 msgid "Midpoint deleted"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:404
+#: ../app/javascript/maplibre/map.js:406
 msgid "Minimum zoom level %{zoom} reached"
 msgstr ""
 
@@ -1268,6 +1240,14 @@ msgstr ""
 msgid "Move"
 msgstr ""
 
+#: ../app/views/maps/modals/_layers.haml:173
+msgid "Move down"
+msgstr ""
+
+#: ../app/views/maps/modals/_layers.haml:169
+msgid "Move up"
+msgstr ""
+
 #: ../app/views/maps/modals/_settings.haml:22
 msgid "Name:"
 msgstr ""
@@ -1280,15 +1260,11 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#: ../app/javascript/maplibre/layers/layers.js:328
+#: ../app/javascript/maplibre/layers/layers.js:337
 msgid "New features go to layer %{name}"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:408
-msgid "New features go to this layer"
-msgstr ""
-
-#: ../app/views/maps/modals/_layers.haml:59 ../app/javascript/controllers/map/layers_controller.js:317
+#: ../app/views/maps/modals/_layers.haml:61 ../app/javascript/controllers/map/layers_controller.js:326
 msgid "New layer"
 msgstr ""
 
@@ -1300,10 +1276,6 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:129
-msgid "No ads, no tracking, no lock-in. Export anytime as GPX or GeoJSON – or run Mapforge on your own server."
-msgstr ""
-
 #: ../app/javascript/maplibre/controls/geolocate.js:105
 msgid "No compass access, allow motion sensors in the browser settings"
 msgstr ""
@@ -1312,11 +1284,11 @@ msgstr ""
 msgid "No compass data, allow motion sensors in the browser settings"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:464
+#: ../app/javascript/maplibre/controls/shared.js:470
 msgid "No elements in this layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/openrouteservice.js:80
+#: ../app/javascript/maplibre/routing/openrouteservice.js:81
 msgid "No route found"
 msgstr ""
 
@@ -1328,16 +1300,12 @@ msgstr ""
 msgid "Not shown"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:134
+#: ../app/views/maps/modals/_layers.haml:136
 msgid "OSM Info (experimental)"
 msgstr ""
 
 #: ../app/views/maps/modals/feature/_edit_ui.haml:229
 msgid "On click:"
-msgstr ""
-
-#: ../app/views/frontpage/index.haml:96
-msgid "On the go"
 msgstr ""
 
 #: ../app/views/frontpage/index.haml:96
@@ -1352,11 +1320,11 @@ msgstr ""
 msgid "Opacity:"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:35 ../app/views/frontpage/index.haml:127
+#: ../app/views/frontpage/index.haml:35
 msgid "Open Source"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:38 ../app/views/maps/modals/_feature.haml:84 ../app/javascript/controllers/feature/modal_controller.js:449 ../app/javascript/maplibre/controls/shared.js:256
+#: ../app/views/maps/_map_card.haml:38 ../app/views/maps/modals/_feature.haml:84 ../app/javascript/controllers/feature/modal_controller.js:444 ../app/javascript/maplibre/controls/shared.js:256
 msgid "Open course in Garmin Connect"
 msgstr ""
 
@@ -1372,7 +1340,7 @@ msgstr ""
 msgid "OpenStreetMap data layers (Overpass)"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:120
+#: ../app/views/maps/modals/_layers.haml:122
 msgid "OpenStreetMap indoor"
 msgstr ""
 
@@ -1380,15 +1348,11 @@ msgstr ""
 msgid "Outdoor map with strong colors, easy to read outside"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:181
+#: ../app/views/maps/modals/_layers.haml:191
 msgid "Overpass tutorial"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:33
-msgid "Owner"
-msgstr ""
-
-#: ../app/views/maps/modals/_share.haml:32 ../app/views/maps/modals/_share.haml:36
+#: ../app/views/maps/modals/_share.haml:31 ../app/views/maps/modals/_share.haml:35
 msgid "Ownership link"
 msgstr ""
 
@@ -1468,7 +1432,7 @@ msgstr ""
 msgid "Please confirm"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:32 ../app/views/maps/modals/_settings.haml:73 ../app/views/maps/modals/feature/_edit_ui.haml:199 ../app/javascript/maplibre/feature/edit_ui.js:154
+#: ../app/views/maps/modals/_layers.haml:33 ../app/views/maps/modals/_settings.haml:73 ../app/views/maps/modals/feature/_edit_ui.haml:199 ../app/javascript/maplibre/feature/edit_ui.js:154
 msgid "Please log in to upload images"
 msgstr ""
 
@@ -1521,14 +1485,14 @@ msgid "Public"
 msgstr ""
 
 #: ../app/views/frontpage/index.haml:96
-msgid "Publish in the gallery or share privately – you decide."
+msgid "Publish your map in the gallery, or give the link only to the people you choose."
 msgstr ""
 
 #: ../app/views/maps/modals/_share.haml:7
 msgid "QR code"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:178
+#: ../app/views/maps/modals/_layers.haml:188
 msgid "Query"
 msgstr ""
 
@@ -1536,23 +1500,15 @@ msgstr ""
 msgid "Quick filter"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:194
+#: ../app/views/maps/modals/_layers.haml:204
 msgid "Raster URL (https://<host>/{z}/{x}/{y}.png)"
-msgstr ""
-
-#: ../app/views/maps/modals/_share.haml:65
-msgid "Read Only"
 msgstr ""
 
 #: ../app/views/docs/tutorials.haml:11
 msgid "Read about the latest changes and improvements on Mapforge."
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:169
-msgid "Ready for your first map?"
-msgstr ""
-
-#: ../app/views/frontpage/index.haml:169
+#: ../app/views/frontpage/index.haml:164
 msgid "Ready for your next map?"
 msgstr ""
 
@@ -1564,7 +1520,7 @@ msgstr ""
 msgid "Really delete this %{type}?"
 msgstr ""
 
-#: ../app/javascript/controllers/map/layers_controller.js:378
+#: ../app/javascript/controllers/map/layers_controller.js:387
 msgid "Really delete this layer?"
 msgstr ""
 
@@ -1596,11 +1552,11 @@ msgstr ""
 msgid "Redone: %{type}"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:149
+#: ../app/views/maps/modals/_layers.haml:151
 msgid "Refresh layer for current view"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:159
+#: ../app/views/maps/modals/_layers.haml:161
 msgid "Rename"
 msgstr ""
 
@@ -1636,24 +1592,28 @@ msgstr ""
 msgid "Route created from GPX"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:381
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:374
 msgid "Route created successfully (%{length}km, %{count} segments)"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:230
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:226
 msgid "Route created successfully (%{length}km, %{count} waypoints)"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:184
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:180
 msgid "Route differs significantly from original track (%{original}km -> %{routed}km)"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:276
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:272
 msgid "Routing segment %{index}/%{total}..."
 msgstr ""
 
 #: ../app/views/frontpage/index.haml:77
 msgid "Routing with elevation profile"
+msgstr ""
+
+#: ../app/views/frontpage/index.haml:126
+msgid "Run on your own server"
 msgstr ""
 
 #: ../app/javascript/maplibre/layers/geojson/route_extras.js:75
@@ -1676,7 +1636,7 @@ msgstr ""
 msgid "Satellite photos without labels"
 msgstr ""
 
-#: ../app/javascript/controllers/feature/modal_controller.js:326
+#: ../app/javascript/controllers/feature/modal_controller.js:321
 msgid "Saving %{type}"
 msgstr ""
 
@@ -1708,15 +1668,15 @@ msgstr ""
 msgid "Self-hostable"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:134
+#: ../app/views/frontpage/index.haml:132
 msgid "Self-hosting guide"
 msgstr ""
 
-#: ../app/views/maps/modals/_feature.haml:81 ../app/javascript/maplibre/feature/details.js:293
+#: ../app/views/maps/modals/_feature.haml:81 ../app/javascript/maplibre/feature/details.js:309
 msgid "Send to Garmin Connect"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:36 ../app/javascript/controllers/feature/modal_controller.js:444
+#: ../app/views/maps/_map_card.haml:36 ../app/javascript/controllers/feature/modal_controller.js:439
 msgid "Sent to Garmin Connect"
 msgstr ""
 
@@ -1733,15 +1693,11 @@ msgstr ""
 msgid "Shape:"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:96
-msgid "Share"
-msgstr ""
-
 #: ../app/views/maps/modals/_share.haml:5
 msgid "Share Map"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:47
+#: ../app/views/maps/modals/_share.haml:45
 msgid "Share edit link"
 msgstr ""
 
@@ -1749,11 +1705,11 @@ msgstr ""
 msgid "Share map"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:31
+#: ../app/views/maps/modals/_share.haml:30
 msgid "Share ownership link"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:63
+#: ../app/views/maps/modals/_share.haml:60
 msgid "Share view link"
 msgstr ""
 
@@ -1761,7 +1717,7 @@ msgstr ""
 msgid "Shared with:"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:36 ../app/views/maps/modals/_share.haml:52 ../app/views/maps/modals/_share.haml:68
+#: ../app/views/maps/modals/_share.haml:35 ../app/views/maps/modals/_share.haml:50 ../app/views/maps/modals/_share.haml:65
 msgid "Show QR code"
 msgstr ""
 
@@ -1769,15 +1725,15 @@ msgstr ""
 msgid "Show details"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:80
+#: ../app/views/maps/modals/_share.haml:77
 msgid "Show in public gallery"
 msgstr ""
 
-#: ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:396
+#: ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:405
 msgid "Show layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:168
+#: ../app/javascript/maplibre/feature/details.js:184
 msgid "Show less"
 msgstr ""
 
@@ -1785,11 +1741,11 @@ msgstr ""
 msgid "Show live OpenStreetMap data with %{overpass_link}"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:79
+#: ../app/views/maps/modals/_share.haml:76
 msgid "Show map in public Mapforge gallery"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:162 ../app/javascript/maplibre/feature/details.js:168
+#: ../app/javascript/maplibre/feature/details.js:178 ../app/javascript/maplibre/feature/details.js:184
 msgid "Show more"
 msgstr ""
 
@@ -1805,7 +1761,7 @@ msgstr ""
 msgid "Show title on map"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:101
+#: ../app/views/maps/modals/_share.haml:98
 msgid "Single tracks or points of the map can get exported from their details view."
 msgstr ""
 
@@ -1913,7 +1869,7 @@ msgstr ""
 msgid "Style JSON"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:18
+#: ../app/views/maps/modals/_layers.haml:19
 msgid "Supported formats: gpx, kml, kmz, geojson, mapforge json and images. WGS84 format, max. 2.5MB"
 msgstr ""
 
@@ -1957,8 +1913,8 @@ msgstr ""
 msgid "The app can get installed from the browser or from the app store."
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:128
-msgid "The code is open. Your data is yours."
+#: ../app/views/frontpage/index.haml:127
+msgid "The code is open source under the AGPL-3.0 license. You can export your maps as GPX or GeoJSON at any time."
 msgstr ""
 
 #: ../app/javascript/maplibre/import/kml.js:261
@@ -1973,10 +1929,6 @@ msgstr ""
 msgid "The image contains GPS coordinates (<code>%{coordinates}</code>).<br/>Do you want to place the marker there?"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:96
-msgid "The map goes with you"
-msgstr ""
-
 #: ../app/views/maps/modals/_settings.haml:145
 msgid "The map starts centered on your content."
 msgstr ""
@@ -1985,7 +1937,7 @@ msgstr ""
 msgid "Thick lines"
 msgstr ""
 
-#: ../app/javascript/controllers/feature/edit_controller.js:733
+#: ../app/javascript/controllers/feature/edit_controller.js:737
 msgid "This feature no longer exists"
 msgstr ""
 
@@ -2005,11 +1957,11 @@ msgstr ""
 msgid "Tilt"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:173 ../app/views/maps/modals/_layers.haml:190 ../app/views/maps/modals/feature/_edit_ui.haml:35
+#: ../app/views/maps/modals/_layers.haml:183 ../app/views/maps/modals/_layers.haml:200 ../app/views/maps/modals/feature/_edit_ui.haml:35
 msgid "Title"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:211
+#: ../app/javascript/maplibre/map.js:213
 msgid "Toggle attribution"
 msgstr ""
 
@@ -2033,6 +1985,10 @@ msgstr ""
 msgid "Track reversed"
 msgstr ""
 
+#: ../app/javascript/maplibre/feature/details.js:125
+msgid "Track time"
+msgstr ""
+
 #: ../app/javascript/maplibre/undo.js:61
 msgid "Track update"
 msgstr ""
@@ -2047,6 +2003,10 @@ msgstr ""
 
 #: ../app/views/docs/tutorials.haml:62
 msgid "Tracking with µlogger"
+msgstr ""
+
+#: ../app/views/frontpage/index.haml:164
+msgid "Try it without an account"
 msgstr ""
 
 #: ../app/views/docs/tutorials.haml:20 ../app/views/shared/_footer.html.haml:22 ../app/views/shared/_header.html.haml:22 ../app/views/shared/_header.html.haml:42
@@ -2077,7 +2037,7 @@ msgstr ""
 msgid "Unpaved"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:239
+#: ../app/javascript/maplibre/feature/details.js:255
 msgid "Untitled line"
 msgstr ""
 
@@ -2085,19 +2045,19 @@ msgstr ""
 msgid "Untitled map"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:239
+#: ../app/javascript/maplibre/feature/details.js:255
 msgid "Untitled route"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:185 ../app/views/maps/modals/_layers.haml:198 ../app/views/maps/modals/feature/_edit_raw.haml:7 ../app/views/maps/modals/feature/_edit_raw_geometry.haml:7
+#: ../app/views/maps/modals/_layers.haml:195 ../app/views/maps/modals/_layers.haml:208 ../app/views/maps/modals/feature/_edit_raw.haml:7 ../app/views/maps/modals/feature/_edit_raw_geometry.haml:7
 msgid "Update"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:184 ../app/views/maps/modals/_layers.haml:197
+#: ../app/views/maps/modals/_layers.haml:194 ../app/views/maps/modals/_layers.haml:207
 msgid "Update Layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:293
+#: ../app/javascript/maplibre/feature/details.js:309
 msgid "Update course in Garmin Connect"
 msgstr ""
 
@@ -2105,7 +2065,7 @@ msgstr ""
 msgid "Updated %{time} ago"
 msgstr ""
 
-#: ../app/javascript/controllers/feature/modal_controller.js:444
+#: ../app/javascript/controllers/feature/modal_controller.js:439
 msgid "Updated in Garmin Connect"
 msgstr ""
 
@@ -2117,7 +2077,11 @@ msgstr ""
 msgid "Uphill (12-15%)"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:71
+#: ../app/views/frontpage/index.haml:96
+msgid "Use your map in the field"
+msgstr ""
+
+#: ../app/views/maps/modals/_share.haml:68
 msgid "Users can explore the map but cannot modify it."
 msgstr ""
 
@@ -2133,7 +2097,7 @@ msgstr ""
 msgid "View"
 msgstr ""
 
-#: ../app/views/frontpage/_featured_maps.haml:8
+#: ../app/views/frontpage/_featured_maps.haml:6
 msgid "View all maps"
 msgstr ""
 
@@ -2141,7 +2105,7 @@ msgstr ""
 msgid "View feature information"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:64 ../app/views/maps/modals/_share.haml:68
+#: ../app/views/maps/modals/_share.haml:61 ../app/views/maps/modals/_share.haml:65
 msgid "View link"
 msgstr ""
 
@@ -2153,7 +2117,7 @@ msgstr ""
 msgid "View mode"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:132
+#: ../app/views/frontpage/index.haml:130
 msgid "View on GitHub"
 msgstr ""
 
@@ -2173,7 +2137,7 @@ msgstr ""
 msgid "Walking time"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/directions.js:308
+#: ../app/javascript/maplibre/routing/directions.js:306
 msgid "Waypoint added"
 msgstr ""
 
@@ -2181,11 +2145,15 @@ msgstr ""
 msgid "What do you want to do?"
 msgstr ""
 
+#: ../app/views/frontpage/index.haml:71
+msgid "What you can do with Mapforge"
+msgstr ""
+
 #: ../app/views/maps/modals/feature/_edit_ui.haml:88
 msgid "Width:"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:112
+#: ../app/views/maps/modals/_layers.haml:114
 msgid "Wikipedia articles"
 msgstr ""
 
@@ -2197,7 +2165,7 @@ msgstr ""
 msgid "Winter map with snow on the mountains"
 msgstr ""
 
-#: ../app/views/maps/modals/_share.haml:55
+#: ../app/views/maps/modals/_share.haml:53
 msgid "With this link, users can modify the map, add layers, and make changes."
 msgstr ""
 
@@ -2245,11 +2213,11 @@ msgstr ""
 msgid "Zoom"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:217
+#: ../app/javascript/maplibre/map.js:219
 msgid "Zoom in"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:218
+#: ../app/javascript/maplibre/map.js:220
 msgid "Zoom out"
 msgstr ""
 
@@ -2313,7 +2281,7 @@ msgstr ""
 msgid "create"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:154
+#: ../app/views/frontpage/index.haml:149
 msgid "data"
 msgstr ""
 
@@ -2381,7 +2349,7 @@ msgstr ""
 msgid "launderette|laundromat"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:154
+#: ../app/views/frontpage/index.haml:149
 msgid "license"
 msgstr ""
 
@@ -2439,10 +2407,6 @@ msgstr ""
 
 #: ../app/views/frontpage/index.haml:96
 msgid "right from the browser."
-msgstr ""
-
-#: ../app/views/frontpage/index.haml:147
-msgid "runs on :3000"
 msgstr ""
 
 #: ../app/views/frontpage/_share_drawing.haml:4
@@ -2513,54 +2477,54 @@ msgstr ""
 msgid "… via the view link"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:94
+#: ../app/views/maps/modals/_layers.haml:96
 msgid "🍻 Breweries"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:96
+#: ../app/views/maps/modals/_layers.haml:98
 msgid "🏊 Swimming pools"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:95
+#: ../app/views/maps/modals/_layers.haml:97
 msgid "🏕️ Camping"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:96
+#: ../app/views/maps/modals/_layers.haml:98
 msgid "🏪 Food Shops"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:95
+#: ../app/views/maps/modals/_layers.haml:97
 msgid "👨🏻‍🚒 Hydranten"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:96
+#: ../app/views/maps/modals/_layers.haml:98
 msgid "🚆 Trains"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:94
+#: ../app/views/maps/modals/_layers.haml:96
 msgid "🚇 Subway"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:95
+#: ../app/views/maps/modals/_layers.haml:97
 msgid "🚒 Feuerwehr"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:94
+#: ../app/views/maps/modals/_layers.haml:96
 msgid "🚰 Drinking water"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:95
+#: ../app/views/maps/modals/_layers.haml:97
 msgid "🚴 Bicycle routes"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:95
+#: ../app/views/maps/modals/_layers.haml:97
 msgid "🚶🏾 Hiking routes"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:94
+#: ../app/views/maps/modals/_layers.haml:96
 msgid "🚻 Public toilets"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:96
+#: ../app/views/maps/modals/_layers.haml:98
 msgid "🛜 Wifi"
 msgstr ""

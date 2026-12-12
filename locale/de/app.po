@@ -212,9 +212,6 @@ msgstr "Helle Straßenkarte mit klaren Straßen und Beschriftungen"
 msgid "Browse maps by user %{email}"
 msgstr "Durchstöbere Karten von Benutzer %{email}"
 
-msgid "Build the map you have in mind"
-msgstr "Erstelle deine Karten-Idee"
-
 msgid "Built with"
 msgstr "Gebaut mit"
 
@@ -232,9 +229,6 @@ msgstr "Fußweg berechnen (w)"
 
 msgid "Calculating route..."
 msgstr "Route wird berechnet..."
-
-msgid "Can Edit"
-msgstr "Bearbeitbar"
 
 msgid "Cannot delete the last layer"
 msgstr "Die letzte Ebene kann nicht gelöscht werden"
@@ -388,9 +382,6 @@ msgstr "Eigene Rasterebene"
 
 msgid "Dark map, easy on the eyes at night"
 msgstr "Dunkle Karte, angenehm für die Augen bei Nacht"
-
-msgid "Database"
-msgstr "Datenbank"
 
 msgid "Default maps"
 msgstr "Standardkarten"
@@ -611,9 +602,6 @@ msgstr "Hervorgehoben"
 msgid "Featured in gallery"
 msgstr "In der Galerie hervorgehoben"
 
-msgid "Fetching elevation data..."
-msgstr "Höhendaten werden geladen..."
-
 msgid "File exceeds 2.5MB. Please simplify it, for example with mapshaper.org"
 msgstr "Datei größer als 2,5 MB. Bitte vereinfache sie, zum Beispiel mit mapshaper.org"
 
@@ -656,17 +644,11 @@ msgstr "Position wird verfolgt"
 msgid "Foot"
 msgstr "Zu Fuß"
 
-msgid "Free to try, no signup needed."
-msgstr "Kostenlos, ohne Anmeldung ausprobieren."
-
 msgid "GPS & compass"
 msgstr "GPS & Kompass"
 
 msgid "GPS location"
 msgstr "GPS-Position"
-
-msgid "Gallery"
-msgstr "Galerie"
 
 msgid "Garmin Connect login expired, reload the page to connect again"
 msgstr "Garmin Connect Anmeldung abgelaufen, lade die Seite neu, um dich erneut zu verbinden"
@@ -764,17 +746,17 @@ msgstr "Bilder und Fotos"
 msgid "Import"
 msgstr "Importieren"
 
+msgid "Import and export"
+msgstr "Importieren und exportieren"
+
 msgid "Import data (gpx, kml)"
 msgstr "Daten importieren (gpx, kml)"
 
 msgid "Import data (gpx, kml, image)"
 msgstr "Daten importieren (gpx, kml, Bild)"
 
-msgid "Import from GeoJSON, GPX and KML/KMZ"
-msgstr "Importiere GeoJSON, GPX und KML/KMZ"
-
-msgid "Import your data"
-msgstr "Daten importieren"
+msgid "Import from GeoJSON, GPX and KML/KMZ. Export as GeoJSON or GPX, or send tracks to Garmin Connect."
+msgstr "Importiere GeoJSON, GPX und KML/KMZ. Exportiere als GeoJSON oder GPX oder sende Tracks an Garmin Connect."
 
 msgid "In this gallery, your personal maps will be shown."
 msgstr "In dieser Galerie werden deine persönlichen Karten angezeigt."
@@ -845,9 +827,6 @@ msgstr "Linie in 2 Abschnitte geteilt"
 msgid "Lines"
 msgstr "Linien"
 
-msgid "Live sync"
-msgstr "Live-Sync"
-
 msgid "Live tracking"
 msgstr "Live-Tracking"
 
@@ -880,9 +859,6 @@ msgstr "Anmelden"
 
 msgid "Logout"
 msgstr "Abmelden"
-
-msgid "Made with Mapforge"
-msgstr "Gemacht mit Mapforge"
 
 msgid "Map"
 msgstr "Karte"
@@ -926,6 +902,9 @@ msgstr "Karte mit eigenen, handverlesenen Farben"
 msgid "Mapforge: Create and share your own maps online"
 msgstr "Mapforge: Erstelle und teile deine eigenen Karten online"
 
+msgid "Maps from the gallery"
+msgstr "Karten aus der Galerie"
+
 msgid "Max. 5MB"
 msgstr "Max. 5MB"
 
@@ -956,6 +935,12 @@ msgstr "Meistgesehen"
 msgid "Move"
 msgstr "Verschieben"
 
+msgid "Move down"
+msgstr "Nach unten"
+
+msgid "Move up"
+msgstr "Nach oben"
+
 msgid "Name:"
 msgstr "Name:"
 
@@ -968,9 +953,6 @@ msgstr "Neu"
 msgid "New features go to layer %{name}"
 msgstr "Neue Elemente kommen in die Ebene %{name}"
 
-msgid "New features go to this layer"
-msgstr "Neue Elemente kommen in diese Ebene"
-
 msgid "New layer"
 msgstr "Neue Ebene"
 
@@ -979,9 +961,6 @@ msgstr "Neueste"
 
 msgid "No"
 msgstr "Nein"
-
-msgid "No ads, no tracking, no lock-in. Export anytime as GPX or GeoJSON – or run Mapforge on your own server."
-msgstr "Keine Werbung, kein Tracking, kein Lock-in. Exportiere jederzeit als GPX oder GeoJSON – oder betreibe Mapforge auf deinem eigenen Server."
 
 msgid "No compass access, allow motion sensors in the browser settings"
 msgstr "Kein Kompasszugriff, erlaube Bewegungssensoren in den Browsereinstellungen"
@@ -1006,9 +985,6 @@ msgstr "OSM-Info (experimentell)"
 
 msgid "On click:"
 msgstr "Beim Klick:"
-
-msgid "On the go"
-msgstr "Unterwegs"
 
 msgid "One link to view, one to edit"
 msgstr "Ein Link zum Ansehen, einer zum Bearbeiten"
@@ -1042,9 +1018,6 @@ msgstr "Outdoorkarte mit kräftigen Farben, draußen gut lesbar"
 
 msgid "Overpass tutorial"
 msgstr "Overpass-Anleitung"
-
-msgid "Owner"
-msgstr "Eigentümer"
 
 msgid "Ownership link"
 msgstr "Eigentümerlink"
@@ -1145,8 +1118,8 @@ msgstr "Titel"
 msgid "Public"
 msgstr "Öffentlich"
 
-msgid "Publish in the gallery or share privately – you decide."
-msgstr "In der Galerie veröffentlichen oder privat teilen – du entscheidest."
+msgid "Publish your map in the gallery, or give the link only to the people you choose."
+msgstr "Veröffentliche deine Karte in der Galerie oder gib den Link nur an Leute deiner Wahl."
 
 msgid "QR code"
 msgstr "QR-Code"
@@ -1160,14 +1133,8 @@ msgstr "Schnellfilter"
 msgid "Raster URL (https://<host>/{z}/{x}/{y}.png)"
 msgstr "Raster-URL (https://<host>/{z}/{x}/{y}.png)"
 
-msgid "Read Only"
-msgstr "Nur Lesen"
-
 msgid "Read about the latest changes and improvements on Mapforge."
 msgstr "Lies mehr über die neuesten Änderungen und Verbesserungen bei Mapforge."
-
-msgid "Ready for your first map?"
-msgstr "Bereit für deine erste Karte?"
 
 msgid "Ready for your next map?"
 msgstr "Bereit für deine nächste Karte?"
@@ -1247,6 +1214,9 @@ msgstr "Abschnitt %{index}/%{total} wird berechnet..."
 msgid "Routing with elevation profile"
 msgstr "Routing mit Höhenprofil"
 
+msgid "Run on your own server"
+msgstr "Auf deinem eigenen Server betreiben"
+
 msgid "Sand"
 msgstr "Sand"
 
@@ -1304,9 +1274,6 @@ msgstr "Aktuelle Ansicht verwenden"
 
 msgid "Shape:"
 msgstr "Form:"
-
-msgid "Share"
-msgstr "Teilen"
 
 msgid "Share Map"
 msgstr "Karte teilen"
@@ -1473,8 +1440,8 @@ msgstr "Das KMZ-Archiv enthält kein .kml-Dokument"
 msgid "The app can get installed from the browser or from the app store."
 msgstr "Die App kannst du aus dem Browser oder aus dem App Store installieren."
 
-msgid "The code is open. Your data is yours."
-msgstr "Der Code ist offen. Deine Daten gehören dir."
+msgid "The code is open source under the AGPL-3.0 license. You can export your maps as GPX or GeoJSON at any time."
+msgstr "Der Code ist Open Source unter der AGPL-3.0-Lizenz. Du kannst deine Karten jederzeit als GPX oder GeoJSON exportieren."
 
 msgid "The file is not a zip archive"
 msgstr "Die Datei ist kein Zip-Archiv"
@@ -1484,9 +1451,6 @@ msgstr "Die Datei ist kein gültiges XML"
 
 msgid "The image contains GPS coordinates (<code>%{coordinates}</code>).<br/>Do you want to place the marker there?"
 msgstr "Das Bild enthält GPS-Koordinaten (<code>%{coordinates}</code>).<br/>Möchtest du den Marker dort platzieren?"
-
-msgid "The map goes with you"
-msgstr "Die Karte kommt mit"
 
 msgid "The map starts centered on your content."
 msgstr "Die Karte startet zentriert auf deinen Inhalten."
@@ -1530,6 +1494,9 @@ msgstr "Track hinzugefügt"
 msgid "Track reversed"
 msgstr "Track umgekehrt"
 
+msgid "Track time"
+msgstr "Dauer"
+
 msgid "Track update"
 msgstr "Track geändert"
 
@@ -1541,6 +1508,9 @@ msgstr "Position wird verfolgt"
 
 msgid "Tracking with µlogger"
 msgstr "Aufzeichnen mit µlogger"
+
+msgid "Try it without an account"
+msgstr "Probiere es ohne Konto aus"
 
 msgid "Tutorials"
 msgstr "Tutorials"
@@ -1593,6 +1563,9 @@ msgstr "Bergauf"
 msgid "Uphill (12-15%)"
 msgstr "Steigung (12-15 %)"
 
+msgid "Use your map in the field"
+msgstr "Nutze deine Karte unterwegs"
+
 msgid "Users can explore the map but cannot modify it."
 msgstr "Nutzer können die Karte ansehen, aber nicht ändern."
 
@@ -1640,6 +1613,9 @@ msgstr "Wegpunkt hinzugefügt"
 
 msgid "What do you want to do?"
 msgstr "Was möchtest du tun?"
+
+msgid "What you can do with Mapforge"
+msgstr "Was du mit Mapforge machen kannst"
 
 msgid "Width:"
 msgstr "Breite:"
@@ -1835,9 +1811,6 @@ msgstr "registrierte Nutzer"
 
 msgid "right from the browser."
 msgstr "direkt aus dem Browser."
-
-msgid "runs on :3000"
-msgstr "läuft auf :3000"
 
 msgid "same map"
 msgstr "dieselbe Karte"

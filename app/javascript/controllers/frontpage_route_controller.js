@@ -202,7 +202,11 @@ export default class extends Controller {
 
   // In a wrapped grid the route stays in the gaps next to the cards, away from their text
   stackedFeatures (leftGutter, rightGutter, belowActions, belowDrawImage, grid, cards, [importData, draw, routing]) {
-    const gap = cards[0].right + 7
+    // In one column there is no column gap, and the cap keeps the route in the page gutter
+    const columnGap = parseFloat(getComputedStyle(this.gridTarget).columnGap)
+    const besideCard = (card) => Math.min(card.right + columnGap / 2, rightGutter)
+    const gap = besideCard(cards[0])
+    const rowGap = (cards[1].bottom + cards[2].top) / 2
     // A pin stands close to a gap, so the route leaves the gap and returns to it in a half circle around the pin
     const around = (pin, x) => {
       const radius = x - pin.x
@@ -214,7 +218,7 @@ export default class extends Controller {
     const toDraw = cards[1].top === cards[0].top
       ? [
           { x: gap, y: belowDrawImage }, { x: cards[1].left + cards[1].width * 0.55, y: belowDrawImage }, draw,
-          { x: rightGutter, y: draw.y + 40 }, { x: rightGutter, y: cards[1].bottom + 10 }, { x: gap, y: cards[1].bottom + 10 }
+          { x: rightGutter, y: draw.y + 40 }, { x: rightGutter, y: rowGap }, { x: gap, y: rowGap }
         ]
       : [{ x: gap, y: importData.y }, ...around(draw, gap)]
     return [
@@ -222,8 +226,8 @@ export default class extends Controller {
       importData,
       ...toDraw,
       { x: gap, y: cards[2].top + 10 },
-      ...around(routing, cards[2].right + 7),
-      { x: cards[2].right + 7, y: grid.bottom + 30 }
+      ...around(routing, besideCard(cards[2])),
+      { x: besideCard(cards[2]), y: grid.bottom + 30 }
     ]
   }
 

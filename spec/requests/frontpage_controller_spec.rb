@@ -22,7 +22,7 @@ describe FrontpageController do
       expect(response.body).to include(">Start for free</button>")
       expect(response.body).to include(">Playground</a>")
       expect(response.body).not_to include("Your maps")
-      expect(response.body).to include("Ready for your first map?", "Free to try, no signup needed.")
+      expect(response.body).to include("Try it without an account")
     end
 
     it "offers start a map, your maps and the playground to a logged in user" do
@@ -33,7 +33,7 @@ describe FrontpageController do
       expect(response.body).to match(%r{>\s*Your maps\s*</a>})
       expect(response.body).to include(">Playground</a>")
       expect(response.body).to include("Ready for your next map?")
-      expect(response.body).not_to include("Free to try, no signup needed.")
+      expect(response.body).not_to include("Try it without an account")
     end
 
     it "shows the number of maps of a logged in user" do
