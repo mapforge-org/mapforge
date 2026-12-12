@@ -42,35 +42,38 @@ end
 module CupriteKeepCacheOnReset
   STORAGE_TYPES = "local_storage,session_storage,indexeddb,service_workers,cache_storage"
 
-  def reset
+  private
+
+  def reset_browser
     return super unless reusable_context?
 
-    old_page = @page
-    origin = targets[old_page.target_id].url.to_s[%r{\Ahttps?://[^/]+}]
+    context = browser.default_context
+    old_page = @current_page
+    origin = context.target(old_page.target_id).url.to_s[%r{\Ahttps?://[^/]+}]
     old_page.command("Storage.clearDataForOrigin", origin:, storageTypes: STORAGE_TYPES) if origin
-    command("Storage.clearCookies", browserContextId: default_context.id)
+    browser.command("Storage.clearCookies", browserContextId: context.id)
     # The new page hides the old one, and Chrome then aborts a running Turbo view transition with
     # an InvalidStateError. Ferrum raises page errors into the main thread, so that error failed
     # the reset of an example that passed. Mute the old page before it gets hidden.
     old_page.command("Runtime.disable")
-    @options.reset_window_size
-    @page = attach_page(default_context.create_target.id)
-    @page_closed = false
+    @windows.clear
+    @settings.reset
+    forget_page
+    # browser.page always returns the context's first target, which is about to close.
+    context.instance_variable_set(:@default_target, context.create_target)
+    current_page
     old_page.close
-  # Cuprite restarts a dead browser only in its own commands, so without this the example
+  # Cuprite restarts a dead browser only in its own reset, so without this the example
   # that killed Chrome fails every example after it too.
   rescue Ferrum::DeadBrowserError
-    restart
-    @page = nil
+    super
   end
-
-  private
 
   def reusable_context?
-    @page.is_a?(Ferrum::Page) && targets[@page.target_id] && targets.values.count(&:page?) == 1
+    browser.targets.values.select(&:page?).map(&:id) == [ @current_page&.target_id ]
   end
 end
-Capybara::Cuprite::Browser.prepend(CupriteKeepCacheOnReset)
+Capybara::Cuprite::Driver.prepend(CupriteKeepCacheOnReset)
 
 # https://github.com/rubycdp/cuprite
 Capybara.javascript_driver = :cuprite

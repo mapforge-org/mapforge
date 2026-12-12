@@ -183,7 +183,7 @@ describe "Feature edit, point features" do
       it "can open the emoji selector again" do
         find("#edit-button-style").click
         find("#marker-content-ui [data-content='symbol']").click
-        expect(page).to have_selector("em-emoji-picker")
+        find_emoji_picker
 
         page.execute_script("document.body.click()")
         expect(page).to have_no_selector("em-emoji-picker")
@@ -224,7 +224,7 @@ describe "Feature edit, point features" do
       it "can remove the symbol" do
         find("#edit-button-style").click
         find("#marker-content-ui [data-content='symbol']").click
-        shadow_host = find("em-emoji-picker")
+        shadow_host = find_emoji_picker
         page.execute_script(<<~JS, shadow_host)
           arguments[0].shadowRoot.querySelector('span.emoji-mart-emoji').click();
         JS
