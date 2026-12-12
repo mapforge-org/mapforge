@@ -10,12 +10,12 @@ module Mapforge
       POLL = 10
 
       # A browser refresh takes the count to zero for a few seconds, and starting a route again
-      # costs an hour of plan per station. Idling for a while is cheaper than rebuilding.
+      # costs a board request for every station. Idling for a while is cheaper than rebuilding.
       LINGER = 120
 
-      # Hard cap on concurrent routes, the DB free plan allows 60 requests/min shared
-      # across all of them (~11/min to keep a route running, ~44 to start one). A token bucket
-      # around DbTimetables if more routes ever have to run at once.
+      # Hard cap on concurrent routes, the OpenBoards free plan allows 10 requests/s shared
+      # across all of them (2 per station and minute to keep a route running). A token bucket
+      # around DbApi if many more routes ever have to run at once.
       MAX = ENV.fetch("TRAIN_MAX_LIVE", 3).to_i
 
       def initialize(redis: nil, prefix: nil)
@@ -68,7 +68,7 @@ module Mapforge
 
       def channel(public_id) = [ @prefix, "map_channel_#{public_id}" ].compact.join(":")
 
-      # Building the Live is the expensive part, an hour of plan for every station of the route, so
+      # Building the Live is the expensive part, two boards for every station of the route, so
       # it happens in the runner thread rather than holding up the next poll. A route that raises
       # stays down until its map is left alone long enough for the entry to be dropped, so a map
       # that cannot run does not get retried every POLL seconds.

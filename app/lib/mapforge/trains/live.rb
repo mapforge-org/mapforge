@@ -11,7 +11,7 @@ module Mapforge
 
       attr_reader :route
 
-      # line is the IRIS line name, the l attribute on every stop event, eg "RB21" or "S1". Left out,
+      # line is the OpenBoards line name, transport.line.name on every board entry, eg "RB21" or "S1". Left out,
       # it comes off the track feature where route_setup put it.
       def initialize(private_id, line: nil)
         @route = RouteMap.new(private_id, line: line)
@@ -56,7 +56,7 @@ module Mapforge
 
       def log_running(running, now)
         return Rails.logger.info("#{running.size} trains running: #{running.join(' | ')}") if running.any?
-        upcoming = @timetable.next_time(now)&.in_time_zone(DbTimetables::ZONE)
+        upcoming = @timetable.next_time(now)&.in_time_zone(DbApi::ZONE)
         Rails.logger.info "No trains running, #{@timetable.size} stops known, next one at " \
                           "#{upcoming ? upcoming.strftime('%d.%m. %H:%M') : 'never'}"
       end

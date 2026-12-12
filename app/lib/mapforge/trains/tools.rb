@@ -131,7 +131,7 @@ module Mapforge
       # Every time here comes from the DB API and belongs to a German platform display, so it is shown
       # in the zone that API reports in. The server clock is UTC and nobody standing on the platform
       # cares.
-      def self.hhmm(time) = time.in_time_zone(DbTimetables::ZONE).strftime("%H:%M")
+      def self.hhmm(time) = time.in_time_zone(DbApi::ZONE).strftime("%H:%M")
     end
   end
 end

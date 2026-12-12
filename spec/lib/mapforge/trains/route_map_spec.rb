@@ -60,7 +60,7 @@ RSpec.describe Mapforge::Trains::RouteMap do
       expect(route.station_names).to eq({ "1" => "Eschenau", "2" => "Lauf", "3" => "Gräfenberg" })
     end
 
-    it "takes the IRIS line name off the track where the caller names none" do
+    it "takes the line name off the track where the caller names none" do
       layer.features.create!(geometry: { "type" => "LineString", "coordinates" => track },
                              properties: { "line" => "S1" })
       add_point(track.first, { "title" => "Eschenau", "eva" => "1" })

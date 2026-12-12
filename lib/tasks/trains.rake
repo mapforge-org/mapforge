@@ -24,7 +24,7 @@ namespace :trains do
     geometry = route.geometry
     coordinates = geometry["coordinates"]
 
-    # The IRIS line name makes a better public url than the random hex, /train:RB21 rather than
+    # The line name makes a better public url than the random hex, /train:RB21 rather than
     # /a1b2c3d4. A rerun replaces that map, the track and the stations are rebuilt from OSM anyway.
     public_id = "train:#{args[:line]}" if args[:line]
     if public_id && (old = Map.where(public_id: public_id).first)
@@ -37,25 +37,25 @@ namespace :trains do
     map.update!({ name: route.name, zoom: "10", base_map: "versatilesGraybeard", tag_keys: [ "train" ],
       public_id: public_id, center: [ (lons.min + lons.max) / 2, (lats.min + lats.max) / 2 ] }.compact)
     layer = map.layers.first
-    # The line is the IRIS line name, the l attribute on every stop event, eg "RB21" or "S1". It
+    # The line is the OpenBoards line name, transport.line.name on every board entry, eg "RB21" or "S1". It
     # lives on the track so trains:live and trains:supervise find it from the map alone.
     layer.features.create!(
       geometry: geometry,
       properties: { "title" => route.name, "stroke" => "#5cc497", "line" => args[:line],
                     "stroke-width" => 2, "sort-key" => 1 }.compact)
 
-    # The DB Timetables API is keyed on EVA numbers. uic_ref already is one, railway:ref holds a
-    # DS100 code DB translates exactly, and the name is the last resort because DB only matches it
-    # by prefix. Mapforge::DbTimetables#eva says how the two OSM tags differ and why this order.
+    # The DB OpenBoards API is keyed on EVA numbers. uic_ref already is one. Without it, OpenStation
+    # searches the name, and railway:ref, a DS100 code, picks the right hit. Mapforge::DbApi#eva
+    # says how the two OSM tags differ.
     api = nil
     eva_of = lambda do |tags|
       next tags["uic_ref"] if tags["uic_ref"]
-      api ||= Mapforge::DbTimetables.new
-      eva = (tags["railway:ref"] && api.eva_by_ds100(tags["railway:ref"])) || api.eva(tags["name"])
+      api ||= Mapforge::DbApi.new
+      eva = api.eva(tags["name"], ds100: tags["railway:ref"])
       Rails.logger.info "  #{tags['name']}: no uic_ref in OSM, " \
                         "DB #{eva ? "knows eva #{eva}" : 'knows no such station'}"
       eva
-    rescue Mapforge::DbTimetables::Error => e
+    rescue Mapforge::DbApi::Error => e
       Rails.logger.warn "  #{tags['name']}: eva lookup failed, #{e.message}"
       nil
     end
@@ -77,10 +77,10 @@ namespace :trains do
   end
 
 
-  desc "Continuously update the train positions of a route map from the DB Timetables API"
+  desc "Continuously update the train positions of a route map from the DB OpenBoards API"
   task :live, [ :private_map_id, :line ] => :environment do |_task, args|
     train_logger!
-    # line is the IRIS line name, the l attribute on every stop event, eg "RB21" or "S1", see
+    # line is the OpenBoards line name, transport.line.name on every board entry, eg "RB21" or "S1", see
     # Mapforge::Trains::Timetable. Left out, it comes off the track feature.
     live = begin
       Mapforge::Trains::Live.new(args[:private_map_id], line: args[:line])

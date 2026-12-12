@@ -86,7 +86,7 @@ When you use the matching feature, Mapforge sends requests to the services below
 | [openrouteservice](https://openrouteservice.org/) by HeiGIT | routing and elevation |
 | [Wikipedia](https://www.wikipedia.org/) | text and images of the Wikipedia layer, CC BY-SA |
 | [OpenStreetMap API](https://www.openstreetmap.org/) | import of a single OpenStreetMap element |
-| [Deutsche Bahn Timetables API](https://developers.deutschebahn.com/) | live train positions |
+| [Deutsche Bahn OpenBoards and OpenStation APIs](https://developers.deutschebahn.com/) | live train positions |
 | [MaxMind GeoLite2](https://www.maxmind.com/) | approximate start position from the IP address, see the note below |
 | [Umami](https://umami.is/) | usage statistics, enabled on mapforge.org |
 

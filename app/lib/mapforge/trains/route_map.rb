@@ -12,7 +12,7 @@ module Mapforge
       # [{ eva:, name:, distance:, feature: }], nearest the start of the track first
       attr_reader :stations
 
-      # The IRIS line name, the l attribute on every stop event, eg "RB21" or "S1"
+      # The OpenBoards line name, transport.line.name on every board entry, eg "RB21" or "S1"
       attr_reader :line
 
       def initialize(private_id, line: nil)
