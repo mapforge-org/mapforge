@@ -52,10 +52,22 @@ def hover_coord(x, y)
   browser.mouse.move(x: x, y: y)
 end
 
+# The app imports SortableJS lazily, so the drag handles show before a drag works.
+# SortableJS marks each list it controls with a "Sortable<timestamp>" property.
+def wait_for_sortable_lists
+  wait_for {
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll('.feature-drop-list')]
+        .every(ul => Object.keys(ul).some(key => key.startsWith('Sortable')))
+    JS
+  }.to be true
+end
+
 # Drags one element onto another via a multi-step pointer drag. Capybara's drag_to
 # does not emit enough intermediate pointer moves headless for libraries like
 # SortableJS (forceFallback), so we drive the mouse directly.
 def drag_element(source_selector, target_selector)
+  wait_for_sortable_lists
   rect = page.evaluate_script(<<~JS)
     (() => {
       const s = document.querySelector(#{source_selector.to_json}).getBoundingClientRect();
