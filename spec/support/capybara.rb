@@ -31,6 +31,9 @@ Capybara.register_driver(:cuprite) do |app|
     # so a slow CDN cannot time out a spec. CapybaraMock intercepts before name resolution,
     # so stub_request still answers external urls. See spec/features/network_isolation_spec.rb
     browser_options: { "no-sandbox": nil,
+                      # MapLibre needs WebGL2. Without a GPU, as on the CI runner, Chrome > 137
+                      # only offers software WebGL (SwiftShader) with this flag.
+                      "enable-unsafe-swiftshader": nil,
                       "host-resolver-rules": "MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
                       "download.default_directory": Capybara.save_path })
 end
