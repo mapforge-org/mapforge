@@ -368,6 +368,7 @@ describe "Map layers, visibility and order" do
     end
 
     it "highlights the layer name under a feature dragged by its name" do
+      wait_for_sortable_lists
       center = ->(selector) {
         page.evaluate_script("(() => { const r = document.querySelector(#{selector.to_json}).getBoundingClientRect();
           return [r.x + r.width / 2, r.y + r.height / 2] })()")

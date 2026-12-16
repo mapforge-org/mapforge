@@ -20,8 +20,8 @@
     "path": "/space/workspace/mapforge/android/android.keystore",
     "alias": "android"
   },
-  "appVersionName": "v2026.10.01",
-  "appVersionCode": 22,
+  "appVersionName": "v2026.12",
+  "appVersionCode": 23,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://mapforge.org/manifest.json",
@@ -56,5 +56,5 @@
   "displayOverride": [
     "standalone"
   ],
-  "appVersion": "v2026.10.01"
+  "appVersion": "v2026.12"
 }

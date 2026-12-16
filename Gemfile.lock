@@ -248,7 +248,7 @@ GEM
     marcel (1.2.1)
     matrix (0.4.3)
     maxminddb (0.1.22)
-    mini_magick (5.4.0)
+    mini_magick (5.4.1)
       logger
     mini_mime (1.1.5)
     minitest (6.1.0)
