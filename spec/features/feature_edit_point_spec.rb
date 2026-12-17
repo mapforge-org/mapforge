@@ -87,7 +87,7 @@ describe "Feature edit, point features" do
       end
 
       # the image src "x" fails to load on purpose
-      it "strips scripts and event handlers from the description on the map", :skip_console_errors do
+      it "strips scripts and event handlers from the description on the map", allowed_console_errors: [ "404 (Not Found)" ] do
         click_button "Add description"
         find(:css, ".CodeMirror textarea", visible: false)
           .set('<img src="x" onerror="window.pwned = true"> plain <script>window.pwned = true</script>')

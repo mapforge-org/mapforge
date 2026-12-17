@@ -12,7 +12,7 @@ describe "Network isolation" do
     JS
   end
 
-  it "blocks external hosts", :skip_console_errors do
+  it "blocks external hosts", allowed_console_errors: [ "net::ERR_NAME_NOT_RESOLVED" ] do
     expect(fetch_status("https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css")).to eq "blocked"
   end
 

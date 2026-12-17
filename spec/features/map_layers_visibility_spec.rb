@@ -260,7 +260,7 @@ describe "Map layers, visibility and order" do
       create(:map, name: "Layers test").tap { |m| create(:feature, :point, title: "Kept Feature", layer: m.layers.first) }
     end
 
-    it "keeps the features in the layer list", :skip_console_errors do
+    it "keeps the features in the layer list", allowed_console_errors: [ "Failed to load data for geojson-source" ] do
       go_offline
       expect(page).to have_css("#maplibre-map[data-online='false']")
 

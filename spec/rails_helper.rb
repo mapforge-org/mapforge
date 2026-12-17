@@ -62,8 +62,10 @@ RSpec.configure do |config|
   config.after(:each, type: :feature) do |spec|
     # Console errors, failed network loads and uncaught exceptions. Every example gets a new page,
     # and with it an empty console, see CupriteKeepCacheOnReset.
-    errors = page.driver.browser.console.select(&:error?)
-    raise JavaScriptError, errors.join("\n\n") if errors.any? && !spec.metadata[:skip_console_errors]
+    # An example lists the errors that it expects in allowed_console_errors: [ "text", /pattern/ ].
+    allowed = spec.metadata.fetch(:allowed_console_errors, [])
+    errors = page.driver.browser.console.select(&:error?).reject { |error| allowed.any? { error.match?(it) } }
+    raise JavaScriptError, errors.join("\n\n") if errors.any?
   end
 
   config.infer_spec_type_from_file_location!
