@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus'
-import { initializeSocket, sendMessage } from 'channels/map_channel'
+import { initializeSocket, sendMessage, unload } from 'channels/map_channel'
 import { parseClipboardFeature, setCopiedFeature } from 'helpers/clipboard'
 import * as dom from 'helpers/dom'
 import * as functions from 'helpers/functions'
@@ -37,6 +37,8 @@ export default class extends Controller {
       } else {
         initializeViewMode()
       }
+      // A fast 'back' can disconnect the controller while the map initializes
+      if (!this.element.isConnected) { return }
       initializeSocket()
     }
     setBackgroundMapLayer()
@@ -45,6 +47,7 @@ export default class extends Controller {
   disconnect() {
     // Clean up when navigating away from the map
     console.log('Map controller disconnecting, cleaning up...')
+    unload()
     // a revisit of the map would skip the hover of the same feature
     setHoveredFeature(null)
     showHoverInfo(null)

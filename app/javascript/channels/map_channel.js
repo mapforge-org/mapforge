@@ -13,13 +13,12 @@ import {
 } from 'maplibre/map'
 
 
-let mapChannel
+let subscription
+let mapChannel // the subscription, once the server confirmed it
 let channelStatus
 let reloadInProgress = false
 let connectionUUID
 let remoteCursors = {}
-
-window.addEventListener('turbo:before-visit', () => unload())
 
 function cursorColor (uuid) {
   let hash = 0
@@ -27,22 +26,22 @@ function cursorColor (uuid) {
   return `hsl(${hash}, 85%, 45%)`
 }
 
-function unload () {
-  if (mapChannel) {
-    console.log('Unsubscribing from map_channel', mapChannel.identifier)
-    mapChannel.unsubscribe(); mapChannel = null; channelStatus = undefined
+export function unload () {
+  if (subscription) {
+    console.log('Unsubscribing from map_channel', subscription.identifier)
+    subscription.unsubscribe(); subscription = null; mapChannel = null; channelStatus = undefined
   }
   Object.values(remoteCursors).forEach(cursor => cursor.remove())
   remoteCursors = {}
   reloadInProgress = false
   connectionUUID = undefined
-  map.fire('offline')
+  map?.fire('offline')
 }
 
 export function initializeSocket () {
   unload()
   channelStatus ||= 'init'
-  consumer.subscriptions.create({ channel: 'MapChannel', map_id: window.gon.map_id }, {
+  subscription = consumer.subscriptions.create({ channel: 'MapChannel', map_id: window.gon.map_id }, {
     connected () {
       // Called when the subscription is ready for use on the server
       console.log('Connected to map_channel ' + window.gon.map_id)
