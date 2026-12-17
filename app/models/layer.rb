@@ -40,15 +40,15 @@ class Layer
 
   def to_geojson
     { type: "FeatureCollection",
-     features: order_features(features.to_a).map(&:geojson) }
+     features: order_features(features.raw.to_a).map { |f| Feature.geojson(f) } }
   end
 
-  # Sort a feature list by feature_order; features missing from it keep their
+  # Sort a list of raw features by feature_order; features missing from it keep their
   # relative order and sort after the listed ones.
   def order_features(list)
     return list if feature_order.blank?
     rank = feature_order.each_with_index.to_h
-    list.sort_by { |f| [ rank[f.id.to_s] || Float::INFINITY, f.created_at ] }
+    list.sort_by { |f| [ rank[f["_id"].to_s] || Float::INFINITY, f["created_at"] ] }
   end
 
   def clone_with_features

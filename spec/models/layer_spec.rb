@@ -51,6 +51,13 @@ describe Layer do
       expect(result[:features].first).to have_key(:properties)
     end
 
+    it "matches the geojson of the feature documents" do
+      layer = create(:layer, :with_features)
+      Feature.collection.insert_one(layer_id: layer.id, created_at: Time.now.utc)
+
+      expect(layer.to_geojson[:features]).to eq(layer.reload.features.map { |f| f.geojson })
+    end
+
     it "returns an empty features array when layer has no features" do
       map = create(:map)
       layer = map.layers.first

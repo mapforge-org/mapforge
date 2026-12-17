@@ -228,7 +228,7 @@ class Map
   # flattened geojson collection of all layers
   def to_geojson
     { type: "FeatureCollection",
-     features: features.map(&:geojson) }
+     features: features.raw.map { |f| Feature.geojson(f) } }
   end
 
   def to_gpx
@@ -356,7 +356,7 @@ class Map
   end
 
   def all_points
-    coordinates = features.only(:geometry).map { |feature| feature.coordinates(include_height: false) }
+    coordinates = features.only(:geometry).raw.map { |f| Feature.drop_elevation(f.dig("geometry", "coordinates")) }
     coordinates.flatten.each_slice(2).to_a
   end
 

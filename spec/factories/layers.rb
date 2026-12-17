@@ -3,10 +3,10 @@ FactoryBot.define do
     type { "geojson" }
 
     trait :with_features do
-      features {
-        [ FactoryBot.create(:feature, :line_string),
-          FactoryBot.create(:feature, :point) ]
-      }
+      after(:create) do |layer|
+        create(:feature, :line_string, layer:)
+        create(:feature, :point, layer:)
+      end
     end
 
     trait :overpass do

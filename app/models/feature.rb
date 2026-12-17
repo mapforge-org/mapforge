@@ -31,13 +31,19 @@ class Feature
   before_save :sanitize_coordinates
   validate :require_coords
 
-  def geojson
+  # Takes the attributes hash, so that a large layer can skip the slow document objects (Criteria#raw).
+  def self.geojson(attributes)
+    id = attributes["_id"].to_s
     # MapLibre's promoteId:'id' reads the id from properties, so expose it there too,
     # alongside the top-level id used by feature lookups/frontFeature.
-    { id: _id.to_s,
-     type:,
-     geometry:,
-     properties: (properties || {}).merge("id" => _id.to_s) }
+    { id:,
+     type: attributes["type"] || "Feature",
+     geometry: attributes["geometry"] || {},
+     properties: (attributes["properties"] || {}).merge("id" => id) }
+  end
+
+  def geojson
+    self.class.geojson(attributes)
   end
 
   def to_geojson
@@ -85,7 +91,18 @@ class Feature
   end
 
   def coordinates(include_height: true)
-    include_height ? geometry["coordinates"] : drop_elevation(geometry["coordinates"] || [])
+    include_height ? geometry["coordinates"] : self.class.drop_elevation(geometry["coordinates"])
+  end
+
+  # reduce all coordinates to 2, dropping elevation
+  def self.drop_elevation(coords)
+    return [] if coords.nil?
+
+    if coords.all? { |c| !c.is_a?(Array) }
+      coords[0...2].map(&:to_f)
+    else
+      coords.compact.map { |c| drop_elevation(c) }
+    end
   end
 
   private
@@ -106,17 +123,6 @@ class Feature
       coords.compact
     else
       coords.compact.map { |c| compact_coordinates(c) }
-    end
-  end
-
-  # reduce all coordinates to 2, dropping elevation
-  def drop_elevation(coords)
-    return [] if coords.nil?
-
-    if coords.all? { |c| !c.is_a?(Array) }
-      coords[0...2].map(&:to_f)
-    else
-      coords.compact.map { |c| drop_elevation(c) }
     end
   end
 
