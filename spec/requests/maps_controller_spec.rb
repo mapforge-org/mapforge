@@ -772,6 +772,15 @@ describe MapsController do
       expect(response).to have_http_status(:not_modified)
     end
 
+    it "sends the layer data again after a release" do
+      get map_layer_geo_path(id: map.public_id, layer_id: layer.id)
+      etag = response.headers["ETag"]
+
+      stub_const("FrontpageController::BUILD_INFO", { sha: "next-release" })
+      get map_layer_geo_path(id: map.public_id, layer_id: layer.id), headers: { "If-None-Match" => etag }
+      expect(response).to have_http_status(:ok)
+    end
+
     # A whole-second ETag sent a stale 304 when a feature changed in the same second
     it "sends the new layer data when the layer changed within the same second" do
       second = Time.zone.now.to_i

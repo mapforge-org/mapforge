@@ -13,6 +13,9 @@ class MapsController < ApplicationController
   # so their CSRF token can never verify.
   skip_forgery_protection only: %i[tutorial create]
 
+  # A release can change the JSON format, so a 304 must not outlive it
+  etag { FrontpageController::BUILD_INFO[:sha] }
+
   rate_limit to: 5, within: 15.minutes, only: %i[create tutorial]
 
   layout "map", only: [ :show, :tutorial ]
