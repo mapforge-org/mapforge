@@ -658,8 +658,9 @@ describe MapsController do
 
   describe "#destroy" do
     it "fails if not called from owning user or admin" do
-      response = delete destroy_map_path(id: map.private_id)
+      delete destroy_map_path(id: map.private_id)
       expect(response).to redirect_to(maps_path)
+      expect(response).to have_http_status(:see_other)
       expect(map.reload).not_to be_destroyed
     end
   end

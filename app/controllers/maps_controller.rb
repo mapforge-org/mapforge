@@ -242,7 +242,8 @@ class MapsController < ApplicationController
   def require_map_owner
     if !(@user&.admin? || @map.owned_by?(@user))
       Rails.logger.warn "Map view requires owner permissions, but current user isn't."
-      redirect_to maps_path
+      # With a 302, the browser repeats a DELETE request on the redirect target
+      redirect_to maps_path, status: :see_other
     end
   end
 
