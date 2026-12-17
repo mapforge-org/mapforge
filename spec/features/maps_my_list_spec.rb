@@ -20,4 +20,19 @@ describe "My map list" do
     expect(page).not_to have_css(".map-preview")
     expect(user.reload.owned_maps.count).to eq 0
   end
+
+  it "updates the count and the tooltips after a delete" do
+    deleted = create(:map, owners: [ user ])
+    visit my_path
+    expect(page).to have_css("#map-list-count", text: "2 maps")
+
+    accept_alert { find("#map-card-#{deleted.public_id} .map-delete").hover.click }
+    expect(page).to have_css("#map-list-count", text: "1 map")
+    expect(page).to have_css(".map-card", count: 1)
+    expect(page).to have_no_css(".tooltip")
+
+    find("h1", match: :first).hover
+    find(".map-card-footer a:not(.map-delete)").hover
+    expect(page).to have_css(".tooltip", text: "Copy map")
+  end
 end

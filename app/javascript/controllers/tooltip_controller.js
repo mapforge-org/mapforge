@@ -1,5 +1,5 @@
 import { Controller } from '@hotwired/stimulus'
-import { initTooltips } from 'helpers/dom'
+import { disposeTooltips, initTooltips } from 'helpers/dom'
 
 export default class extends Controller {
   connect () {
@@ -9,5 +9,10 @@ export default class extends Controller {
     } else {
       initTooltips(this.element)
     }
+  }
+
+  // Bootstrap appends an open tooltip to the body, so it outlives a removed element
+  disconnect () {
+    disposeTooltips(this.element)
   }
 }

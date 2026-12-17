@@ -63,6 +63,13 @@ export function initTooltips (root = document) {
   }
 }
 
+export function disposeTooltips (root) {
+  if (typeof bootstrap === 'undefined') { return }
+  root.querySelectorAll('[data-toggle="tooltip"]').forEach(element => {
+    bootstrap.Tooltip.getInstance(element)?.dispose()
+  })
+}
+
 // A tooltip reads its text from 'data-bs-original-title': Bootstrap moves the title there on
 // init and reads the title attribute no more. A title attribute next to it would add the
 // tooltip of the browser on top of the Bootstrap one.

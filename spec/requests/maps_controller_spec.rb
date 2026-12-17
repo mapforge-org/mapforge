@@ -588,13 +588,13 @@ describe MapsController do
       user.update!(garmin_course_ids: { feature.id.to_s => 43, first.id.to_s => 44, second.id.to_s => 45, "deleted" => 7 })
       get my_path
       html = Nokogiri::HTML(response.body)
-      link = html.at_css(".map_#{map.public_id} .map-card-garmin a")
+      link = html.at_css("#map-card-#{map.public_id} .map-card-garmin a")
       expect(link["href"]).to eq("https://connect.garmin.com/modern/course/43")
       expect(link.text).to eq("Garmin")
-      expect(link["title"]).to eq("Open course in Garmin Connect: Morning ride")
-      expect(html.at_css(".map_#{two.public_id} .map-card-garmin").text.squish).to eq("Garmin (Track 1, Track 2)")
-      expect(html.css(".map_#{two.public_id} .map-card-garmin a").map { it["href"][/\d+$/] }).to eq(%w[44 45])
-      expect(html.at_css(".map_#{other.public_id} .map-card-garmin")).to be_nil
+      expect(link["data-bs-title"]).to eq("Open course in Garmin Connect: Morning ride")
+      expect(html.at_css("#map-card-#{two.public_id} .map-card-garmin").text.squish).to eq("Garmin (Track 1, Track 2)")
+      expect(html.css("#map-card-#{two.public_id} .map-card-garmin a").map { it["href"][/\d+$/] }).to eq(%w[44 45])
+      expect(html.at_css("#map-card-#{other.public_id} .map-card-garmin")).to be_nil
     end
 
     it "lists the private link of an own map" do

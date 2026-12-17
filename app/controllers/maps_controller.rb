@@ -169,12 +169,12 @@ class MapsController < ApplicationController
   end
 
   # Turbo sends the DELETE request automatically with Content-Type: text/vnd.turbo-stream.html
-  # We can return a turbo stream command that removes the map element in place
-  # To avoid turbo_stream response, force format :html
+  # The refresh morphs the page, so the list and its count stay correct with any filter.
+  # Turbo ignores a refresh with the id of its own request, so the stream must not have one.
   def destroy
     @map.destroy!
     # there is an additional broadcast from the model, for the public + admin lists
-    render turbo_stream: turbo_stream.action("remove_class", "map_#{@map.public_id}")
+    render turbo_stream: turbo_stream.refresh(request_id: nil)
   end
 
   private

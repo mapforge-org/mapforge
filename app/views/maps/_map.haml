@@ -1,6 +1,6 @@
 - rw = local_assigns[:rw] || false
 
-.grid-item.map-preview.background-bright{class: "map_#{map.public_id}"}
+.grid-item.map-preview.background-bright
 
   - unless map.view_permission == 'listed'
     .map-auth{title: _('This map is private and not linked from the public listing.')}
