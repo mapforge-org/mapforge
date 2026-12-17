@@ -21,12 +21,12 @@ class MapsController < ApplicationController
   layout "map", only: [ :show, :tutorial ]
 
   def index
-    @maps = filter_and_sort_maps(Map.unscoped.listed.includes(:layers, :owners), default_sort: "view_count")
+    @maps = filter_and_sort_maps(Map.unscoped.listed, default_sort: "view_count")
   end
 
   def my
     @recent_maps = load_recent_maps(@user.recent_map_ids)
-    @my_maps = filter_and_sort_maps(@user.owned_maps.includes(:layers, :owners, :tags))
+    @my_maps = filter_and_sort_maps(@user.owned_maps.includes(:owners, :tags))
     @garmin_courses = @user.garmin_courses_by_map
 
     respond_to do |format|
@@ -229,8 +229,8 @@ class MapsController < ApplicationController
   # Looks up by private_id (rw) and public_id (ro), preserving view order.
   def load_recent_maps(ids)
     return [] if ids.blank?
-    by_private = Map.unscoped.in(private_id: ids).includes(:owners).index_by(&:private_id)
-    by_public = Map.unscoped.in(public_id: ids).includes(:owners).index_by(&:public_id)
+    by_private = Map.unscoped.in(private_id: ids).index_by(&:private_id)
+    by_public = Map.unscoped.in(public_id: ids).index_by(&:public_id)
     recent = ids.filter_map do |id|
       if (map = by_private[id])
         [ map, true ]
