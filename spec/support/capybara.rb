@@ -83,6 +83,8 @@ Capybara.javascript_driver = :cuprite
 
 Capybara.default_driver = Capybara.javascript_driver
 Capybara::Screenshot.autosave_on_failure = true
+# capybara-screenshot 1.0.27 calls driver.render, which Cuprite 0.21 removed
+Capybara::Screenshot.register_driver(:cuprite) { |driver, path| driver.save_screenshot(path, full: true) }
 Capybara.save_path = Rails.root.join("tmp/capybara_downloads")
 
 # Start Puma silently
