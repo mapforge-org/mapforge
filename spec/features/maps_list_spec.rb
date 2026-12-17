@@ -27,6 +27,23 @@ describe "Public map list" do
     expect(page).to have_css(".map-preview", count: 2)
   end
 
+  it "shows the list and closes the map channel on 'back' from a map" do
+    find("#sortDropdown").click
+    find("a[data-maps-sort-param='created_at']").click
+    expect(page).to have_current_path(/sort=created_at/)
+    find(".map-preview a", match: :first).click
+    expect_map_loaded
+
+    page.go_back
+    expect(page).to have_css(".map-preview", count: 3)
+    expect(page).to have_no_css("#maplibre-map")
+    channels = page.evaluate_async_script(<<~JS)
+      import('channels/consumer').then(m =>
+        arguments[0](m.default.subscriptions.subscriptions.map(s => JSON.parse(s.identifier).channel)))
+    JS
+    expect(channels).not_to include("MapChannel")
+  end
+
   context "filter list" do
     let(:maps) {
       [ create(:map, name: "Map1", view_permission: "listed"),

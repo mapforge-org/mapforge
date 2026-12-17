@@ -154,6 +154,7 @@ export default class extends Controller {
     if (request !== this.lastRequest) return
     Turbo.renderStreamMessage(html)
     // Optionally update URL in address bar without full reload
-    window.history.replaceState({}, "", url)
+    // Keep the state: Turbo does not render the page on 'back' to an entry without its state
+    window.history.replaceState(window.history.state, "", url)
   }
 }
