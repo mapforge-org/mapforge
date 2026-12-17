@@ -20,6 +20,13 @@ describe "Public map list" do
     expect(page).to have_selector(:xpath, "//a[@href='/m/#{new_map.public_id}/broadcast']")
   end
 
+  it "removes a map from the open page when it is no longer listed" do
+    expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all)
+    expect(page).to have_css(".map-preview", count: 3)
+    maps[0].update!(view_permission: "link")
+    expect(page).to have_css(".map-preview", count: 2)
+  end
+
   context "filter list" do
     let(:maps) {
       [ create(:map, name: "Map1", view_permission: "listed"),

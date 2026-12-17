@@ -109,7 +109,9 @@ class Map
     }
   ) do
     broadcast_refresh_to("admin_maps_list")
-    broadcast_refresh_to("public_maps_list") if view_permission == "listed"
+    if view_permission == "listed" || saved_change_to_attribute?(:view_permission, from: "listed")
+      broadcast_refresh_to("public_maps_list")
+    end
   end
   after_save :broadcast_update
 
