@@ -1026,7 +1026,9 @@ export function styles () {
           activeExtrusionColor(), extrusionColor()],
         'fill-extrusion-height': ['to-number', styleProp(['fill-extrusion-height', 'user_fill-extrusion-height'], 0)],
         'fill-extrusion-base': ['to-number', styleProp(['fill-extrusion-base', 'user_fill-extrusion-base'], 0)],
-        'fill-extrusion-opacity': extrusionOpacity()
+        'fill-extrusion-opacity': extrusionOpacity(),
+        'fill-extrusion-ambient-occlusion-wall-intensity': defaults.extrusionWallOcclusionIntensity,
+        'fill-extrusion-ambient-occlusion-wall-radius': defaults.extrusionWallOcclusionRadius
       }
     },
     // polygon outlines

@@ -54,6 +54,8 @@ const baseDefaults = {
 
   extrusionOpacity: 0.9,
   extrusionCornerRadius: 0.5, // meters
+  extrusionWallOcclusionIntensity: 0.5, // darkens walls towards the ground
+  extrusionWallOcclusionRadius: 3, // meters above the ground
   extrusionPixelZoom: 16.8, // zoom where a 1 m line extrusion is one pixel tall, a 10 m one at 13.5
   extrudedShadowColor: 'gray',
   extrudedShadowOpacity: 0.7,

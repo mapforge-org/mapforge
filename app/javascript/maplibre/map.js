@@ -688,6 +688,10 @@ export function updateBuildingOpacity () {
   styleLayers().filter(isBasemapExtrusion).forEach(l => {
     map.setPaintProperty(l.id, 'fill-extrusion-opacity', opacity, noValidate)
     map.setLayoutProperty(l.id, 'fill-extrusion-rounded-corner-distance', defaults.extrusionCornerRadius, noValidate)
+    map.setPaintProperty(l.id, 'fill-extrusion-ambient-occlusion-wall-intensity',
+      defaults.extrusionWallOcclusionIntensity, noValidate)
+    map.setPaintProperty(l.id, 'fill-extrusion-ambient-occlusion-wall-radius',
+      defaults.extrusionWallOcclusionRadius, noValidate)
   })
 }
 
