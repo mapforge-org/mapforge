@@ -45,7 +45,7 @@ pin "maplibre-contour", preload: "map" # @0.2.0
 pin "chart.js", to: "chart-js.js", preload: false # @4.6.3
 
 # render markdown
-pin "marked", preload: "map" # @18.4.2
+pin "marked", preload: "map" # @18.4.4
 # https://github.com/cure53/DOMPurify, strips scripts and event handlers from rendered markdown
 pin "dompurify", preload: "map" # @3.5.2
 # https://github.com/kazuhikoarase/qrcode-generator, from https://esm.sh/qrcode-generator@2.0.4?bundle
