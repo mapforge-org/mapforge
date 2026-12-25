@@ -42,7 +42,7 @@ pin "maplibre-contour", preload: "map" # @0.2.0
 
 # Elevation chart
 # from https://esm.sh/chart.js@4.5.0/es2022/chart.bundle.mjs
-pin "chart.js", to: "chart-js.js", preload: false # @4.6.3
+pin "chart.js", to: "chart-js.js", preload: false # @4.6.4
 
 # render markdown
 pin "marked", preload: "map" # @18.4.2
