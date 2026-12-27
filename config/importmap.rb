@@ -39,8 +39,9 @@ pin "@maplibre/maplibre-gl-directions", preload: false, to: "@maplibre--maplibre
 pin "maplibre-contour", preload: "map" # @0.2.0
 
 # Elevation chart
-# from https://esm.sh/chart.js@4.5.0/es2022/chart.bundle.mjs
-pin "chart.js", to: "chart-js.js", preload: false # @4.6.3
+# jspm splits this package into two files, and depfu adds only the first one. bin/vendor-chartjs
+# replaces it with a one-file build, .github/workflows/chartjs.yml runs that on depfu branches.
+pin "chart.js", to: "chart.js.js", preload: false # @4.6.3
 
 # render markdown
 pin "marked", preload: "map" # @18.4.2
@@ -95,4 +96,3 @@ pin "@turf/length", to: "@turf--length.js", preload: "map" # @7.5.1
 pin "@turf/area", to: "@turf--area.js", preload: "map" # @7.5.1
 pin "@turf/bbox", to: "@turf--bbox.js", preload: "map" # @7.5.1
 pin "@turf/center", to: "@turf--center.js", preload: "map" # @7.5.1
-pin "@kurkle/color", to: "@kurkle--color.js" # @0.6.6

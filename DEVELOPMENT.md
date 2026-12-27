@@ -128,6 +128,7 @@ A map URL accepts these parameters. They are useful for embedded maps:
 * `bin/importmap outdated` shows outdated dependencies, `bin/importmap update` updates them
 * Updating a single package: `bin/importmap pin <pkg>`
 * Some dependencies in importmap.rb are marked with vX.Y so they do not get picked up automatically, they need a manual upgrade.
+* After an update of chart.js, run `bin/vendor-chartjs`. On depfu branches, a GitHub workflow does this.
 
 ### Translations
 

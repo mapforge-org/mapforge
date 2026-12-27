@@ -59,7 +59,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### @kurkle/color 0.4.0
+### @kurkle/color 0.6.6
 
 https://www.npmjs.com/package/@kurkle/color
 
@@ -858,7 +858,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### chart.js 4.5.1
+### chart.js 4.6.3
 
 https://www.npmjs.com/package/chart.js
 

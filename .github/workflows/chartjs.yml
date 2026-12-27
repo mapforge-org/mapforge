@@ -1,0 +1,28 @@
+name: "Vendor chart.js"
+# depfu downloads the jspm build of chart.js, which imports a second file that is not in the
+# repository. This replaces it with a one-file build on the branch of the depfu pull request.
+on:
+  push:
+    branches: [ "depfu/**" ]
+    paths: [ "vendor/javascript/chart.js.js" ]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bin/vendor-chartjs
+      - name: Commit the one-file build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A config/importmap.rb vendor/javascript
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Vendor the one-file build of chart.js"
+          git push
+          # A push with the workflow token starts no other workflow, so start the tests here
+          gh workflow run ci.yml --ref "$GITHUB_REF_NAME"

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Replaces vendor/javascript/chart.js.js with the one-file build of the version that is pinned in
+# config/importmap.rb, and drops @kurkle/color, which that build contains.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+version=$(sed -n 's/^pin "chart\.js".*# @\([0-9][0-9.]*\)$/\1/p' config/importmap.rb)
+[ -n "$version" ] || { echo "No version on the chart.js pin in config/importmap.rb" >&2; exit 1; }
+
+file=$(mktemp)
+trap 'rm -f "$file"' EXIT
+curl -fsSL "https://esm.sh/chart.js@$version/es2022/chart.bundle.mjs" | grep -v '^//# sourceMappingURL' > "$file"
+if grep -qE "(from|import) ?[\"']" "$file"; then
+  echo "The build of chart.js $version imports other files" >&2
+  exit 1
+fi
+
+cat "$file" > vendor/javascript/chart.js.js
+rm -f vendor/javascript/@kurkle--color.js
+sed -i '/^pin "@kurkle\/color"/d' config/importmap.rb
+echo "chart.js $version"
