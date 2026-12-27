@@ -1,11 +1,11 @@
+import { ButtonControl } from 'maplibre/controls/button_control'
 import { toggleDrawMode } from 'maplibre/edit'
 import * as dom from 'helpers/dom'
 import { shortcutSignal } from 'maplibre/controls/edit'
 
-export class PointControl {
-  constructor(_options) {
-    this._container = document.createElement('div')
-    this._container.innerHTML = `<button class="mapbox-gl-draw_ctrl-draw-btn mapbox-gl-draw_point" type="button" title="${window.__('Draw point (p)')}" aria-label="${window.__('Draw point')}" aria-pressed="false"></button>`
+export class PointControl extends ButtonControl {
+  constructor () {
+    super(`<button class="mapbox-gl-draw_ctrl-draw-btn mapbox-gl-draw_point" type="button" title="${window.__('Draw point (p)')}" aria-label="${window.__('Draw point')}" aria-pressed="false"></button>`)
     
     this._container.onclick = (_e) => { toggleDrawMode('draw_point') }
     document.addEventListener('keydown', (e) => {
@@ -13,16 +13,5 @@ export class PointControl {
       if (dom.isInputElement(e.target)) return
       if (e.key === 'p') { toggleDrawMode('draw_point') }
     }, { signal: shortcutSignal() })
-  }
-
-  onAdd(map) {
-    map.getCanvas().appendChild(this._container)
-    return this._container
-  }
-
-  onRemove() {
-    if (this._container.parentNode) {
-      this._container.parentNode.removeChild(this._container)
-    }
   }
 }
