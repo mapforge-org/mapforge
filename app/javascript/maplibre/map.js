@@ -323,6 +323,8 @@ async function onMapLoad () {
   map.once('idle', () => {
     functions.e('.map', e => { e.setAttribute('data-map-idle', true) })
   })
+  // The map can already be idle here, and then 'idle' only fires again after another frame
+  map.triggerRepaint()
 
   animateFeatureFromUrl()
 }
