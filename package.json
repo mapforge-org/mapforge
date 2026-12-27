@@ -8,7 +8,7 @@
   "devDependencies": {
     "@bubblewrap/cli": "^1.28.1",
     "eslint": "^10.17.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "stylelint": "^17.16.0",
     "stylelint-config-standard": "^40.0.0",
     "stylelint-plugin-defensive-css": "^2.10.0"
