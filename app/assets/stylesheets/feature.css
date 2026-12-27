@@ -296,19 +296,6 @@ img[src*="/icon-sets/fontawesome/"] {
   a {
     text-decoration: none;
   }
-
-  .nav-icon {
-    color: var(--ui-text-muted);
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-  }
-
-  @media (hover: hover) {
-    .nav-icon:hover {
-      color: var(--action-color);
-    }
-  }
 }
 
 #feature-details-body, #feature-edit-ui, #feature-edit-raw {

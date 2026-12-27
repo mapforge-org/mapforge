@@ -41,31 +41,6 @@
   max-width: 240px;
 }
 
-.btn-light-green {
-  --bs-btn-color: var(--text-secondary);
-  --bs-btn-bg: var(--brand-light);
-  --bs-btn-border-color: var(--btn-border-strong);
-
-  /* reset hover effect for browsers without hover support */
-  --bs-btn-hover-color: var(--text-secondary);
-  --bs-btn-hover-bg: var(--brand-light);
-  --bs-btn-hover-border-color: var(--btn-border-strong);
-  --bs-btn-active-color: var(--text-secondary);
-  --bs-btn-active-bg: var(--page-bg);
-  --bs-btn-active-border-color: var(--btn-border-strong);
-  --bs-btn-active-shadow: inset 0 3px 5px color-mix(in srgb, var(--shadow-color) 12.5%, transparent);
-}
-
-/* only add hover effects to supported browsers */
-@media (hover: hover) {
-  .btn-light-green {
-    --bs-btn-hover-color: var(--text-inverse);
-    --bs-btn-hover-bg: var(--brand-color);
-    --bs-btn-hover-border-color: var(--btn-border-strong);
-    --bs-btn-focus-shadow-rgb: var(--btn-focus-shadow-rgb);
-  }
-}
-
 /* white text needs --brand-accent-strong: on --brand-accent it only reaches 3.1:1 */
 .btn-orange {
   background-color: var(--brand-accent-strong);

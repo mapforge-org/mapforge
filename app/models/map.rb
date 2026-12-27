@@ -48,7 +48,6 @@ class Map
   field :view_count, type: Integer, default: 0
   field :featured, type: Boolean, default: false
   field :share_cursor, type: Boolean
-  field :template, type: Boolean
   field :edit_permission, type: String, default: "link" # 'private', 'link'
   field :view_permission, type: String, default: "link" # 'private', 'link', 'listed'
   # Layer ids, the first draws on top. Empty until a user reorders the layers.
@@ -79,6 +78,9 @@ class Map
     "maptilerBike", "maptilerBasic" ]
   PROTOMAPS_MAPS = [ "protomapsLight" ]
   THUNDERFOREST_MAPS = [ "thunderforestCycle", "thunderforestContrast" ]
+  # Providers that need a key, get_base_map falls back to the default map without it
+  KEYED_MAPS = { "MAPTILER_KEY" => MAPTILER_MAPS, "PROTOMAPS_KEY" => PROTOMAPS_MAPS,
+                 "THUNDERFOREST_KEY" => THUNDERFOREST_MAPS }
   OTHER_MAPS = [ "cyclosmTiles", "satelliteStreets", "osmRasterTiles" ]
 
   PLAYGROUND_ID = "playground"
@@ -159,11 +161,6 @@ class Map
 
   def playground?
     private_id == PLAYGROUND_ID
-  end
-
-  # Remove an owner (allows maps with no owners for anonymous/demo maps)
-  def remove_owner(user)
-    owners.delete(user)
   end
 
   # Most maps have no tags, so no query for them: properties runs on every broadcast
@@ -381,23 +378,15 @@ class Map
   end
 
   def get_base_map
-    if MAPTILER_MAPS.include?(base_map)
-      return base_map if ENV["MAPTILER_KEY"].present?
-      logger.warn("Cannot use maptiler map #{base_map} without MAPTILER_KEY. Falling back to: #{default_base_map}")
-      return default_base_map
-    elsif PROTOMAPS_MAPS.include?(base_map)
-      return base_map if ENV["PROTOMAPS_KEY"].present?
-      logger.warn("Cannot use protomaps map #{base_map} without PROTOMAPS_KEY. Falling back to: #{default_base_map}")
-      return default_base_map
-    elsif THUNDERFOREST_MAPS.include?(base_map)
-      return base_map if ENV["THUNDERFOREST_KEY"].present?
-      logger.warn("Cannot use thunderforest map #{base_map} without THUNDERFOREST_KEY. " \
-        "Falling back to: #{default_base_map}")
-      return default_base_map
+    key, = KEYED_MAPS.find { |_, maps| maps.include?(base_map) }
+    if key
+      return base_map if ENV[key].present?
+      logger.warn("Cannot use map #{base_map} without #{key}. Falling back to: #{default_base_map}")
     elsif (BASE_MAPS + OPENFREE_MAPS + VERSATILES_MAPS + STADIA_MAPS + OTHER_MAPS).include?(base_map) || base_map == "test"
       return base_map
+    else
+      logger.warn("Map '#{base_map}' not found, falling back to #{default_base_map}")
     end
-    logger.warn("Map '#{base_map}' not found, falling back to #{default_base_map}")
     default_base_map
   end
 

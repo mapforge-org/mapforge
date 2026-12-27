@@ -1,14 +1,5 @@
 import * as functions from 'helpers/functions'
 
-export function waitForElement (selector, callback, waitTime = 100) {
-  const el = document.querySelector(selector)
-  if (el) {
-    callback(el)
-  } else {
-    setTimeout(() => waitForElement(selector, callback, waitTime), waitTime)
-  }
-}
-
 export function showElements (selectors) {
   selectors = Array.isArray(selectors) ? selectors : [selectors]
   selectors.forEach(selector => {
@@ -83,14 +74,6 @@ export function setTooltip (element, text) {
   } else {
     initTooltips(element.parentElement)
   }
-}
-
-export function loadStylesheet (href) {
-  if (document.querySelector(`link[href="${href}"]`)) return
-  const link = document.createElement('link')
-  link.rel = 'stylesheet'
-  link.href = href
-  document.head.appendChild(link)
 }
 
 export function isInputElement(target) {

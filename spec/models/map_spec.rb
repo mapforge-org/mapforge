@@ -278,18 +278,6 @@ describe Map do
       end
     end
 
-    describe '#remove_owner' do
-      it 'removes an owner' do
-        map.add_owner(user2)
-        expect { map.remove_owner(user2) }.to change { map.owners.count }.by(-1)
-      end
-
-      it 'allows removing last owner (for anonymous maps)' do
-        expect { map.remove_owner(user1) }.to change { map.owners.count }.by(-1)
-        expect(map.owners).to be_empty
-      end
-    end
-
     describe 'anonymous maps' do
       it 'allows maps without owners' do
         map = create(:map)

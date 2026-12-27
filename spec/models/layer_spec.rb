@@ -93,29 +93,6 @@ describe Layer do
     end
   end
 
-  describe "#to_json" do
-    it "includes summary fields and geojson" do
-      map = create(:map)
-      layer = create(:layer, :with_features, name: "Test Layer")
-      map.layers << layer
-
-      result = layer.to_json
-      expect(result[:id]).to eq layer.id
-      expect(result[:type]).to eq "geojson"
-      expect(result[:name]).to eq "Test Layer"
-      expect(result[:geojson]).to be_present
-      expect(result[:geojson]).to eq layer.to_geojson
-    end
-
-    it "includes geojson matching to_geojson output" do
-      map = create(:map)
-      layer = map.layers.first
-
-      result = layer.to_json
-      expect(result[:geojson]).to eq layer.to_geojson
-    end
-  end
-
   describe "#broadcast_update" do
     let!(:map) { create(:map) }
     let!(:layer) { map.layers.first }

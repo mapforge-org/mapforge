@@ -304,10 +304,6 @@ a:active, .link:active {
   flex-wrap: nowrap;
 }
 
-.flex-wrap-each {
-  flex-basis: 100%;
-}
-
 .hidden {
   opacity: 0;
   display: none !important;

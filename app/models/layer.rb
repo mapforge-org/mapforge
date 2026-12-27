@@ -32,12 +32,6 @@ class Layer
     json
   end
 
-  def to_json
-    json = to_summary_json
-    json[:geojson] = to_geojson
-    json
-  end
-
   def to_geojson
     { type: "FeatureCollection",
      features: order_features(features.raw.to_a).map { |f| Feature.geojson(f) } }

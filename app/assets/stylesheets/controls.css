@@ -164,10 +164,6 @@
   font-weight: 700 !important;
 }
 
-.maplibregl-ctrl-tour {
-  font-size: 1.3rem;
-}
-
 /* only add hover effects to supported browsers */
 @media (hover: hover) {
   .maplibregl-ctrl button:not(.level-control-btn):hover,

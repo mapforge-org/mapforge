@@ -7,7 +7,7 @@ require "active_job/railtie"
 # require "active_record/railtie"
 # require "active_storage/engine"
 require "action_controller/railtie"
-require "action_mailer/railtie"
+# require "action_mailer/railtie"
 # require "action_mailbox/engine"
 # require "action_text/engine"
 require "action_view/railtie"
@@ -51,30 +51,8 @@ module Mapforge
     config.generators.system_tests = nil
 
     config.session_store :cookie_store, key: "_mapforge_session", expire_after: 1.week
-    config.middleware.use ActionDispatch::Cookies
-    config.middleware.use ActionDispatch::Session::CookieStore, config.session_options
   end
 end
-
-# Do not log calls to some endpoints
-class RequestSilencer
-  def initialize(app)
-    @app = app
-  end
-
-  def call(env)
-    paths = Rails.application.config.x.catch_map_assets.map { |a| "/m/#{a}" }
-    if paths.include? env["PATH_INFO"]
-      Rails.logger.silence do
-        @app.call(env)
-      end
-    else
-      @app.call(env)
-    end
-  end
-end
-
-Rails.application.config.middleware.insert_before Rails::Rack::Logger, RequestSilencer
 
 module Kernel
   alias_method(:byebug, :debugger) if respond_to?(:debugger) && !respond_to?(:byebug)

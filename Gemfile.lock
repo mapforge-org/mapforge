@@ -599,7 +599,6 @@ DEPENDENCIES
   redcarpet
   redis (>= 4.0.1, < 7)
   rgeo
-  rspec
   rspec-rails
   rspec-wait
   rszr
