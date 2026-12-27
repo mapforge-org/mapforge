@@ -3,8 +3,8 @@ name: "Vendor chart.js"
 # repository. This replaces it with a one-file build on the branch of the depfu pull request.
 on:
   push:
-    branches: [ "depfu/**" ]
-    paths: [ "vendor/javascript/chart.js.js" ]
+    # No paths filter: a rebase brings the same jspm file again, which GitHub does not count as a change
+    branches: [ "depfu/update/importmap/chart.js-*" ]
 permissions:
   contents: write
   actions: write
