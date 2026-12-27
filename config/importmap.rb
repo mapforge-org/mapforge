@@ -58,7 +58,7 @@ pin "@mapbox/mapbox-gl-draw", to: "@mapbox--mapbox-gl-draw.js", preload: "map-rw
 pin "@mapbox/geojson-area", to: "@mapbox--geojson-area.js", preload: "map-rw" # @0.3.0
 pin "@mapbox/geojson-normalize", to: "@mapbox--geojson-normalize.js", preload: "map-rw" # @0.1.0
 pin "@mapbox/point-geometry", to: "@mapbox--point-geometry.js", preload: "map-rw" # @1.1.0
-pin "fast-deep-equal", preload: "map" # @3.1.3
+pin "fast-deep-equal", preload: "map" # @3.1.5
 pin "nanoid/non-secure", to: "nanoid--non-secure.js", preload: "map-rw" # v5.1.2, manual download
 pin "wgs84", preload: "map-rw" # @0.0.0
 
