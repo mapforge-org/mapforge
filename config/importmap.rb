@@ -33,8 +33,6 @@ pin_all_from "vendor/javascript/mapbox-gl-draw-paint-mode",
 pin "maplibre-gl", preload: "map" # v6.23.0
 # https://github.com/maplibre/maplibre-gl-geocoder
 pin "@maplibre/maplibre-gl-geocoder", preload: "map", to: "@maplibre--maplibre-gl-geocoder.js" # @1.10.0
-# https://github.com/GIScience/openrouteservice-js?tab=readme-ov-file
-pin "openrouteservice-js", preload: "map" # @0.4.1
 # https://github.com/maplibre/maplibre-gl-directions/tree/main
 pin "@maplibre/maplibre-gl-directions", preload: false, to: "@maplibre--maplibre-gl-directions.js" # @0.10.1
 # https://github.com/onthegomap/maplibre-contour

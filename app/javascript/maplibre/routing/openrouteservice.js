@@ -3,10 +3,8 @@ import { length } from "@turf/length"
 import * as functions from 'helpers/functions'
 import { decodePolyline, encodePolyline } from 'helpers/polyline'
 import { status } from 'helpers/status'
-import Openrouteservice from 'openrouteservice-js'
 
 // OpenRouteService adapter for maplibre-gl-directions + elevation APIs
-// openrouteservice js lib: https://github.com/GIScience/openrouteservice-js?tab=readme-ov-file
 // openrouteservice API: https://giscience.github.io/openrouteservice/api-reference/
 //
 // Profiles: driving-car, driving-hgv, cycling-regular, cycling-road,
@@ -31,8 +29,42 @@ export function routingEnabled () {
 // ORS route extras to request
 export const ORS_EXTRA_INFO = ['steepness', 'surface', 'waycategory', 'waytype', 'suitability', 'traildifficulty']
 
-// include elevation data in routing API request
-export const ORS_ELEVATION_IN_ROUTE = true
+const ORS_HOST = 'https://api.heigit.org/openrouteservice/v2'
+const ELEVATION_HOST = 'https://api.heigit.org/openelevationservice/v0'
+
+// A failed response is attached to the error, see orsErrorMessage
+async function orsPost (url, body) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: window.gon.map_keys.openrouteservice, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(5000)
+  })
+  if (!response.ok) { throw Object.assign(new Error(response.statusText), { response }) }
+  return response.json()
+}
+
+// Snaps the waypoints to the road network and routes along them
+export async function snapAndRoute (waypoints, profile, options = {}) {
+  const snapped = await orsPost(`${ORS_HOST}/snap/${profile}/json`, { locations: waypoints, radius: 300 })
+  const snappedWaypoints = snapped.locations.map(item => item.location)
+  const response = await orsPost(`${ORS_HOST}/directions/${profile}`, {
+    coordinates: snappedWaypoints,
+    extra_info: ORS_EXTRA_INFO,
+    elevation: true,
+    instructions: false,
+    ...options
+  })
+  console.log('route response: ', response)
+  const route = response.routes[0]
+  return {
+    waypoints: snappedWaypoints,
+    coordinates: decodePolyline(route.geometry, true),
+    extras: route.extras,
+    // estimated travel time in seconds
+    duration: route.summary.duration || 0
+  }
+}
 
 // --- Directions adapter (used by CustomMapLibreGlDirections) ---
 
@@ -41,7 +73,7 @@ export function orsBuildRequest (config, coordinates, _bearings) {
   const payload = {
     coordinates,
     extra_info: config.requestOptions.extra_info || [],
-    elevation: ORS_ELEVATION_IN_ROUTE,
+    elevation: true,
     instructions: false
   }
   if (config.requestOptions.options) {
@@ -82,7 +114,7 @@ export async function orsFetch ({ method: _method, url, payload }) {
   }
 
   // Build waypoints from route geometry + way_points indices for maplibre-gl-directions
-  const routeCoords = decodePolyline(data.routes[0].geometry, ORS_ELEVATION_IN_ROUTE)
+  const routeCoords = decodePolyline(data.routes[0].geometry, true)
   const offTerrain = await offTerrainExtra(routeCoords, data.routes[0].extras)
 
   const waypoints = payload.coordinates.map((coord, i) => {
@@ -100,7 +132,7 @@ export async function orsFetch ({ method: _method, url, payload }) {
     waypoints,
     routes: data.routes.map(route => ({
       // Re-encode as 2D polyline so maplibre-gl-directions can decode it correctly
-      geometry: ORS_ELEVATION_IN_ROUTE ? encodePolyline(routeCoords, false) : route.geometry,
+      geometry: encodePolyline(routeCoords, false),
       // Pass decoded coordinates (with elevation) so directions.js can use them directly
       decodedCoordinates: routeCoords,
       legs: [],
@@ -114,19 +146,10 @@ export async function orsFetch ({ method: _method, url, payload }) {
 
 // --- Elevation APIs ---
 
-// openrouteservice-js defaults the service to 'elevation/line' and 'elevation/point', which this host
-// does not have, so every request passes service 'line' or 'point'
-// Upstream fix, not merged yet: https://github.com/GIScience/openrouteservice-js/pull/113
-const ELEVATION_HOST = 'https://api.heigit.org/openelevationservice/v0'
-
 // Return route points including elevation
 // The API restricts to 2000 vertexes per request: https://openrouteservice.org/restrictions/
 export async function getRouteElevation (waypoints) {
   const BATCH_SIZE = 2000
-  const Elevation = new Openrouteservice.Elevation({
-    api_key: window.gon.map_keys.openrouteservice,
-    host: ELEVATION_HOST
-  })
   const coords = functions.removeElevation(waypoints)
 
   // Split into batches of BATCH_SIZE with 1-point overlap
@@ -140,8 +163,7 @@ export async function getRouteElevation (waypoints) {
     for (const [index, batch] of batches.entries()) {
       let batchCoords
       try {
-        const response = await Elevation.lineElevation({
-          service: 'line',
+        const response = await orsPost(`${ELEVATION_HOST}/line`, {
           format_in: 'geojson',
           format_out: 'geojson',
           geometry: {
@@ -273,7 +295,7 @@ function isOutsideSrtm (errorMessage) {
   return Boolean(errorMessage?.includes('outside the bounds of srtm'))
 }
 
-// openrouteservice-js attaches the fetch response, its body can be read only once
+// The body of a response can be read only once
 async function orsErrorMessage (err) {
   if (!err.response) return null
   return err.response.json()
@@ -283,16 +305,11 @@ async function orsErrorMessage (err) {
 
 // Fetch elevation for specific points only (used when a few points of a large track are moved)
 export async function getPointsElevation (coordinates, changedIndices) {
-  const Elevation = new Openrouteservice.Elevation({
-    api_key: window.gon.map_keys.openrouteservice,
-    host: ELEVATION_HOST
-  })
   const updatedCoords = [...coordinates]
 
   const results = await Promise.all(changedIndices.map(async (idx) => {
     try {
-      const response = await Elevation.pointElevation({
-        service: 'point',
+      const response = await orsPost(`${ELEVATION_HOST}/point`, {
         format_in: 'point',
         format_out: 'point',
         geometry: coordinates[idx].slice(0, 2)
@@ -357,15 +374,6 @@ export async function getRouteUpdate (originalFeature, updatedFeature) {
   const profile = orsProfiles[profileKey]?.profile || profileKey
   const weightings = orsProfiles[profileKey]?.weightings || {}
 
-  const Snap = new Openrouteservice.Snap({
-    api_key: window.gon.map_keys.openrouteservice,
-    host: 'https://api.heigit.org/openrouteservice'
-  })
-  const orsDirections = new Openrouteservice.Directions({
-    api_key: window.gon.map_keys.openrouteservice,
-    host: 'https://api.heigit.org/openrouteservice'
-  })
-
   // new waypoints are start, end, changed point and current waypoints that are still in the feature
   let waypoints = [updatedFeature.geometry.coordinates[0]]
   // Track coordinate changes
@@ -381,33 +389,14 @@ export async function getRouteUpdate (originalFeature, updatedFeature) {
   waypoints = functions.removeElevation(waypoints)
 
   try {
-    const snapResponse = await Snap.calculate({
-      locations: waypoints,
-      radius: 300,
-      profile,
-      format: 'json'
-    })
-    waypoints = snapResponse.locations.map(item => item.location)
+    const options = Object.keys(weightings).length > 0 ? { options: { profile_params: { weightings } } } : {}
+    const route = await snapAndRoute(waypoints, profile, options)
 
-    const routeOptions = { coordinates: waypoints,
-      extra_info: ORS_EXTRA_INFO,
-      elevation: ORS_ELEVATION_IN_ROUTE,
-      instructions: false,
-      profile }
-    if (Object.keys(weightings).length > 0) {
-      routeOptions.options = { profile_params: { weightings } }
-    }
-    const routeResponse = await orsDirections.calculate(routeOptions)
-    console.log('route response: ', routeResponse)
-    const routeLocations = decodePolyline(routeResponse.routes[0].geometry, ORS_ELEVATION_IN_ROUTE)
-
-    updatedFeature.geometry.coordinates = routeLocations
-
-    updatedFeature.properties.route.waypoints = waypoints
-    // estimated travel time in seconds
-    updatedFeature.properties.route.duration = Math.round(routeResponse.routes[0].summary.duration || 0)
-    updatedFeature.properties.route.extras = { ...routeResponse.routes[0].extras,
-      off_terrain: await offTerrainExtra(routeLocations, routeResponse.routes[0].extras) }
+    updatedFeature.geometry.coordinates = route.coordinates
+    updatedFeature.properties.route.waypoints = route.waypoints
+    updatedFeature.properties.route.duration = Math.round(route.duration)
+    updatedFeature.properties.route.extras = { ...route.extras,
+      off_terrain: await offTerrainExtra(route.coordinates, route.extras) }
   } catch (err) {
     console.error('An error occurred: ' + err)
     status(window.__('Error building route'), 'error')

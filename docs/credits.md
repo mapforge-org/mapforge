@@ -43,7 +43,6 @@ Mapforge changed some of these files. It converted the Pinhead and Font Awesome 
 | [maplibre-contour](https://github.com/onthegomap/maplibre-contour) | contour lines | BSD-3-Clause |
 | [Turf.js](https://turfjs.org/) | geometry in the browser | MIT |
 | [togeojson](https://github.com/placemark/togeojson) | KML and GPX import | BSD-2-Clause |
-| [openrouteservice-js](https://github.com/GIScience/openrouteservice-js) | routing requests | Apache 2.0 |
 | [Chart.js](https://www.chartjs.org/) | elevation chart | MIT |
 | [emoji-mart](https://github.com/missive/emoji-mart) | symbol picker | MIT |
 | [EasyMDE](https://github.com/Ionaru/easy-markdown-editor) | text editor | MIT |

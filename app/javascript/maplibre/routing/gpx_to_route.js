@@ -4,14 +4,12 @@ import { length } from "@turf/length"
 import { simplify } from "@turf/simplify"
 import { sendMessage } from 'channels/map_channel'
 import * as functions from 'helpers/functions'
-import { decodePolyline } from 'helpers/polyline'
 import { status } from 'helpers/status'
 import { showFeatureDetails } from 'maplibre/feature/details'
 import { upsert } from 'maplibre/layers/layers'
-import { ORS_ELEVATION_IN_ROUTE, ORS_EXTRA_INFO, orsProfiles } from 'maplibre/routing/openrouteservice'
+import { orsProfiles, snapAndRoute } from 'maplibre/routing/openrouteservice'
 import { defaults, routeColor } from 'maplibre/styles/defaults'
 import { addUndoState } from 'maplibre/undo'
-import Openrouteservice from 'openrouteservice-js'
 
 // Convert imported GPX track (plain LineString) to routed track with route metadata.
 // Creates a new feature alongside the original so user can compare.
@@ -110,90 +108,49 @@ export async function convertToRoute(originalFeature, profile) {
   status(window.__('Converting track to %{profile} route...').replace('%{profile}', profile))
 
   try {
-    // Extract waypoints
-    const coordinates = originalFeature.geometry.coordinates
-    let waypoints = extractWaypoints(coordinates, 35)
-
-    // Check if we need segmented routing (ORS limit is ~50 waypoints)
-    if (waypoints.length > 50) {
-      console.log(`Track has ${waypoints.length} waypoints, using segmented routing`)
-      return await convertToRouteSegmented(originalFeature, profile, waypoints)
-    }
-
-    // Snap waypoints to road network
-    const Snap = new Openrouteservice.Snap({
-      api_key: window.gon.map_keys.openrouteservice,
-      host: 'https://api.heigit.org/openrouteservice'
-    })
+    const segments = splitWaypoints(extractWaypoints(originalFeature.geometry.coordinates, 35))
     const orsProfile = orsProfiles[profile]?.profile || profile
+    const coordinates = []
+    const waypoints = []
+    let extras = null
+    let duration = 0
 
-    status(window.__('Snapping waypoints to road network...'))
-    const snapResponse = await Snap.calculate({
-      locations: waypoints,
-      radius: 300,
-      profile: orsProfile,
-      format: 'json'
-    })
+    for (const [index, segment] of segments.entries()) {
+      if (segments.length > 1) {
+        status(window.__('Routing segment %{index}/%{total}...')
+          .replace('%{index}', index + 1).replace('%{total}', segments.length))
+      }
+      // Rate limiting: wait 1 second between segments
+      if (index > 0) { await functions.sleep(1000) }
 
-    const snappedWaypoints = snapResponse.locations.map(item => item.location)
+      // Weightings (green, quiet) are left out, because they trigger the 150km route length limit of ORS
+      const route = await snapAndRoute(segment, orsProfile)
+      duration += route.duration
 
-    // Check for off-road tracks: if snap moved points significantly, warn user
-    const maxSnapDistance = Math.max(...snapResponse.locations.map((loc, idx) => {
-      const original = waypoints[idx]
-      const snapped = loc.location
-      const dx = snapped[0] - original[0]
-      const dy = snapped[1] - original[1]
-      return Math.sqrt(dx * dx + dy * dy) * 111 // rough conversion to km
-    }))
-
-    if (maxSnapDistance > 0.5) {
-      console.warn(`Some waypoints snapped ${maxSnapDistance.toFixed(2)}km away - may be off-road`)
+      if (index === 0) {
+        extras = route.extras
+      } else {
+        // The first point repeats the last one of the previous segment
+        const offset = coordinates.length - 1
+        coordinates.pop()
+        waypoints.pop()
+        for (const [key, extra] of Object.entries(route.extras || {})) {
+          extras?.[key]?.values?.push(
+            ...(extra.values || []).map(([start, end, value]) => [start + offset, end + offset, value]))
+        }
+      }
+      coordinates.push(...route.coordinates)
+      waypoints.push(...route.waypoints)
     }
 
-    // Route via ORS Directions API
-    // Note: weightings (steepness_difficulty, green, quiet) are intentionally omitted
-    // because they trigger ORS's 150km route length limit
-    status(window.__('Calculating route...'))
-    const orsDirections = new Openrouteservice.Directions({
-      api_key: window.gon.map_keys.openrouteservice,
-      host: 'https://api.heigit.org/openrouteservice'
-    })
-
-    const routeOptions = {
-      coordinates: snappedWaypoints,
-      extra_info: ORS_EXTRA_INFO,
-      elevation: ORS_ELEVATION_IN_ROUTE,
-      instructions: false,
-      profile: orsProfile
-    }
-
-    const routeResponse = await orsDirections.calculate(routeOptions)
-    const routeCoordinates = decodePolyline(routeResponse.routes[0].geometry, ORS_ELEVATION_IN_ROUTE)
-
-    // Compare lengths to warn about significant differences
-    const originalLength = length(lineString(functions.removeElevation(coordinates)))
-    const routedLength = length(lineString(functions.removeElevation(routeCoordinates)))
-    const lengthDiff = Math.abs(originalLength - routedLength) / originalLength
-
-    if (lengthDiff > 0.3) {
-      console.warn(`Route length differs by ${(lengthDiff * 100).toFixed(0)}% from original (${originalLength.toFixed(1)}km -> ${routedLength.toFixed(1)}km)`)
-      status(window.__('Route differs significantly from original track (%{original}km -> %{routed}km)')
-        .replace('%{original}', originalLength.toFixed(1)).replace('%{routed}', routedLength.toFixed(1)), 'warning')
-    }
-
-    // Create new routed feature with default route styling
-    const trackColor = routeColor(profile)
     const newFeature = {
       type: 'Feature',
       id: functions.featureId(),
-      geometry: {
-        type: 'LineString',
-        coordinates: routeCoordinates
-      },
+      geometry: { type: 'LineString', coordinates },
       properties: {
         ...originalFeature.properties,
         // Route-specific styling
-        'stroke': trackColor,
+        'stroke': routeColor(profile),
         'stroke-opacity': 0.65,
         'stroke-width': defaults.routeWidth,
         'stroke-dasharray': true,
@@ -201,15 +158,7 @@ export async function convertToRoute(originalFeature, profile) {
         'fill-extrusion-height': 8,
         'fill-extrusion-base': 3,
         'fill-extrusion-width': 1.5,
-        // Route metadata
-        route: {
-          provider: 'ors',
-          profile: profile,
-          waypoints: snappedWaypoints,
-          extras: routeResponse.routes[0].extras,
-          // estimated travel time in seconds
-          duration: Math.round(routeResponse.routes[0].summary.duration || 0)
-        }
+        route: { provider: 'ors', profile, waypoints, extras, duration: Math.round(duration) }
       }
     }
 
@@ -223,155 +172,24 @@ export async function convertToRoute(originalFeature, profile) {
     upsert(newFeature)
     sendMessage('new_feature', newFeature)
 
+    const routedLength = length(lineString(functions.removeElevation(coordinates)))
     status(window.__('Route created successfully (%{length}km, %{count} waypoints)')
-      .replace('%{length}', routedLength.toFixed(1)).replace('%{count}', snappedWaypoints.length))
+      .replace('%{length}', routedLength.toFixed(1)).replace('%{count}', waypoints.length))
 
     // Show the new routed feature details
     showFeatureDetails(newFeature)
-
   } catch (err) {
     console.error('Error converting track to route:', err)
     status(window.__('Error converting track: %{message}').replace('%{message}', err.message || err), 'error')
   }
 }
 
-/**
- * Convert a long track to a routed track using segmented routing.
- * Splits waypoints into batches, routes each segment, then merges.
- *
- * @param {Object} originalFeature - The imported GPX track feature
- * @param {string} profile - Routing profile
- * @param {Array} waypoints - Pre-extracted waypoints array
- */
-async function convertToRouteSegmented(originalFeature, profile, waypoints) {
-  const SEGMENT_SIZE = 49 // ORS limit is ~50
+// ORS takes about 50 waypoints per request. The segments overlap by one point.
+function splitWaypoints (waypoints) {
+  const SEGMENT_SIZE = 50
   const segments = []
-
-  // Split into segments with 1-point overlap
-  for (let i = 0; i < waypoints.length; i += SEGMENT_SIZE - 1) {
+  for (let i = 0; i < waypoints.length - 1; i += SEGMENT_SIZE - 1) {
     segments.push(waypoints.slice(i, i + SEGMENT_SIZE))
   }
-
-  console.log(`Routing ${segments.length} segments...`)
-
-  const Snap = new Openrouteservice.Snap({
-    api_key: window.gon.map_keys.openrouteservice,
-    host: 'https://api.heigit.org/openrouteservice'
-  })
-  const orsDirections = new Openrouteservice.Directions({
-    api_key: window.gon.map_keys.openrouteservice,
-    host: 'https://api.heigit.org/openrouteservice'
-  })
-  const orsProfile = orsProfiles[profile]?.profile || profile
-
-  const allCoordinates = []
-  let allExtras = null
-  let duration = 0
-
-  for (const [index, segment] of segments.entries()) {
-    status(window.__('Routing segment %{index}/%{total}...')
-      .replace('%{index}', index + 1).replace('%{total}', segments.length))
-
-    // Snap
-    const snapResponse = await Snap.calculate({
-      locations: segment,
-      radius: 300,
-      profile: orsProfile,
-      format: 'json'
-    })
-    const snappedSegment = snapResponse.locations.map(item => item.location)
-
-    // Route (weightings omitted to avoid 150km limit)
-    const routeOptions = {
-      coordinates: snappedSegment,
-      extra_info: ORS_EXTRA_INFO,
-      elevation: ORS_ELEVATION_IN_ROUTE,
-      instructions: false,
-      profile: orsProfile
-    }
-
-    const routeResponse = await orsDirections.calculate(routeOptions)
-    const segmentCoords = decodePolyline(routeResponse.routes[0].geometry, ORS_ELEVATION_IN_ROUTE)
-    duration += routeResponse.routes[0].summary.duration || 0
-
-    // Merge coordinates (skip first point of subsequent segments to avoid duplicates)
-    if (index === 0) {
-      allCoordinates.push(...segmentCoords)
-      allExtras = routeResponse.routes[0].extras
-    } else {
-      allCoordinates.push(...segmentCoords.slice(1))
-      // Merge extras: shift indices and append
-      const offset = allCoordinates.length - segmentCoords.length + 1
-      for (const [key, extra] of Object.entries(routeResponse.routes[0].extras || {})) {
-        if (allExtras[key]?.values && extra.values) {
-          const shiftedValues = extra.values.map(([start, end, value]) => [start + offset, end + offset, value])
-          allExtras[key].values.push(...shiftedValues)
-        }
-      }
-    }
-
-    // Rate limiting: wait 1 second between requests
-    if (index < segments.length - 1) {
-      await functions.sleep(1000)
-    }
-  }
-
-  const finalCoordinates = allCoordinates
-
-  // Reconstruct snapped waypoints from segment boundaries
-  const finalWaypoints = []
-  let coordIndex = 0
-  for (const segment of segments) {
-    if (finalWaypoints.length === 0) {
-      finalWaypoints.push(finalCoordinates[0])
-    }
-    coordIndex += segment.length - 1
-    if (coordIndex < finalCoordinates.length) {
-      finalWaypoints.push(functions.removeElevation([finalCoordinates[coordIndex]])[0])
-    }
-  }
-  finalWaypoints.push(functions.removeElevation([finalCoordinates[finalCoordinates.length - 1]])[0])
-
-  // Create new routed feature
-  const trackColor = routeColor(profile)
-  const routedLength = length(lineString(functions.removeElevation(finalCoordinates)))
-
-  const newFeature = {
-    type: 'Feature',
-    id: functions.featureId(),
-    geometry: {
-      type: 'LineString',
-      coordinates: finalCoordinates
-    },
-    properties: {
-      ...originalFeature.properties,
-      'stroke': trackColor,
-      'stroke-opacity': 0.65,
-      'stroke-width': defaults.routeWidth,
-      'stroke-dasharray': true,
-      'show-km-markers': true,
-      'fill-extrusion-height': 8,
-      'fill-extrusion-base': 3,
-      'fill-extrusion-width': 1.5,
-      route: {
-        provider: 'ors',
-        profile: profile,
-        waypoints: finalWaypoints,
-        extras: allExtras,
-        duration: Math.round(duration)
-      }
-    }
-  }
-
-  if (originalFeature.properties?.title) {
-    newFeature.properties.title = originalFeature.properties.title + ' (routed)'
-  }
-
-  addUndoState('Route created from GPX', newFeature)
-  upsert(newFeature)
-  sendMessage('new_feature', newFeature)
-
-  status(window.__('Route created successfully (%{length}km, %{count} segments)')
-    .replace('%{length}', routedLength.toFixed(1)).replace('%{count}', segments.length))
-  showFeatureDetails(newFeature)
+  return segments
 }

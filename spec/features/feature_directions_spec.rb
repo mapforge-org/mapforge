@@ -182,6 +182,39 @@ describe "Feature directions" do
       # Verify original feature still exists
       expect(Feature.find(gpx_feature.id)).to be_present
     end
+
+    context "with more waypoints than one request can take" do
+      # 40 corners, 15 to 20km apart, so the gap fill adds one waypoint on every edge
+      let(:gpx_feature) do
+        create(:feature, :line_string, title: "Long GPX Track",
+          coordinates: Array.new(40) { |i| [ 11.041 + i * 0.2, i.even? ? 49.481 : 49.581 ] })
+      end
+
+      before do
+        # The bike profile, because the foot profile has a snap stub and the first matching stub wins
+        stub_fixture(:post, %r{api\.heigit\.org/openrouteservice/v2/directions/cycling-regular}, "ors_foot.json")
+        CapybaraMock.stub_request(:post, %r{api\.heigit\.org/openrouteservice/v2/snap/cycling-regular}).to_return do |body:, **|
+          locations = JSON.parse(body)["locations"].map { |location| { location: } }
+          [ 200, { "Access-Control-Allow-Origin" => "*", "Content-Type" => "application/json" }, { locations: }.to_json ]
+        end
+      end
+
+      it "joins the segments without a repeated point" do
+        find("#edit-button-advanced").click
+        find("#convert-to-route-header").click
+        find("[data-convert-profile='bike']").click
+        wait_for { Feature.count }.to eq(2)
+
+        routed_feature = Feature.order(created_at: :desc).first
+        route = routed_feature.properties["route"]
+        expect(route["waypoints"].size).to eq(79)
+        expect(route["waypoints"].uniq.size).to eq(79)
+        # The fixture route has 65 points and its extras end at 59, so the second segment starts at 64
+        expect(routed_feature.geometry["coordinates"].size).to eq(129)
+        expect(route["extras"]["surface"]["values"])
+          .to eq([ [ 0, 30, 1 ], [ 30, 59, 2 ], [ 64, 94, 1 ], [ 94, 123, 2 ] ])
+      end
+    end
   end
 
   context "edit existing routed feature" do

@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:57+0100\n"
-"PO-Revision-Date: 2026-12-12 13:57+0100\n"
+"POT-Creation-Date: 2026-12-27 13:09+0100\n"
+"PO-Revision-Date: 2026-12-27 13:09+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: ../app/views/maps/_map_card.haml:47
+#: ../app/views/maps/_map_card.haml:49
 msgid "%{count} feature"
 msgid_plural "%{count} features"
 msgstr[0] ""
@@ -34,7 +34,7 @@ msgstr[1] ""
 msgid "%{count} points"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:45
+#: ../app/views/maps/_map_card.haml:47
 msgid "%{count} view"
 msgid_plural "%{count} views"
 msgstr[0] ""
@@ -116,7 +116,7 @@ msgstr ""
 msgid "Add layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:422
+#: ../app/javascript/maplibre/controls/shared.js:375
 msgid "Add new features to this layer"
 msgstr ""
 
@@ -156,7 +156,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: ../app/controllers/maps_controller.rb:158
+#: ../app/controllers/maps_controller.rb:161
 msgid "Allow courses for Mapforge in your Garmin Connect account"
 msgstr ""
 
@@ -276,7 +276,7 @@ msgstr ""
 msgid "Browse maps by user %{email}"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:148
+#: ../app/views/frontpage/index.haml:147
 msgid "Built with"
 msgstr ""
 
@@ -284,20 +284,16 @@ msgstr ""
 msgid "Buy me a coffee"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/buttons/lines.js:116
+#: ../app/javascript/maplibre/controls/buttons/lines.js:40
 msgid "Calculate a bike route (b)"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/buttons/lines.js:94
+#: ../app/javascript/maplibre/controls/buttons/lines.js:41
 msgid "Calculate a car route (r)"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/buttons/lines.js:136
+#: ../app/javascript/maplibre/controls/buttons/lines.js:39
 msgid "Calculate a walking route (w)"
-msgstr ""
-
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:156
-msgid "Calculating route..."
 msgstr ""
 
 #: ../app/javascript/maplibre/undo.js:175
@@ -392,7 +388,7 @@ msgstr ""
 msgid "Connect Garmin Connect to send tracks to your device"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:142
+#: ../app/javascript/maplibre/controls/shared.js:105
 msgid "Connection error"
 msgstr ""
 
@@ -420,7 +416,7 @@ msgstr ""
 msgid "Convert to route and edit JSON"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:110
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:108
 msgid "Converting track to %{profile} route..."
 msgstr ""
 
@@ -448,7 +444,7 @@ msgstr ""
 msgid "Copy link to clipboard"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:51
+#: ../app/views/maps/_map_card.haml:53
 msgid "Copy map"
 msgstr ""
 
@@ -460,7 +456,7 @@ msgstr ""
 msgid "Could not read the file: %{error}"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:167
+#: ../app/views/frontpage/index.haml:166
 msgid "Create a new map"
 msgstr ""
 
@@ -520,7 +516,7 @@ msgstr ""
 msgid "Delete feature"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:53
+#: ../app/views/maps/_map_card.haml:55
 msgid "Delete map"
 msgstr ""
 
@@ -588,11 +584,11 @@ msgstr ""
 msgid "Do nothing"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:53
+#: ../app/views/maps/_map_card.haml:55
 msgid "Do you really want to delete this map?"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:51
+#: ../app/views/maps/_map_card.haml:53
 msgid "Do you want to copy this map?"
 msgstr ""
 
@@ -660,11 +656,11 @@ msgstr ""
 msgid "Draw and style"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/buttons/lines.js:72
+#: ../app/javascript/maplibre/controls/buttons/lines.js:37
 msgid "Draw freehand (f)"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/buttons/lines.js:58
+#: ../app/javascript/maplibre/controls/buttons/lines.js:36
 msgid "Draw line (l)"
 msgstr ""
 
@@ -744,11 +740,11 @@ msgstr ""
 msgid "Enter name / Search queries"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/openrouteservice.js:413
+#: ../app/javascript/maplibre/routing/openrouteservice.js:402
 msgid "Error building route"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:234
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:183
 msgid "Error converting track: %{message}"
 msgstr ""
 
@@ -792,7 +788,7 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:16
+#: ../app/views/maps/_map_card.haml:18
 msgid "Featured in gallery"
 msgstr ""
 
@@ -924,7 +920,7 @@ msgstr ""
 msgid "Height:"
 msgstr ""
 
-#: ../app/views/maps/modals/_layers.haml:149 ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:409
+#: ../app/views/maps/modals/_layers.haml:149 ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:362
 msgid "Hide layer"
 msgstr ""
 
@@ -1040,7 +1036,7 @@ msgstr ""
 msgid "Layer deleted"
 msgstr ""
 
-#: ../app/javascript/controllers/map/layers_controller.js:204 ../app/javascript/maplibre/controls/shared.js:367 ../app/javascript/maplibre/layers/layers.js:336
+#: ../app/javascript/controllers/map/layers_controller.js:204 ../app/javascript/maplibre/controls/shared.js:320 ../app/javascript/maplibre/layers/layers.js:336
 msgid "Layer elements"
 msgstr ""
 
@@ -1124,7 +1120,7 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:605
+#: ../app/javascript/maplibre/controls/shared.js:558
 msgid "Location (https only)"
 msgstr ""
 
@@ -1144,7 +1140,7 @@ msgstr ""
 msgid "Map"
 msgstr ""
 
-#: ../app/views/frontpage/_featured_maps.haml:11 ../app/views/maps/_map.haml:12 ../app/views/maps/_map.haml:17 ../app/views/maps/_map_card.haml:8
+#: ../app/views/frontpage/_featured_maps.haml:11 ../app/views/maps/_map.haml:12 ../app/views/maps/_map.haml:17 ../app/views/maps/_map_card.haml:10
 msgid "Map '%{name}'"
 msgstr ""
 
@@ -1160,7 +1156,7 @@ msgstr ""
 msgid "Map export"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:109
+#: ../app/javascript/maplibre/controls/shared.js:85
 msgid "Map layers"
 msgstr ""
 
@@ -1284,11 +1280,11 @@ msgstr ""
 msgid "No compass data, allow motion sensors in the browser settings"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:470
+#: ../app/javascript/maplibre/controls/shared.js:423
 msgid "No elements in this layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/openrouteservice.js:81
+#: ../app/javascript/maplibre/routing/openrouteservice.js:113
 msgid "No route found"
 msgstr ""
 
@@ -1312,7 +1308,7 @@ msgstr ""
 msgid "One link to view, one to edit"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:101
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:99
 msgid "Only LineString tracks can be converted to routes"
 msgstr ""
 
@@ -1324,7 +1320,7 @@ msgstr ""
 msgid "Open Source"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:38 ../app/views/maps/modals/_feature.haml:84 ../app/javascript/controllers/feature/modal_controller.js:444 ../app/javascript/maplibre/controls/shared.js:256
+#: ../app/views/maps/_map_card.haml:40 ../app/views/maps/modals/_feature.haml:84 ../app/javascript/controllers/feature/modal_controller.js:444 ../app/javascript/maplibre/controls/shared.js:209
 msgid "Open course in Garmin Connect"
 msgstr ""
 
@@ -1332,7 +1328,7 @@ msgstr ""
 msgid "Open link"
 msgstr ""
 
-#: ../app/views/maps/_map.haml:10 ../app/views/maps/_map_card.haml:6
+#: ../app/views/maps/_map.haml:10 ../app/views/maps/_map_card.haml:8
 msgid "Open map '%{name}'"
 msgstr ""
 
@@ -1508,7 +1504,7 @@ msgstr ""
 msgid "Read about the latest changes and improvements on Mapforge."
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:164
+#: ../app/views/frontpage/index.haml:163
 msgid "Ready for your next map?"
 msgstr ""
 
@@ -1540,7 +1536,7 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/buttons/undo.js:25
+#: ../app/javascript/maplibre/controls/buttons/undo.js:15
 msgid "Redo last change"
 msgstr ""
 
@@ -1592,19 +1588,11 @@ msgstr ""
 msgid "Route created from GPX"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:374
-msgid "Route created successfully (%{length}km, %{count} segments)"
-msgstr ""
-
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:226
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:176
 msgid "Route created successfully (%{length}km, %{count} waypoints)"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:180
-msgid "Route differs significantly from original track (%{original}km -> %{routed}km)"
-msgstr ""
-
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:272
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:120
 msgid "Routing segment %{index}/%{total}..."
 msgstr ""
 
@@ -1676,7 +1664,7 @@ msgstr ""
 msgid "Send to Garmin Connect"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:36 ../app/javascript/controllers/feature/modal_controller.js:439
+#: ../app/views/maps/_map_card.haml:38 ../app/javascript/controllers/feature/modal_controller.js:439
 msgid "Sent to Garmin Connect"
 msgstr ""
 
@@ -1701,7 +1689,7 @@ msgstr ""
 msgid "Share edit link"
 msgstr ""
 
-#: ../app/javascript/maplibre/controls/shared.js:74
+#: ../app/javascript/maplibre/controls/shared.js:62
 msgid "Share map"
 msgstr ""
 
@@ -1713,7 +1701,7 @@ msgstr ""
 msgid "Share view link"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:31
+#: ../app/views/maps/_map_card.haml:33
 msgid "Shared with:"
 msgstr ""
 
@@ -1729,7 +1717,7 @@ msgstr ""
 msgid "Show in public gallery"
 msgstr ""
 
-#: ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:405
+#: ../app/javascript/controllers/map/layers_controller.js:266 ../app/javascript/maplibre/controls/shared.js:358
 msgid "Show layer"
 msgstr ""
 
@@ -1775,10 +1763,6 @@ msgstr ""
 
 #: ../app/javascript/maplibre/layers/geojson/route_extras.js:62
 msgid "Slight uphill (1-3%)"
-msgstr ""
-
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:130
-msgid "Snapping waypoints to road network..."
 msgstr ""
 
 #: ../app/views/maps/_list_filter.haml:16
@@ -1949,7 +1933,7 @@ msgstr ""
 msgid "This map needs WebGL2"
 msgstr ""
 
-#: ../app/javascript/maplibre/routing/gpx_to_route.js:106
+#: ../app/javascript/maplibre/routing/gpx_to_route.js:104
 msgid "This track is already a routed track"
 msgstr ""
 
@@ -1973,7 +1957,7 @@ msgstr ""
 msgid "Topic maps"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:38
+#: ../app/views/maps/_map_card.haml:40
 msgid "Track %{number}"
 msgstr ""
 
@@ -2005,7 +1989,7 @@ msgstr ""
 msgid "Tracking with µlogger"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:164
+#: ../app/views/frontpage/index.haml:163
 msgid "Try it without an account"
 msgstr ""
 
@@ -2061,7 +2045,7 @@ msgstr ""
 msgid "Update course in Garmin Connect"
 msgstr ""
 
-#: ../app/views/maps/_map_card.haml:50
+#: ../app/views/maps/_map_card.haml:52
 msgid "Updated %{time} ago"
 msgstr ""
 
@@ -2281,7 +2265,7 @@ msgstr ""
 msgid "create"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:149
+#: ../app/views/frontpage/index.haml:148
 msgid "data"
 msgstr ""
 
@@ -2349,7 +2333,7 @@ msgstr ""
 msgid "launderette|laundromat"
 msgstr ""
 
-#: ../app/views/frontpage/index.haml:149
+#: ../app/views/frontpage/index.haml:148
 msgid "license"
 msgstr ""
 

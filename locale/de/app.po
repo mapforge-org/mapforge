@@ -227,9 +227,6 @@ msgstr "Autoroute berechnen (r)"
 msgid "Calculate a walking route (w)"
 msgstr "Fußweg berechnen (w)"
 
-msgid "Calculating route..."
-msgstr "Route wird berechnet..."
-
 msgid "Cannot delete the last layer"
 msgstr "Die letzte Ebene kann nicht gelöscht werden"
 
@@ -1199,14 +1196,8 @@ msgstr "Drehung"
 msgid "Route created from GPX"
 msgstr "Route aus GPX erstellt"
 
-msgid "Route created successfully (%{length}km, %{count} segments)"
-msgstr "Route erfolgreich erstellt (%{length} km, %{count} Abschnitte)"
-
 msgid "Route created successfully (%{length}km, %{count} waypoints)"
 msgstr "Route erfolgreich erstellt (%{length} km, %{count} Wegpunkte)"
-
-msgid "Route differs significantly from original track (%{original}km -> %{routed}km)"
-msgstr "Route weicht deutlich vom ursprünglichen Track ab (%{original} km -> %{routed} km)"
 
 msgid "Routing segment %{index}/%{total}..."
 msgstr "Abschnitt %{index}/%{total} wird berechnet..."
@@ -1337,9 +1328,6 @@ msgstr "Geringes Gefälle (1-3 %)"
 
 msgid "Slight uphill (1-3%)"
 msgstr "Geringe Steigung (1-3 %)"
-
-msgid "Snapping waypoints to road network..."
-msgstr "Wegpunkte werden auf das Straßennetz gesetzt..."
 
 msgid "Sort"
 msgstr "Sortieren"
