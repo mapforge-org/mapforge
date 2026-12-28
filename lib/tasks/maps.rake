@@ -1,6 +1,7 @@
 namespace :maps do
   desc "Take preview screenshots of updated maps"
   task screenshots: :environment do |_, args|
+    $stdout.sync = true
     base_url = ENV.fetch("MAPFORGE_HOST", "http://localhost:3000") + "/m/"
 
     # Verify MAPFORGE_HOST is reachable before processing maps
@@ -25,16 +26,15 @@ namespace :maps do
       end
       puts "Updating map (#{map.public_id}, #{map.name}) updated #{map.updated_at.getlocal}, last screenshot from #{last_update&.getlocal || "n/a"}"
 
+      # Use private id, because map might be private. It allows editing, so never log it.
+      private_id = ERB::Util.url_encode(map.private_id)
+
       begin
         page = browser.create_page
         page.set_viewport(width: 800, height: 600)
-        # Use private id, because map might be private
-        map_url = base_url + ERB::Util.url_encode(map.private_id) + "?static=true&viewcount=false"
-
-        puts "Loading #{map_url}"
-        page.go_to(map_url)
+        page.go_to("#{base_url}#{private_id}?static=true&viewcount=false")
         unless (200...400).cover?(page.network.status)
-          puts "Failed to capture: #{map_url}, Status Code: #{page.network.status}"
+          puts "Failed to capture: #{map.public_id}, Status Code: #{page.network.status}"
           next
         end
         page.network.wait_idle(timeout: 30)
@@ -54,7 +54,8 @@ namespace :maps do
         File.utime(map.updated_at.to_time, map.updated_at.to_time, map.screenshot_file)
         puts "Map preview stored at: #{map.screenshot_file}"
       rescue => e
-        puts "Error creating map screenshot: #{e}, #{e.message}"
+        # Ferrum puts the URL into its error messages
+        puts "Error creating map screenshot: #{e.class}, #{e.message.gsub(private_id, map.public_id)}"
       ensure
         page&.close
       end
