@@ -41,7 +41,7 @@ pin "maplibre-contour", preload: "map" # @0.2.0
 # Elevation chart
 # jspm splits this package into two files, and depfu adds only the first one. bin/vendor-chartjs
 # replaces it with a one-file build, .github/workflows/chartjs.yml runs that on depfu branches.
-pin "chart.js", to: "chart.js.js", preload: false # @4.6.3
+pin "chart.js", to: "chart.js.js", preload: false # @4.6.4
 
 # render markdown
 pin "marked", preload: "map" # @18.4.4
