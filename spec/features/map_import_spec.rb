@@ -192,6 +192,10 @@ describe "Map import" do
         </trkseg>
         <trkseg/>
         <trkseg>
+          <trkpt lon="1" lat="1"><ele>80</ele></trkpt>
+          <trkpt lon="1" lat="1"><ele>100</ele></trkpt>
+        </trkseg>
+        <trkseg>
           <trkpt lon="70" lat="0"><ele>500</ele></trkpt>
           <trkpt lon="70.001" lat="0"><ele>490</ele></trkpt>
         </trkseg>

@@ -127,6 +127,7 @@ export function trackProfile (feature) {
 
 function lineProfile (coords, extras) {
   const dists = computeCumulativeDistances(coords)
+  if (!dists.at(-1)) return null
   const segments = coords.length - 1
   const eles = elevationsOf(coords, dists)
   const grades = eles ? smoothedGrades(dists, eles) : null
@@ -146,6 +147,7 @@ function multiLineProfile (lines) {
   for (const line of lines) {
     if (line.length < 2) continue
     const part = lineProfile(line)
+    if (!part) continue
     if (coords.length) {
       coords.push(coords.at(-1))
       dists.push(total)
@@ -169,7 +171,7 @@ function multiLineProfile (lines) {
     lowest = Math.min(lowest, part.lowest)
     highest = Math.max(highest, part.highest)
   }
-  if (!total || lowest === Infinity) return null
+  if (lowest === Infinity) return null
   return { coords, dists, total, eles, grades, classes, gain, loss, lowest, highest }
 }
 
