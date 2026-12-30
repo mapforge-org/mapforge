@@ -181,6 +181,31 @@ describe "Map import" do
     expect(letter.properties).to include("marker-color" => "#ff766a", "marker-symbol" => "/icon-sets/pinhead/a.png")
   end
 
+  it "keeps the elevation of GPX segments separate across a gap" do
+    result = page.evaluate_async_script(<<~JS)
+      const done = arguments[0]
+      const xml = `<gpx version="1.1" creator="test"><trk>
+        <trkseg>
+          <trkpt lon="0" lat="0"><ele>0</ele></trkpt>
+          <trkpt lon="0.001" lat="0"/>
+          <trkpt lon="0.002" lat="0"><ele>20</ele></trkpt>
+        </trkseg>
+        <trkseg/>
+        <trkseg>
+          <trkpt lon="70" lat="0"><ele>500</ele></trkpt>
+          <trkpt lon="70.001" lat="0"><ele>490</ele></trkpt>
+        </trkseg>
+      </trk></gpx>`
+      Promise.all([import('maplibre/import/kml'), import('maplibre/feature/track_profile')])
+        .then(async ([{ importFile }, { trackProfile }]) => {
+          const { features } = await importFile('gpx', xml)
+          const profile = trackProfile(features[0])
+          done(profile && [profile.eles, Math.round(profile.total), profile.gain, profile.loss])
+        }).catch(error => done(String(error)))
+    JS
+    expect(result).to eq [ [ 0, 10, 20, nil, 500, 490 ], 334, 20, 10 ]
+  end
+
   it "import gpx" do
     page.driver.execute_script("document.querySelector('#fileInput').classList.remove('hidden')")
     attach_file("fileInput", Rails.root.join("spec", "fixtures", "files", "track.gpx"))

@@ -139,7 +139,7 @@ export async function showElevationChart (feature, profile) {
     afterDraw (chart) {
       if (chart._gpsChartIndex == null) return
       const element = chart.getDatasetMeta(0).data[chart._gpsChartIndex]
-      if (!element) return
+      if (!element || element.skip) return
       const { ctx, chartArea } = chart
       ctx.save()
       ctx.beginPath()
