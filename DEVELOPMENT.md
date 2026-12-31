@@ -220,19 +220,18 @@ To build the Android app yourself using
 [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap):
 
 ```bash
-npm install -D @bubblewrap/cli
 # init is only needed on the first run
 cd android
-npx bubblewrap init --manifest=http://localhost:3000/manifest.json
-npx bubblewrap build
+npx @bubblewrap/cli init --manifest=http://localhost:3000/manifest.json
+npx @bubblewrap/cli build
 ```
 
 For each new Play Store upload, update the version before you build. Use the release name from the GitHub release as `versionName`. The `update` command adds one to the integer `versionCode`, which Play requires to increase with each upload.
 
 ```bash
 cd android
-npx bubblewrap update --appVersionName=v2026.10.01
-npx bubblewrap build
+npx @bubblewrap/cli update --appVersionName=v2026.10.01
+npx @bubblewrap/cli build
 ```
 
 To establish trust between the app and the website, host a file
@@ -251,7 +250,7 @@ Then add the fingerprint(s) to `assetlinks.json` using the
 [Digital Asset Links generator](https://developers.google.com/digital-asset-links/tools/generator) or:
 
 ```bash
-bubblewrap fingerprint add
+npx @bubblewrap/cli fingerprint add
 ```
 
 - Create a Playstore release: "Test and Release" -> "Production" -> "Create new release"
