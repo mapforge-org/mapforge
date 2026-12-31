@@ -78,6 +78,15 @@ describe "Feature details" do
     end
   end
 
+  context "mobile with a selected multi-segment line with elevation", :phone do
+    let(:feature) { create(:feature, :multi_line_string_with_elevation) }
+    let(:path) { map_path(id: map.public_id, f: feature.id) }
+
+    it "opens at modal-pull-middle for the elevation chart" do
+      expect(page).to have_css("#feature-details-modal.modal-pull-middle")
+    end
+  end
+
   context "click tolerance on a thin line" do
     # horizontal line, so a vertical offset is the perpendicular distance in pixels.
     # At zoom 5 the line renders 4px wide, and the click tolerance adds 8px on each side.
@@ -293,7 +302,7 @@ describe "Feature details" do
     end
 
     it "shows the point under the mouse" do
-      expect(page).to have_css("#elevation-here.idle", text: "Point at the profile or the route")
+      expect(page).to have_css("#elevation-here.idle", exact_text: "Point at the profile")
       find("#route-elevation-chart").hover
       expect(page).to have_css("#elevation-here:not(.idle)", text: "km")
     end
@@ -319,6 +328,7 @@ describe "Feature details" do
       }
 
       it "marks the hovered point of the track in the chart" do
+        expect(page).to have_css("#elevation-here.idle", text: "Point at the profile or the route")
         xy = viewport_xy_for_lat_lng(49.45, 11.08)
         hover_coord(xy[:x], xy[:y])
         # the details tab shows the position, the hover card stays hidden
@@ -334,6 +344,38 @@ describe "Feature details" do
 
         hover_coord(xy[:x] + 300, xy[:y] - 300)
         expect(page).to have_css("#elevation-here.idle")
+      end
+    end
+
+    context "with several line segments" do
+      let(:feature) { create(:feature, :multi_line_string_with_elevation) }
+
+      it "shows the gradient at the last point of a segment" do
+        expect(page).to have_css("#elevation-here.idle", exact_text: "Point at the profile")
+        x, y = page.evaluate_async_script(<<~JS)
+          const done = arguments[0]
+          import('chart.js').then(m => {
+            const canvas = document.getElementById('route-elevation-chart')
+            const { left, top } = canvas.getBoundingClientRect()
+            const point = m.Chart.getChart(canvas).getDatasetMeta(0).data[2]
+            done([left + point.x, top + point.y])
+          })
+        JS
+        hover_coord(x, y)
+        expect(page).to have_css("#elevation-here:not(.idle)", text: /350 m\s+\+3.3 %/)
+      end
+
+      it "marks the point of a tap on the map in the chart" do
+        find("#feature-details-modal .modal-close-button").click
+        page.execute_script(<<~JS)
+          Object.defineProperty(navigator, 'maxTouchPoints', { value: 1 })
+          const matchMedia = window.matchMedia.bind(window)
+          window.matchMedia = query => query === '(hover: hover)' ? { matches: false } : matchMedia(query)
+        JS
+        click_center_of_screen
+        expect(page).to have_css("#elevation-here.idle", text: "Tap the profile or the route")
+        click_center_of_screen
+        expect(page).to have_css("#elevation-here:not(.idle)", text: " m")
       end
     end
 

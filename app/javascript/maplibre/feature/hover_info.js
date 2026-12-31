@@ -48,12 +48,12 @@ function silhouette (profile, y) {
 }
 
 // a routed or imported track, not a drawn line. Elevation alone does not make a track.
-const isTrack = feature => hasKmMarkers(feature) ||
+export const isTrack = feature => hasKmMarkers(feature) ||
   (feature.geometry.type === 'LineString' && feature.geometry.coordinates.length > 1 && !!feature.properties.route)
 
 function lineCard (feature) {
   const title = featureTitle(feature)
-  // a MultiLineString has no single profile, its card shows the length only
+  // the card follows the cursor along a LineString only, the card of a MultiLineString shows the length
   const profile = isTrack(feature) && trackProfile(feature)
   const track = !!profile
   // a card with only the length tells too little

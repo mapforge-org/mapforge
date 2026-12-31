@@ -1,7 +1,7 @@
 import { distance } from "@turf/distance"
 import { point } from "@turf/helpers"
 import * as functions from 'helpers/functions'
-import { routeDot, trackPositionHtml } from 'maplibre/feature/hover_info'
+import { isTrack, routeDot, trackPositionHtml } from 'maplibre/feature/hover_info'
 import { GRADE_CLASSES, nearestIndex, surfaceColor } from 'maplibre/feature/track_profile'
 import { map } from 'maplibre/map'
 import { defaults } from 'maplibre/styles/defaults'
@@ -236,8 +236,10 @@ export async function showElevationChart (feature, profile) {
   signal.addEventListener('abort', () => chart.destroy())
   const here = document.getElementById('elevation-here')
   here.style.setProperty('--route-color', color)
+  // only a track follows the mouse on the map, see hover_info.js
+  const pointHint = isTrack(feature) ? window.__('Point at the profile or the route') : window.__('Point at the profile')
   here.querySelector('.here-hint').textContent = functions.touchOnly()
-    ? window.__('Tap the profile or the route') : window.__('Point at the profile or the route')
+    ? window.__('Tap the profile or the route') : pointHint
 
   // marks a track point in the chart and in the "here" line, null clears it. The map shows a dot
   // when the chart picked the point, a hover on the map track has its own dot.
@@ -246,7 +248,8 @@ export async function showElevationChart (feature, profile) {
   // line only for another text
   const position = here.querySelector('.hover-position')
   let active, shown
-  const select = (i, { dot = false, at = dists[i], segment = Math.min(i, coords.length - 2), elevation = eles[i] } = {}) => {
+  // The last point of a line has no segment after it, or only the gap to the next line
+  const select = (i, { dot = false, at = dists[i], segment = eles[i + 1] == null ? i - 1 : i, elevation = eles[i] } = {}) => {
     if (i !== active) {
       active = i
       chart.setActiveElements(i == null ? [] : [{ datasetIndex: 0, index: i }])

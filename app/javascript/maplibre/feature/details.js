@@ -25,7 +25,7 @@ function formatArea (m2) {
   return m2 < 100000 ? f.formatNumber(m2) + ' m²' : f.formatNumber(m2 / 1000000, 2) + ' km²'
 }
 
-const isLine = feature => ['LineString', 'MultiLineString'].includes(feature.geometry.type)
+export const isLine = feature => ['LineString', 'MultiLineString'].includes(feature.geometry.type)
 
 function pointMeta (lat, lng) {
   const coords = `${lat.toFixed(6)}, ${lng.toFixed(6)}`
@@ -193,12 +193,9 @@ function featureHasDescription (feature) {
   return !!p.description
 }
 
-// the elevation chart and the route extras need room, they show for a LineString only,
-// see showElevationChart and showExtrasTotals
-function featureHasBody (feature) {
-  if (featureHasDescription(feature)) return true
-  const { type, coordinates } = feature.geometry ?? {}
-  return type === 'LineString' && (coordinates.some(c => c.length === 3) || !!feature.properties?.route?.extras)
+// the elevation chart and the route extras need room, see showElevationChart and showExtrasTotals
+function featureHasBody (feature, profile) {
+  return featureHasDescription(feature) || !!(profile?.eles || profile?.classes || profile?.surfaces)
 }
 
 // the light background of the feature icon, in the feature color
@@ -208,6 +205,7 @@ export function symbolTint (feature) {
 }
 
 export function showFeatureDetails (feature) {
+  const profile = trackProfile(feature)
   const modal = document.querySelector('#feature-details-modal')
   // A new look at the open feature, after an undo or a click on it, keeps its tab and the sheet.
   // A click on the details tab clears the active tab first, see toggle_edit_feature.
@@ -226,7 +224,7 @@ export function showFeatureDetails (feature) {
   if (!keepTab) {
     dom.showElements('#feature-details-body')
     modal.classList.remove('modal-pull-min', 'modal-pull-down', 'modal-pull-middle', 'modal-pull-up', 'modal-pull-fade')
-    modal.classList.add(featureHasBody(feature) ? 'modal-pull-middle' : 'modal-pull-min')
+    modal.classList.add(featureHasBody(feature, profile) ? 'modal-pull-middle' : 'modal-pull-min')
     // without this, the details height depends on the tab you came from
     if (!modal.dataset.userSized) { modal.style.removeProperty('height') }
     // the sheet must appear at its class height, not slide down from the height of the
@@ -273,7 +271,6 @@ export function showFeatureDetails (feature) {
     showGarminState(feature)
   }
 
-  const profile = trackProfile(feature)
   showStats(feature, profile)
   document.querySelector('#feature-details-description').innerHTML = window.__('Loading description...')
   featureDescription(feature).then(desc => {

@@ -11,6 +11,7 @@ import {
   setHoveredFeature,
   stickyFeatureHighlight
 } from 'maplibre/feature'
+import { isLine } from 'maplibre/feature/details'
 import { moveHoverInfo, showHoverInfo } from 'maplibre/feature/hover_info'
 import { frontFeature, getFeature, layers } from 'maplibre/layers/layers'
 import { addGeoJSONSource, map, noValidate } from 'maplibre/map'
@@ -165,7 +166,7 @@ function selectFeatureOnClick (e) {
   // A phone has no hover: a tap on the selected track picks a point in its elevation chart, see
   // elevation.js. A second tap on the only feature there would select it again anyway.
   if (functions.touchOnly() && stickyFeatureHighlight && clickableStack.length === 1 && visualTop.id === highlightedFeatureId &&
-      visualTop.geometry?.type === 'LineString') {
+      isLine(visualTop)) {
     window.dispatchEvent(new CustomEvent('track-tap',
       { detail: { featureId: visualTop.id, lngLat: [e.lngLat.lng, e.lngLat.lat] } }))
     e.preventDefault()
