@@ -118,15 +118,17 @@ function elevationsOf (coords, dists) {
 
 // Distances, gradient classes, steepness and surfaces per segment of a LineString. The gradient comes from
 // the elevation of the track, or else from the steepness classes of openrouteservice.
+// A MultiLineString needs elevation, and has no steepness classes or surfaces.
 export function trackProfile (feature) {
   const { type, coordinates } = feature.geometry
   if (type === 'MultiLineString') return multiLineProfile(coordinates)
-  if (type !== 'LineString' || coordinates.length < 2) return null
+  if (type !== 'LineString') return null
   return lineProfile(coordinates, feature.properties.route?.extras)
 }
 
 function lineProfile (coords, extras) {
   const dists = computeCumulativeDistances(coords)
+  // no length, also for a line with less than two points
   if (!dists.at(-1)) return null
   const segments = coords.length - 1
   const eles = elevationsOf(coords, dists)
@@ -142,10 +144,9 @@ function lineProfile (coords, extras) {
 // GPX track segments can be far apart. Interpolate and smooth each line independently,
 // then put them on one distance axis with a null sample to break the chart at each gap.
 function multiLineProfile (lines) {
-  const coords = [], dists = [], eles = [], grades = [], classes = []
+  const coords = [], dists = [], eles = [], grades = []
   let total = 0, gain = 0, loss = 0, lowest = Infinity, highest = -Infinity
   for (const line of lines) {
-    if (line.length < 2) continue
     const part = lineProfile(line)
     if (!part) continue
     if (coords.length) {
@@ -153,16 +154,12 @@ function multiLineProfile (lines) {
       dists.push(total)
       eles.push(null)
       grades.push(null, null)
-      classes.push(-1, -1)
     }
     line.forEach((coord, i) => {
       coords.push(coord)
       dists.push(total + part.dists[i])
       eles.push(part.eles?.[i] ?? null)
-      if (i < line.length - 1) {
-        grades.push(part.grades?.[i] ?? null)
-        classes.push(part.classes?.[i] ?? -1)
-      }
+      if (i < line.length - 1) grades.push(part.grades?.[i] ?? null)
     })
     total += part.total
     if (!part.eles) continue
@@ -172,6 +169,7 @@ function multiLineProfile (lines) {
     highest = Math.max(highest, part.highest)
   }
   if (lowest === Infinity) return null
+  const classes = grades.map(g => g == null ? -1 : gradeClass(g))
   return { coords, dists, total, eles, grades, classes, gain, loss, lowest, highest }
 }
 
