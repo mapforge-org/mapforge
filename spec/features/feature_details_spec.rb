@@ -368,6 +368,34 @@ describe "Feature details" do
         expect(page).to have_css("#elevation-here:not(.idle)", text: /350 m\s+\+3.3 %/)
       end
 
+      it "clears the selected point while dragging across a segment without elevation" do
+        expect(page).to have_css("#elevation-here.idle")
+        selections = page.evaluate_async_script(<<~JS)
+          const done = arguments[0]
+          Object.defineProperty(navigator, 'maxTouchPoints', { value: 1 })
+          const matchMedia = window.matchMedia.bind(window)
+          window.matchMedia = query => query === '(hover: hover)' ? { matches: false } : matchMedia(query)
+          Promise.all([import('maplibre/feature/elevation'), import('maplibre/feature/track_profile')])
+            .then(async ([{ showElevationChart }, { trackProfile }]) => {
+              const coordinates = [[[0, 0, 0], [1, 0, 10]], [[2, 0], [3, 0]], [[4, 0, 20], [5, 0, 30]]]
+              const feature = { properties: {}, geometry: { type: 'MultiLineString', coordinates } }
+              const chart = await showElevationChart(feature, trackProfile(feature))
+              const canvas = chart.canvas
+              const rect = canvas.getBoundingClientRect()
+              const here = document.getElementById('elevation-here')
+              const drag = (type, fraction) => {
+                const { left, right, top, bottom } = chart.chartArea
+                const point = new Touch({ identifier: 1, target: canvas,
+                  clientX: rect.left + left + (right - left) * fraction, clientY: rect.top + (top + bottom) / 2 })
+                canvas.dispatchEvent(new TouchEvent(type, { touches: [point], cancelable: true, bubbles: true }))
+                return [here.classList.contains('idle'), chart.getActiveElements().length]
+              }
+              done([drag('touchstart', 0.05), drag('touchmove', 0.5), drag('touchmove', 0.95)])
+            }).catch(error => done(String(error)))
+        JS
+        expect(selections).to eq [ [ false, 1 ], [ true, 0 ], [ false, 1 ] ]
+      end
+
       it "marks the point of a tap on the map in the chart" do
         find("#feature-details-modal .modal-close-button").click
         page.execute_script(<<~JS)

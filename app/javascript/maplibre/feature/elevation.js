@@ -287,7 +287,7 @@ export async function showElevationChart (feature, profile) {
       event.stopPropagation()
       event.preventDefault()
       const i = indexAt(event)
-      if (i != null) select(i, { dot: true })
+      select(i ?? null, { dot: true })
     }
     canvas.addEventListener('touchstart', touchSelect, { signal, passive: false })
     canvas.addEventListener('touchmove', touchSelect, { signal, passive: false })
