@@ -287,7 +287,10 @@ export async function showElevationChart (feature, profile) {
       event.stopPropagation()
       event.preventDefault()
       const i = indexAt(event)
-      select(i ?? null, { dot: true })
+      const { left, top } = canvas.getBoundingClientRect()
+      const { clientX, clientY } = event.touches[0]
+      // a stretch without elevation clears the point, a finger that slides off the plot keeps it
+      if (i != null || chart.isPointInArea({ x: clientX - left, y: clientY - top })) select(i ?? null, { dot: true })
     }
     canvas.addEventListener('touchstart', touchSelect, { signal, passive: false })
     canvas.addEventListener('touchmove', touchSelect, { signal, passive: false })

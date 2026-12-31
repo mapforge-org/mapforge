@@ -269,6 +269,18 @@ describe "Feature details" do
       JS
     end
 
+    # a phone without a mouse, the chart binds its touch handlers when the details open
+    def reopen_on_touch_device
+      find("#feature-details-modal .modal-close-button").click
+      page.execute_script(<<~JS)
+        Object.defineProperty(navigator, 'maxTouchPoints', { value: 1 })
+        const matchMedia = window.matchMedia.bind(window)
+        window.matchMedia = query => query === '(hover: hover)' ? { matches: false } : matchMedia(query)
+      JS
+      click_center_of_screen
+      expect(page).to have_css("#elevation-here.idle", text: "Tap the profile or the route")
+    end
+
     before do
       click_center_of_screen
       expect(page).to have_css("#feature-details-modal")
@@ -397,16 +409,44 @@ describe "Feature details" do
       end
 
       it "marks the point of a tap on the map in the chart" do
-        find("#feature-details-modal .modal-close-button").click
-        page.execute_script(<<~JS)
-          Object.defineProperty(navigator, 'maxTouchPoints', { value: 1 })
-          const matchMedia = window.matchMedia.bind(window)
-          window.matchMedia = query => query === '(hover: hover)' ? { matches: false } : matchMedia(query)
-        JS
-        click_center_of_screen
-        expect(page).to have_css("#elevation-here.idle", text: "Tap the profile or the route")
+        reopen_on_touch_device
         click_center_of_screen
         expect(page).to have_css("#elevation-here:not(.idle)", text: " m")
+      end
+    end
+
+    context "with a segment without elevation" do
+      let(:feature) do
+        create(:feature, :multi_line_string_with_elevation, coordinates: [
+          [ [ 11.06, 49.46, 300 ], [ 11.07, 49.455, 320 ] ],
+          [ [ 11.07, 49.455 ], [ 11.08, 49.45 ], [ 11.09, 49.445 ] ],
+          [ [ 11.09, 49.445, 340 ], [ 11.095, 49.435, 290 ] ] ])
+      end
+
+      # y is the distance from the bottom of the plot, a negative one is below it
+      def touch_chart(type, index, y: 20)
+        page.evaluate_async_script(<<~JS)
+          const done = arguments[0]
+          import('chart.js').then(m => {
+            const target = document.getElementById('route-elevation-chart')
+            const { chartArea, scales, data } = m.Chart.getChart(target)
+            const { left, top } = target.getBoundingClientRect()
+            const touch = new Touch({ identifier: 1, target, clientY: top + chartArea.bottom - (#{y}),
+              clientX: left + scales.x.getPixelForValue(data.datasets[0].data[#{index}].x) })
+            target.dispatchEvent(new TouchEvent('#{type}', { touches: [touch], bubbles: true, cancelable: true }))
+            done()
+          })
+        JS
+      end
+
+      it "clears the point when the finger enters that segment, not when it leaves the plot" do
+        reopen_on_touch_device
+        touch_chart("touchstart", 1)
+        expect(page).to have_css("#elevation-here:not(.idle)", text: "320 m")
+        touch_chart("touchmove", 1, y: -8)
+        expect(page).to have_css("#elevation-here:not(.idle)", text: "320 m")
+        touch_chart("touchmove", 4)
+        expect(page).to have_css("#elevation-here.idle")
       end
     end
 
