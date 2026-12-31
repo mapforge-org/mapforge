@@ -7,6 +7,11 @@ describe "Map import" do
     find(".maplibregl-ctrl-layers").click
   end
 
+  def import(file)
+    page.driver.execute_script("document.querySelector('#fileInput').classList.remove('hidden')")
+    attach_file("fileInput", Rails.root.join("spec", "fixtures", "files", file))
+  end
+
   it "narrows the file picker per import entry" do
     click_button "Import"
     within("#import-dropdown") do
@@ -184,28 +189,12 @@ describe "Map import" do
   it "keeps the elevation of GPX segments separate across a gap" do
     result = page.evaluate_async_script(<<~JS)
       const done = arguments[0]
-      const xml = `<gpx version="1.1" creator="test"><trk>
-        <trkseg>
-          <trkpt lon="0" lat="0"><ele>0</ele></trkpt>
-          <trkpt lon="0.001" lat="0"/>
-          <trkpt lon="0.002" lat="0"><ele>20</ele></trkpt>
-        </trkseg>
-        <trkseg/>
-        <trkseg>
-          <trkpt lon="1" lat="1"><ele>80</ele></trkpt>
-          <trkpt lon="1" lat="1"><ele>100</ele></trkpt>
-        </trkseg>
-        <trkseg>
-          <trkpt lon="70" lat="0"><ele>500</ele></trkpt>
-          <trkpt lon="70.001" lat="0"><ele>490</ele></trkpt>
-        </trkseg>
-      </trk></gpx>`
-      Promise.all([import('maplibre/import/kml'), import('maplibre/feature/track_profile')])
-        .then(async ([{ importFile }, { trackProfile }]) => {
-          const { features } = await importFile('gpx', xml)
-          const profile = trackProfile(features[0])
-          done(profile && [profile.eles, Math.round(profile.total), profile.gain, profile.loss])
-        }).catch(error => done(String(error)))
+      const coordinates = [[[0, 0, 0], [0.001, 0], [0.002, 0, 20]], [],
+        [[1, 1, 80], [1, 1, 100]], [[70, 0, 500], [70.001, 0, 490]]]
+      import('maplibre/feature/track_profile').then(({ trackProfile }) => {
+        const profile = trackProfile({ geometry: { type: 'MultiLineString', coordinates }, properties: {} })
+        done([profile.eles, Math.round(profile.total), profile.gain, profile.loss])
+      }).catch(error => done(String(error)))
     JS
     expect(result).to eq [ [ 0, 10, 20, nil, 500, 490 ], 334, 20, 10 ]
   end
@@ -220,12 +209,15 @@ describe "Map import" do
       .to eq "Start of the track"
   end
 
-  context "with style attributes of other apps" do
-    def import(file)
-      page.driver.execute_script("document.querySelector('#fileInput').classList.remove('hidden')")
-      attach_file("fileInput", Rails.root.join("spec", "fixtures", "files", file))
-    end
+  it "imports a gpx track with several segments as one line with elevation" do
+    import("track_segments.gpx")
+    wait_for { map.reload.features.count }.to eq 1
+    expect(map.features.first.geometry).to include("type" => "MultiLineString", "coordinates" => [
+      [ [ 11.06, 49.46, 300 ], [ 11.07, 49.455, 320 ], [ 11.08, 49.45, 350 ] ],
+      [ [ 11.085, 49.445, 340 ], [ 11.09, 49.44, 310 ], [ 11.095, 49.435, 290 ] ] ])
+  end
 
+  context "with style attributes of other apps" do
     # Map#features memoizes the layer ids, which reload keeps
     def features = Map.find(map.id).features
     def props(title) = features.find { |f| (f.properties["title"] || f.properties["name"]) == title }.properties

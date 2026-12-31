@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Mapforge" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Two segments</name>
+    <trkseg>
+      <trkpt lat="49.46" lon="11.06"><ele>300</ele></trkpt>
+      <trkpt lat="49.455" lon="11.07"><ele>320</ele></trkpt>
+      <trkpt lat="49.45" lon="11.08"><ele>350</ele></trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="49.445" lon="11.085"><ele>340</ele></trkpt>
+      <trkpt lat="49.44" lon="11.09"><ele>310</ele></trkpt>
+      <trkpt lat="49.435" lon="11.095"><ele>290</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
