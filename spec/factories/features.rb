@@ -76,6 +76,16 @@ FactoryBot.define do
       end
     end
 
+    trait :multi_line_string_with_elevation do
+      line_string_with_elevation
+      geometry do
+        { "type" => "MultiLineString",
+         "coordinates" =>
+        [ [ [ 11.06, 49.46, 300 ], [ 11.07, 49.455, 320 ], [ 11.08, 49.45, 350 ] ],
+          [ [ 11.085, 49.445, 340 ], [ 11.09, 49.44, 310 ], [ 11.095, 49.435, 290 ] ] ] }
+      end
+    end
+
     trait :line_string_with_route_extras do
       line_string_with_elevation
       properties do

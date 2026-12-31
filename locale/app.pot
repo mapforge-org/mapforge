@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: app 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 13:09+0100\n"
-"PO-Revision-Date: 2026-12-27 13:09+0100\n"
+"POT-Creation-Date: 2026-12-31 13:44+0100\n"
+"PO-Revision-Date: 2026-12-31 13:44+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -1100,11 +1100,11 @@ msgstr ""
 msgid "Load for this area"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:646
+#: ../app/javascript/maplibre/map.js:648
 msgid "Loaded base map %{name}"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:278
+#: ../app/javascript/maplibre/feature/details.js:279
 msgid "Loading description..."
 msgstr ""
 
@@ -1200,7 +1200,7 @@ msgstr ""
 msgid "Max. 5MB"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:402
+#: ../app/javascript/maplibre/map.js:404
 msgid "Maximum zoom level %{zoom} reached"
 msgstr ""
 
@@ -1212,7 +1212,7 @@ msgstr ""
 msgid "Midpoint deleted"
 msgstr ""
 
-#: ../app/javascript/maplibre/map.js:406
+#: ../app/javascript/maplibre/map.js:408
 msgid "Minimum zoom level %{zoom} reached"
 msgstr ""
 
@@ -1441,6 +1441,10 @@ msgid "Point Mode: Click on the map to place a marker"
 msgstr ""
 
 #: ../app/javascript/maplibre/feature/elevation.js:240
+msgid "Point at the profile"
+msgstr ""
+
+#: ../app/javascript/maplibre/feature/elevation.js:240
 msgid "Point at the profile or the route"
 msgstr ""
 
@@ -1660,7 +1664,7 @@ msgstr ""
 msgid "Self-hosting guide"
 msgstr ""
 
-#: ../app/views/maps/modals/_feature.haml:81 ../app/javascript/maplibre/feature/details.js:309
+#: ../app/views/maps/modals/_feature.haml:81 ../app/javascript/maplibre/feature/details.js:310
 msgid "Send to Garmin Connect"
 msgstr ""
 
@@ -1869,7 +1873,7 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/elevation.js:240
+#: ../app/javascript/maplibre/feature/elevation.js:242
 msgid "Tap the profile or the route"
 msgstr ""
 
@@ -2021,7 +2025,7 @@ msgstr ""
 msgid "Unpaved"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:255
+#: ../app/javascript/maplibre/feature/details.js:256
 msgid "Untitled line"
 msgstr ""
 
@@ -2029,7 +2033,7 @@ msgstr ""
 msgid "Untitled map"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:255
+#: ../app/javascript/maplibre/feature/details.js:256
 msgid "Untitled route"
 msgstr ""
 
@@ -2041,7 +2045,7 @@ msgstr ""
 msgid "Update Layer"
 msgstr ""
 
-#: ../app/javascript/maplibre/feature/details.js:309
+#: ../app/javascript/maplibre/feature/details.js:310
 msgid "Update course in Garmin Connect"
 msgstr ""
 

@@ -48,12 +48,12 @@ function silhouette (profile, y) {
 }
 
 // a routed or imported track, not a drawn line. Elevation alone does not make a track.
-const isTrack = feature => hasKmMarkers(feature) ||
+export const isTrack = feature => hasKmMarkers(feature) ||
   (feature.geometry.type === 'LineString' && feature.geometry.coordinates.length > 1 && !!feature.properties.route)
 
 function lineCard (feature) {
   const title = featureTitle(feature)
-  // a MultiLineString has no single profile, its card shows the length only
+  // the card follows the cursor along a LineString only, the card of a MultiLineString shows the length
   const profile = isTrack(feature) && trackProfile(feature)
   const track = !!profile
   // a card with only the length tells too little
@@ -62,7 +62,7 @@ function lineCard (feature) {
   const tint = symbolTint(feature)
   // without elevation, the ring runs on a line
   // the height of an elevation in percent from the top of the silhouette
-  const height = profile?.eles && profile.total && heightShare(profile)
+  const height = profile?.eles && heightShare(profile)
   const y = height && (e => 100 - height(e) * 100)
   const bar = track ? `<div class="hover-bar${y ? ' hover-elevation' : ''}">${y ? silhouette(profile, y) : ''}` +
     '<span class="hover-ring"></span></div><div class="hover-position"></div>' : ''

@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ## 2026-12
 
+* Show elevation for imported GPX tracks with multiple segments, excluding gaps from distance and ascent
 * Send tracks to [Garmin Connect](https://connect.garmin.com/) as courses
 * Import maps from [uMap](https://umap-project.org/) (.umap files) and GeoJSON with Mapbox simplestyle properties
 * Support the [OpenMoji](https://openmoji.org/) icon set, and Pinhead number icons up to 50

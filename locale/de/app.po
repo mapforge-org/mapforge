@@ -1085,6 +1085,9 @@ msgstr "Punkt"
 msgid "Point Mode: Click on the map to place a marker"
 msgstr "Punkt-Modus: Auf die Karte klicken, um einen Marker zu setzen"
 
+msgid "Point at the profile"
+msgstr "Zeige auf das Profil"
+
 msgid "Point at the profile or the route"
 msgstr "Zeige auf das Profil oder die Strecke"
 
