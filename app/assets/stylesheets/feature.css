@@ -806,14 +806,6 @@ input {
   min-width: 0;
 }
 
-#feature-subtitle {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--ui-text-muted);
-}
-
 #feature-details-modal .modal-close-button {
   top: 1.1rem;
   width: 2.4rem;

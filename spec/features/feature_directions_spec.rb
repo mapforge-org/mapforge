@@ -274,11 +274,11 @@ describe "Feature directions" do
       expect(draw_mode).to eq("directions_foot")
     end
 
-    it "shows the key values and the elevation silhouette instead of the meta line" do
+    it "shows the key values and the elevation silhouette, and no length in the meta line" do
       expect(page).to have_css("#geometry-track-summary .feature-stat", text: "Length")
       expect(page).to have_css("#geometry-track-summary .feature-stat", text: /Descent\s+30 m/)
       expect(page).to have_css("#geometry-track-summary .track-silhouette svg path", count: 2)
-      expect(page).not_to have_css("#feature-details-meta")
+      expect(page).to have_css("#feature-details-meta", text: /\AHike · \d+ (way)?points\z/)
       expect(page).not_to have_css("#feature-export-bar")
 
       find("#edit-button-details").click
