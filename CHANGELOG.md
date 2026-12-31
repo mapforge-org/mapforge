@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2027-01
+
+* Update to [Maplibre GL JS 6.23](https://github.com/maplibre/maplibre-gl-js/releases/tag/v6.23.0)
+* Live train maps use the Deutsche Bahn OpenBoards API for departure times
+* Faster export of large layers
+
 ## 2026-12
 
 * Show elevation for imported GPX tracks with multiple segments, excluding gaps from distance and ascent

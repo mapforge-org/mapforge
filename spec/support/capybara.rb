@@ -19,13 +19,12 @@ Capybara.register_driver(:cuprite) do |app|
     # The first browser call of a process launches Chrome. On the CI runner both parallel
     # processes launch it at once, and a cold start then took longer than 30 seconds.
     process_timeout: 60,
-    # Every example resets the browser, so the next one waits for a fresh tab. Ferrum gives
-    # Chrome 5 seconds for that, which a loaded machine misses: parallel_rspec runs two
-    # browsers, and then Ferrum::NoSuchTargetError fails the example before it starts.
-    protocol_timeout: 30,
-    # visit waits until every request of the page completes. A map page in rw mode loads more
-    # than 100 modules, and on a loaded machine that took longer than the default 5 seconds.
-    timeout: 10,
+    # One limit for every browser call, the default of 5 seconds is too short on a loaded machine:
+    # * Every example resets the browser, so the next one waits for a fresh tab. parallel_rspec runs
+    #   two browsers, and then Ferrum::NoSuchTargetError fails the example before it starts.
+    # * visit waits until every request of the page completes. A map page in rw mode loads more
+    #   than 100 modules.
+    timeout: 30,
     js_errors: true,
     # Specs must not depend on the network. Chrome resolves no host but the Capybara server,
     # so a slow CDN cannot time out a spec. CapybaraMock intercepts before name resolution,
@@ -54,9 +53,9 @@ module CupriteKeepCacheOnReset
     old_page = @current_page
     origin = context.target(old_page.target_id).url.to_s[%r{\Ahttps?://[^/]+}]
     old_page.command("Storage.clearDataForOrigin", origin:, storageTypes: STORAGE_TYPES) if origin
-    browser.command("Storage.clearCookies", browserContextId: context.id)
+    context.cookies.clear
     # The new page hides the old one, and Chrome then aborts a running Turbo view transition with
-    # an InvalidStateError. Ferrum raises page errors into the main thread, so that error failed
+    # an InvalidStateError. Cuprite raises page errors into the main thread, so that error failed
     # the reset of an example that passed. Mute the old page before it gets hidden.
     old_page.command("Runtime.disable")
     @windows.clear
@@ -65,7 +64,8 @@ module CupriteKeepCacheOnReset
     # browser.page always returns the context's first target, which is about to close.
     context.instance_variable_set(:@default_target, context.create_target)
     current_page
-    old_page.close
+    # Unlike old_page.close, this drops the page from browser.targets at once, see reusable_context?
+    context.close_target(old_page.target_id)
   # Cuprite restarts a dead browser only in its own reset, so without this the example
   # that killed Chrome fails every example after it too.
   rescue Ferrum::DeadBrowserError
@@ -93,9 +93,10 @@ Capybara.server = :puma, { Silent: true, Threads: "0:8" }
 
 # Chrome derives Accept-Language/navigator.language from the OS locale (LANG/LC_ALL),
 # not from --lang, so tests would otherwise depend on the machine's locale.
-# `browser.reset` between examples rebinds the page, so this must be reapplied every example.
+# Every example gets a new page, so this must be reapplied every example.
 RSpec.configure do |config|
   config.before(:each, type: :feature) do
-    page.driver.browser.headers.set("Accept-Language" => "en-US,en;q=0.9")
+    # headers.set changes only the request header, not navigator.language
+    page.driver.browser.network.emulate(accept_language: "en-US,en")
   end
 end

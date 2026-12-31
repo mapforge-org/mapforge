@@ -281,10 +281,13 @@ describe "Feature details" do
 
     it "shows the length, ascent and descent and counts the points of a line without waypoints" do
       expect(page).to have_css("#feature-title", text: "Elevation Track")
-      expect(page).to have_css("#feature-subtitle", text: "Line · 6 points")
       expect(page).to have_css(".feature-stat", text: /Ascent\s+50 m/)
       expect(page).to have_css(".feature-stat", text: /Descent\s+60 m/)
       expect(page).to have_css(".feature-stat", text: "Length")
+      expect(page).to have_no_text("6 points")
+
+      find("#edit-button-geometry").click
+      expect(page).to have_css("#feature-details-meta", text: /\ALine · 6 points · [\d.]+ km\z/)
     end
 
     context "with points without elevation" do
@@ -389,8 +392,11 @@ describe "Feature details" do
 
       it "shows the walking time and counts the waypoints" do
         expect(page).to have_css("#feature-title", text: "Untitled route")
-        expect(page).to have_css("#feature-subtitle", text: "Hike · 2 waypoints")
         expect(page).to have_css(".feature-stat", text: /Walking time\s+≈ 2:45 h/)
+        expect(page).to have_no_text("2 waypoints")
+
+        find("#edit-button-geometry").click
+        expect(page).to have_css("#feature-details-meta", exact_text: "Hike · 2 waypoints")
       end
     end
   end

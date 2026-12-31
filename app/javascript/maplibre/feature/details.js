@@ -71,21 +71,23 @@ const pointCount = count => window.__('%{count} points').replace('%{count}', f.f
 
 // the stats card of the details tab shows the length of a line, the geometry tab shows it here
 export function refreshFeatureMeta (feature) {
-  const inCard = isLine(feature) && tabActive('details')
+  const line = isLine(feature)
+  const inCard = line && tabActive('details')
   const count = vertexCount(feature.geometry)
   // the summary of a routed track has the length already
   const summary = showTrackSummary(feature)
-  const shown = !inCard && !summary && (tabActive('details') || tabActive('geometry'))
+  const shown = !inCard && (tabActive('details') || tabActive('geometry'))
   document.querySelector('#feature-details-meta').classList.toggle('hidden', !shown)
-  document.querySelector('#feature-size').innerHTML = inCard ? '' : featureMeta(feature)
-  document.querySelector('#feature-vertexes').textContent = inCard || count === undefined ? '' : ', ' + pointCount(count)
+  document.querySelector('#feature-size').innerHTML = line
+    ? [lineSummary(feature), !summary && featureMeta(feature)].filter(Boolean).join(' · ') : featureMeta(feature)
+  document.querySelector('#feature-vertexes').textContent = line || count === undefined ? '' : ', ' + pointCount(count)
 }
 
 const KIND_NAMES = { foot: window.__('Hike'), bike: window.__('Bike tour'), car: window.__('Car trip') }
 const TIME_LABELS = { foot: window.__('Walking time'), bike: window.__('Riding time'), car: window.__('Driving time') }
 
 // "Hike · 4 waypoints", a line without waypoints counts its points
-function lineSubtitle (feature) {
+function lineSummary (feature) {
   const waypoints = feature.properties.route?.waypoints?.length
   const count = waypoints
     ? window.__('%{count} waypoints').replace('%{count}', f.formatNumber(waypoints))
@@ -249,12 +251,8 @@ export function showFeatureDetails (feature) {
     e.style.setProperty('--symbol-tint', symbolTint(feature))
   })
 
-  // a line always has a title, so the subtitle with its type and point count has a place
   const untitled = routeKind(feature) ? window.__('Untitled route') : window.__('Untitled line')
   const title = featureTitle(feature) || (isLine(feature) ? untitled : '')
-  const subtitle = document.querySelector('#feature-subtitle')
-  subtitle.textContent = isLine(feature) ? lineSubtitle(feature) : ''
-  subtitle.classList.toggle('hidden', !isLine(feature))
   const titleElement = document.querySelector('#feature-title')
   titleElement.textContent = title
   titleElement.style.fontSize = titleElement.textContent.length > 24 ? '1rem' : null;
